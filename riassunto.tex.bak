@@ -1,0 +1,167 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[italian]{babel}
+\usepackage[latin1]{inputenc}
+% \usepackage{fullpage}
+\usepackage[margin=2cm]{geometry}
+\usepackage{times}
+
+    \usepackage[dvips,plainpages=false]{hyperref} 
+    %\usepackage[dvips]{graphicx}        % inclusione figure
+    \usepackage{graphicx}
+    %\DeclareGraphicsExtensions{.ps,.eps}% dico di cercare file grafici con queste estensioni
+	\graphicspath{{images/}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+\uppercase{ {\large Universit\`a degli studi di Parma} } \\
+\uppercase{ {\small Facolt\`a di Ingegneria }}
+
+\uppercase{ {\small Corso di Laurea Triennale in Ingegneria Informatica\\[6pt]} }
+
+\rule{9cm}{.4pt}
+\vspace{6pt} \\
+\uppercase{\large Stabilizzazione di immagini in applicazioni di Stereovisione basate sul movimento}
+
+\end{center}
+
+\begin{center}
+\begin{tabular}{lr}
+\begin{minipage}{0.5\textwidth}
+\emph{Relatore:} Chiar.mo Prof. Massimo Bertozzi\\
+\emph{Correlatore:} Ing. Paolo Medici \\
+\end{minipage}
+&
+\begin{minipage}{0.5\textwidth}
+\emph{Candidato:} Daniele Molinari
+\end{minipage}
+\end{tabular}
+\end{center}
+
+\vspace{3pt}
+\noindent
+
+Negli ultimi anni il campo di applicazione della {\em Visione Aritificiale} ha visto una notevole espansione, trovando impiego anche in sistemi di uso comune.
+L'abbassarsi dei costi e l'aumento delle prestazioni dei sistemi di visione, insieme a notevoli sforzi e progressi nella ricerca, hanno reso possibile affrontare sistematicamente dei problemi ritenuti, per diverso tempo, intrattabili.
+
+Nel caso specifico, il lavoro in questa tesi \`e legato al problema della ricostruzione tridimensionale tramite visione stereoscopica.
+La tecnica pi\`u diffusa di visione stereoscopica \`e quella che impiega un sistema con due camere distinte, solidali tra di loro.
+Un po' meno famoso \`e il caso in cui la telecamera fisica \`e una sola, ma riproduce diverse camere virtuali muovendosi e registrando immagini da posizioni e tempi differenti.
+Questo tecnica \`e nota come {\em motion stereo}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[height=50mm]{lateral_camera}
+	\caption{Una telecamera laterale montata a bordo di un veicolo.\label{fig:lateral_camera}}
+\end{figure}
+
+L'applicazione considerata \`e la ricostruzione tridimensionale degli ostacoli, presenti nell'area laterale della strada, per l'individuazione di spazi idonei al parcheggio di un veicolo.
+% specifica in cui si inserisce la tesi \`e la soluzione di problematiche legate all'utilizzo del {\em motion stereo}
+In particolare viene affrontata una problematica legata al {\em motion stereo}: la stabilizzazione delle immagini.
+
+Nel caso ideale la camera si muove di moto rettilineo, perpendicolarmente al proprio asse ottico, ma le accelerazioni e le sconnessioni del manto stradale provocano delle oscillazioni che deviano da questo comportamento ideale.
+A causa di queste rotazioni accidentali la ricostruzione diventa impossibile a meno di conoscere l'esatta calibrazione calibrazione delle camere virtuali.
+Risulta necessario conoscere i parametri estrinseci delle camere, ovvero angoli di {\em roll}, {\em pitch} e {\em yaw}, per poter rettificare correttamente le immagini e, in tal modo, rimuovere le oscillazioni indtrodotte.
+Lo scopo di questo lavoro \`e quindi quello di ottenere, partendo da una sequenza di immagini, i parametri delle camere virtuali che le hanno generate.
+
+Il problema \`e stato affrontato con diverse tecniche, con lo scopo anche di valutare, in qualche modo, i risultati ottenuti con ciascuna di queste.
+Per valutare la precisione di ciascuna tecnica \`e stato scritto un simulatore in grado di generare immagini sintetiche con rotazioni e traslazioni note.
+Questo tipo di simulazione rispecchia da vicino ci\`o che accade poi nell'elaborazione di dati reali, permettendo di testare l'azione congiunta di {\em ricerca corrispondenze} e rettificazione camere.
+
+La ricerca delle corrispondenze \`e un passo cruciale per la rettificazione e consiste nel trovare, sulle due immagini, la proiezione di uno stesso punto che abbia qualche caratteristica che lo rende particolarmente riconoscibile.
+Questa fase \`e molto importante, dato che \`e alla base di tutte le tecniche esplorate, e anche particolarmente soggetta ad errori.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[height=50mm]{image_corrispondece}
+	\caption{Esempio di corrispondenze trovate da due immagini.\label{fig:image_corrispondece}}
+\end{figure}
+
+In letteratura la trattazione dell'autocalibrazione nel {\em motion stereo} \`e piuttosto esigua, ma viene proposta una tecnica per calibrare un sistema stereo composto da due camere solidali, di orientamento relativo ignoto, che pu\`o essere facilmente adattata anche a questo contesto.
+Questo metodo si basa sulla geometria epipolare, ovvero sulle relazioni che legano le immagini di uno stesso punto ripreso da camere in posizioni differenti.
+La rotazione relativa tra le camere viene estratta da una matrice, detta {\em matrice essenziale}, associata ad una coppia di immagini.
+Questa matrice viene ricavata dalle coordinate di alcuni punti omologhi sulle due immagini ({\em feaures}).
+Come in qualsiasi applicazione reale il set di dati di lavoro \`e rumoroso e contiene {\em outlier} (punti generati da qualche tipo di errore, che non rientrano nel modello).
+Per ovviare a questo problema viene usato un algoritmo RANSAC che stima la matrice essenziale e raffina l'insieme di {\em features}, eliminando gli {\em outlier}.
+
+I test eseguiti su questa tecnica hanno evidenziato la sua scarsa immunit\`a al rumore, che la rende impraticabile per questa applicazione.
+
+Un altra classe di approccii, molto pi\`u empirici, prevede la determinazione dei parametri delle camere come quel set di valori che minimizza la distanza, misurata sulla coordinata verticale, tra le {\em features} corrispondenti sulle due immagini rettificate.
+L'idea di fondo \`e che, con le immagini rettificate, tutti i punti omologhi devono essere sulla stessa retta orizzontale (come previsto anche dal modello di ricostruzione tridimensionale).
+Anche questa tecnica risente del rumore nei dati ed \`e necessario usare RANSAC per filtrare gli {\em outlier} o utilizzare un {\em M-estimator} per pesare gli errori.
+Sono stati testati due minimizzatori diversi: uno che considera la somma totale degli errori e utilizza l'algoritmo di Nelder-Mead, e un'altro che usa una funzione multidimensionale,  considerando i singoli errori su ciascun punto separatamente, risolvendo il problema con l'algoritmo di Levenberg-Marquardt.
+
+Le simulazioni hanno attribuito al minimizzatore di Nelder-Mead una precisione maggiore, ma all'atto dell'applicazione pratica questo algoritmo ha dimostrato di essere meno stabile rispetto a quello di Levenberg-Marquardt.
+
+I risultati sperimentali quindi fanno intuire che i metodi proposti necessitano ulteriori indagini e investigazioni per poter fornire una valutazione pi\`u accurata e affidabile.
+
+Concludendo, possiamo affermare che l'autocalibrazione della camera nel {\em motion stereo} non pu\`o considerarsi un problema risolto, ma rimane aperto a ulteriori approfondimenti e nuove tecniche.
+
+% Negli ultimi tempi la tecnologia sta sempre pi\`u entrando nel mercato automobilistico. Molti dei componenti meccanici presenti
+% all'interno di un'automobile stanno progressivamente venendo sostituiti da componentistica elettronica. Questa, oltre a sostituire
+% parti del veicolo, viene utilizzata per aumentare la sicurezza ed il confort, introducendo potenti strumenti che vengono in aiuto al
+% conducente. %\\
+% Da un'indagine svolta all'inizio del 2009 da General Motors, \`e risultato che il 66\% degli intervistati gradirebbe a bordo del proprio
+% autoveicolo un sistema che vada in aiuto del conducente nelle manovre di parcheggio. %\\
+% Sono quindi stati diversi gli approcci proposti dalle case automobilistiche, che hanno iniziato ad introdurre sui propri autoveicoli
+% sistemi che possano aiutare il conducente in tali manovre. %\\
+% Fino ad oggi, i sistemi venduti dalle principali case automobilistiche che propongono l'aiuto al parcheggio, sfruttano
+% principalmente tecnologia basata su sonar per la localizzazione degli ostacoli nell'intorno del veicolo.
+% Soltanto recentemente un progetto sviluppato da Volkswagen denominato ``Paul'' si \`e proposto di affrontare il problema della localizzazione di \textit{slot}
+% liberi di parcheggio sfruttando visione artificiale in cooperazione con sensori ad ultrasuoni, ma in generale
+% nessuna casa automobilistica fino ad ora aveva preso in considerazione di attuare un sistema automatizzato di parcheggio sfruttando visione artificiale 
+% e da qui l'idea di implementazione del progetto.\\
+% Questa tesi si \`e posta quindi come obiettivo quello di illustrare nel dettaglio la progettazione di un sistema di percezione 
+% per la gestione automatica del parcheggio di un autoveicolo.\\
+% Il sistema deve quindi, sfruttando un'unica camera installata nella parte anteriore della fiancata del veicolo, effettuare una ricostruzione dell'ambiente che
+% circonda il veicolo stesso e mediante l'analisi di immagini localizzare un'area di parcheggio libera dove esso possa posteggiare.\\
+% Come \`e noto in visione artificiale, per poter effettuare una ricostruzione tridimensionale dell'ambiente viene sfruttato il concetto di visione stereoscopica,
+% ovvero l'analisi di immagini provenienti da due camere che osservano la stessa scena da punti di vista differenti. Il sistema sviluppato sfrutta tutti
+% i principi base della visione stereoscopica, utilizzando per\`o una sola camera. Questo \`e possibile sfruttando il movimento del veicolo per realizzare
+% un sistema stereo virtuale considerando come coppia stereo, le immagini acquisite dalla camera a due istanti di tempo successivi fra loro. %\\
+% Questo tipo di approccio \`e conosciuto con il nome di \textit{motion stereo} ed in condizioni ideali di ambiente statico (eccetto il veicolo che deve 
+% essere in movimento) \`e completamente indistinguibile rispetto ad un sistema stereo classico. Esso presenta
+% il vantaggio di dover calibrare soltanto una camera, ma per contro la presenza di buche sul manto stradale o di vibrazioni possono causare problemi.\\ 
+% Dovendo quindi conoscere istante per istante lo spostamento subito dal veicolo fra i due istanti di tempo considerati, \`e stato sviluppato un modello
+% del moto del veicolo che permette di calcolare la variazione di \textit{yaw} subita dal veicolo stesso con la sola informazione della velocit\`a di rotazione
+% delle ruote posteriori.\\
+% Il sistema si compone di tre parti principali, ovvero il rilevamento ed il calcolo degli \textit{slot} liberi di parcheggio, l'individuazione delle
+% linee di parcheggio sul manto stradale ed il riconoscimento dei veicoli posteggiati.\\
+% Il rilevamento degli \textit{slot} di parcheggio avviene mediante l'analisi di immagini (mappe) che rappresentano una vista
+% dall'alto quantizzata degli ostacoli presenti sulla scena incontrati dal veicolo. In particolare la ricerca avviene, conoscendo la dimensione del
+% veicolo in esame, analizzando l'immagine alla ricerca di un'area in grado di contenere il veicolo in direzione perpendicolare o parallela a quella del
+% moto. Conoscendo il fattore di quantizzazione utilizzato, la dimensione dello slot si ottiene semplicemente moltiplicando il numero di pixel che 
+% compongono l'area libera per il fattore di quantizzazione stesso.\\
+% Per la ricerca delle linee di parcheggio \`e stata sfruttata la vista IPM (\textit{Inverse Perspective Mapping}). Tale immagine \`e una vista dall'alto
+% effettiva della scena incontrata dal veicolo. Dopo un filtraggio mediante un operatore derivativo (filtro di Sobel), l'immagine ottenuta
+% viene analizzata con l'uso della trasformata di \textit{Hough} per la ricerca del maggior numero di punti collineari sull'immagine rappresentanti una
+% linea di parcheggio.\\
+% Infine il riconoscimento dei veicoli avviene sulla stessa mappa sfruttata per il rilevamento degli \textit{slot} di parcheggio. I veicoli sono infatti
+% caratterizzati da un particolare pattern ad ``U'' che pu\`o essere identificato. Avendo supposto il veicolo come un corpo rigido composto da due fiancate
+% parallele fra loro ed una parte perpendicolare ad esse (il muso o il retro a seconda di come il veicolo \`e posteggiato), sempre sfruttando la trasformata 
+% di \textit{Hough} vengono ricavati i contorni dei veicoli per poi estrarne i punti di corner come intersezione fra le rette che modellizzano il veicolo
+% identificato.\\
+% Le prestazioni ottenute per il rilevamento degli \textit{slot} e delle linee di parcheggio sono stati soddisfacenti, mentre l'approccio utilizzato
+% per il riconoscimento dei veicoli ha mostrato notevoli difficolt\`a nell'individuazione di quelli caratterizzati da forme particolamente arrotondate, 
+% che rappresentano per\`o la maggior parte dei veicoli attualmente in commercio.\\
+
+% \begin{figure}[htbp]
+%   \centering
+%   %\includegraphics[width=0.48\columnwidth]{images/riassunto/slot1}
+%   %\hspace{0.3cm}
+%   %\includegraphics[width=0.48\columnwidth]{images/riassunto/slot2}
+%   %\centerline{\makebox[7cm][c]{Rilevamento Slot di Parcheggio}}
+%   \includegraphics[width=0.96\columnwidth]{images/riassunto/slot1_2}
+%   \\
+%   \vspace{0.05cm}
+%   %\includegraphics[width=0.48\columnwidth]{images/riassunto/linee}
+%   %\hspace{0.3cm}
+%   %\includegraphics[width=0.48\columnwidth]{images/riassunto/veicoli}
+%   \includegraphics[width=0.96\columnwidth]{images/riassunto/veicoli_linee}
+%   %\caption{Esempio di computazione di slot di parcheggio, di identificazione delle linee e di riconoscimento dei veicoli}
+% \end{figure}
+%\emph{Esempio di computazione di slot di parcheggio, di identificazione delle linee e di riconoscimento dei veicoli}
+
+\end{document} 
