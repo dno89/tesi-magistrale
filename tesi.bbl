@@ -1,4 +1,12 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{NUMENG}
+Canale Chapra.
+\newblock {\em Numerical Methods for Engineers}.
+
+\bibitem{DARPAURBAN}
+DARPA.
+\newblock Urban challenge.
 
 \bibitem{ADAS}
 Dorde~Vuletic Dejan~Mitrovic.
@@ -13,8 +21,25 @@ Rune Elvik.
 European Commission Directorate-General for Energy and Transport.
 \newblock Energy and transport in figures - statistical pocketbook 2010.
 
+\bibitem{DARPAGC01}
+Martin~Buehler Karl~Iagnemma.
+\newblock Special issue: Special issue on the darpa grand challenge, part 1.
+
+\bibitem{DARPAGC02}
+Martin~Buehler Karl~Iagnemma.
+\newblock Special issue: Special issue on the darpa grand challenge, part 2.
+
+\bibitem{FRENET}
+Spivak Michael.
+\newblock {\em A Comprehensive Introduction to Differential Geometry (Volume
+  Two)}.
+
 \bibitem{ERSO_ASR08}
 European Road~Safety Observatory.
 \newblock Annual statistical report, 2008.
+
+\bibitem{STANLEY}
+Hendrik Dahlkamp David~Stavens Sebastian~Thrun, Mike~Montemerlo.
+\newblock Stanley: The robot that won the darpa grand challenge.
 
 \end{thebibliography}

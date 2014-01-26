@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  25 JAN 2014 17:54
+This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  26 JAN 2014 16:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -607,7 +607,7 @@ Now handling font encoding PD1 ...
    defining Unicode char U+2423 (decimal 9251)
 ))
 \colveccount=\count120
-LaTeX Info: Redefining \atan2 on input line 52.
+LaTeX Info: Redefining \atan2 on input line 53.
 
 
 LaTeX Warning: Unused global option(s):
@@ -616,27 +616,27 @@ LaTeX Warning: Unused global option(s):
 (./tesi.aux)
 \openout1 = `tesi.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 59.
-LaTeX Font Info:    Try loading font information for LGR+cmr on input line 59.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 61.
+LaTeX Font Info:    Try loading font information for LGR+cmr on input line 61.
  (/usr/share/texlive/texmf-dist/tex/generic/babel/lgrcmr.fd
 File: lgrcmr.fd 2008/06/17 v2.3 Greek Computer Modern
 )
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 59.
-LaTeX Font Info:    ... okay on input line 59.
-LaTeX Font Info:    Try loading font information for OT1+ptm on input line 59.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 61.
+LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Try loading font information for OT1+ptm on input line 61.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
@@ -679,7 +679,7 @@ File: color.cfg 2007/01/18 v1.5 color configuration of teTeX/TeXLive
 )
 Package color Info: Driver file: pdftex.def on input line 130.
 )
-Package hyperref Info: Link coloring ON on input line 59.
+Package hyperref Info: Link coloring ON on input line 61.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2010/04/30 v2.40 Cross-referencing by name of section
@@ -689,55 +689,55 @@ Package: gettitlestring 2010/12/03 v1.4 Cleanup title references (HO)
 )
 \c@section@level=\count127
 )
-LaTeX Info: Redefining \ref on input line 59.
-LaTeX Info: Redefining \pageref on input line 59.
-LaTeX Info: Redefining \nameref on input line 59.
+LaTeX Info: Redefining \ref on input line 61.
+LaTeX Info: Redefining \pageref on input line 61.
+LaTeX Info: Redefining \nameref on input line 61.
 
 (./tesi.out) (./tesi.out)
 \@outlinefile=\write4
 \openout4 = `tesi.out'.
 
 \c@lstlisting=\count128
- <img/unipr.png, id=31, 671.50874pt x 671.50874pt>
+ <img/unipr.png, id=39, 671.50874pt x 671.50874pt>
 File: img/unipr.png Graphic file (type png)
 
 <use img/unipr.png>
-Package pdftex.def Info: img/unipr.png used on input line 76.
+Package pdftex.def Info: img/unipr.png used on input line 78.
 (pdftex.def)             Requested size: 142.2608pt x 142.26378pt.
-LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 76
+LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 78
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptmcm.fd
 File: ot1ptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 76
+LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 78
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlptmcm.fd
 File: omlptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 76
+LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 78
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omspzccm.fd
 File: omspzccm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/pzccm.
 )
-LaTeX Font Info:    Try loading font information for OMX+psycm on input line 76
+LaTeX Font Info:    Try loading font information for OMX+psycm on input line 78
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxpsycm.fd
 File: omxpsycm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/psycm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 76.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 78.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 76.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 78.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 76.
-LaTeX Font Info:    Try loading font information for U+msa on input line 76.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 78.
+LaTeX Font Info:    Try loading font information for U+msa on input line 78.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2009/06/22 v3.00 AMS symbols A
 )
-LaTeX Font Info:    Try loading font information for U+msb on input line 76.
+LaTeX Font Info:    Try loading font information for U+msb on input line 78.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2009/06/22 v3.00 AMS symbols B
@@ -749,7 +749,7 @@ aziamenti.tex)
 
 ]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24.88> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 82.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 84.
  (./tesi.toc)
 \tf@toc=\write5
 \openout5 = `tesi.toc'.
@@ -787,49 +787,152 @@ l.43
 
 
 
-]) (./cap1.tex [2]
+] <img/imgbraive.jpg, id=106, 401.5pt x 248.93pt>
+File: img/imgbraive.jpg Graphic file (type jpg)
+
+<use img/imgbraive.jpg>
+Package pdftex.def Info: img/imgbraive.jpg used on input line 58.
+(pdftex.def)             Requested size: 200.7495pt x 124.46469pt.
+
+<img/imgproudtrack.png, id=107, 850.17625pt x 663.47874pt>
+File: img/imgproudtrack.png Graphic file (type png)
+
+<use img/imgproudtrack.png>
+Package pdftex.def Info: img/imgproudtrack.png used on input line 66.
+(pdftex.def)             Requested size: 411.93877pt x 321.48308pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[2 <./img/imgbraive.jpg>]
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 75.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 75.
+
+<img/imgdarpagc04.jpg, id=116, 1199.48125pt x 988.69376pt>
+File: img/imgdarpagc04.jpg Graphic file (type jpg)
+
+<use img/imgdarpagc04.jpg>
+Package pdftex.def Info: img/imgdarpagc04.jpg used on input line 84.
+(pdftex.def)             Requested size: 411.93877pt x 339.54584pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgbeerbottlepass.jpg, id=119, 1927.2pt x 1255.69125pt>
+File: img/imgbeerbottlepass.jpg Graphic file (type jpg)
+
+<use img/imgbeerbottlepass.jpg>
+Package pdftex.def Info: img/imgbeerbottlepass.jpg used on input line 94.
+(pdftex.def)             Requested size: 411.93877pt x 268.39722pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[3 <./img/imgproudtrack.png>]
+<img/imgdarpauc.jpg, id=129, 3517.14pt x 2344.76pt>
+File: img/imgdarpauc.jpg Graphic file (type jpg)
+ <use img/imgdarpauc.jpg>
+Package pdftex.def Info: img/imgdarpauc.jpg used on input line 109.
+(pdftex.def)             Requested size: 411.93877pt x 274.597pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[4 <./img/imgdarpagc04.jpg>]
+LaTeX Font Info:    Try loading font information for OT1+pcr on input line 118.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+Underfull \hbox (badness 10000) in paragraph at lines 118--118
+[][][][][]$\OT1/pcr/m/n/8 http : / / www . google . com / about / jobs / lifeat
+google / self-[]driving-[]car-[]test-[]steve-[]mahan .
+ []
+
+[5 <./img/imgbeerbottlepass.jpg>]
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 124.
+
+<img/imgstanley.jpg, id=144, 201.53726pt x 134.30568pt>
+File: img/imgstanley.jpg Graphic file (type jpg)
+
+<use img/imgstanley.jpg>
+Package pdftex.def Info: img/imgstanley.jpg used on input line 127.
+(pdftex.def)             Requested size: 411.93877pt x 274.52507pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgrddf.png, id=146, 948.54375pt x 1016.79875pt>
+File: img/imgrddf.png Graphic file (type png)
+ <use img/imgrddf.png>
+Package pdftex.def Info: img/imgrddf.png used on input line 144.
+(pdftex.def)             Requested size: 94.85992pt x 101.68582pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[6 <./img/imgdarpauc.jpg>] [7 <./img/imgstanley.jpg>]
+<img/imgstanleynudgeswerves.png, id=166, 2002.48125pt x 524.96124pt>
+File: img/imgstanleynudgeswerves.png Graphic file (type png)
+
+<use img/imgstanleynudgeswerves.png>
+Package pdftex.def Info: img/imgstanleynudgeswerves.png used on input line 199.
+
+(pdftex.def)             Requested size: 200.25986pt x 52.49919pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./cap1.tex [8 <./img/imgrddf.png>] [9 <./img/imgstanleynudgeswerves.png>]
 Capitolo 1.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20.74> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
-) (./app1.tex [3
+) (./app1.tex [10
 
 ]
 Appendice A.
-[4
+[11
 
-]) (./RINGRAZIAMENTI.tex [5]) [6
+]) (./RINGRAZIAMENTI.tex [12]) [13
 
 ] (./tesi.bbl)
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 118.
- [7
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 120.
+ [14
 
 
 ]
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 118.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 120.
  (./tesi.aux)
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 118.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 118.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 120.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 120.
 Package rerunfilecheck Info: File `tesi.out' has not changed.
-(rerunfilecheck)             Checksum: 32E7F6BF21AF88EC64E246265E5656AC;357.
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 118.
+(rerunfilecheck)             Checksum: 78DF0EE45042B29C3BAD6845948ED22B;477.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 120.
  ) 
 Here is how much of TeX's memory you used:
- 8484 strings out of 495059
- 119825 string characters out of 3182030
- 206568 words of memory out of 3000000
- 11453 multiletter control sequences out of 15000+200000
- 30945 words of font info for 62 fonts, out of 3000000 for 9000
+ 8648 strings out of 495059
+ 122206 string characters out of 3182030
+ 209311 words of memory out of 3000000
+ 11558 multiletter control sequences out of 15000+200000
+ 48732 words of font info for 98 fonts, out of 3000000 for 9000
  14 hyphenation exceptions out of 8191
- 36i,11n,47p,499b,339s stack positions out of 5000i,500n,10000p,200000b,50000s
+ 36i,17n,47p,499b,424s stack positions out of 5000i,500n,10000p,200000b,50000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
-tmri8a.pfb>
-Output written on tesi.pdf (12 pages, 85444 bytes).
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/sym
+bol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on tesi.pdf (19 pages, 6736353 bytes).
 PDF statistics:
- 131 PDF objects out of 1000 (max. 8388607)
- 109 compressed objects within 2 object streams
- 26 named destinations out of 1000 (max. 500000)
- 62 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 247 PDF objects out of 1000 (max. 8388607)
+ 202 compressed objects within 3 object streams
+ 56 named destinations out of 1000 (max. 500000)
+ 118 words of extra memory for PDF output out of 10000 (max. 10000000)
 

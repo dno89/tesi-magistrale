@@ -45,19 +45,169 @@ L'impiego di veicoli intelligenti porterebbe ad un aumento del flusso veicolare 
 Inoltre si avrebbe un utilizzo più efficiente del carburante e, di conseguenza, meno emissioni inquinanti grazie ad una guida sempre ottimale.
 Infine, e sopratutto, questi veicoli potrebbero eliminare gli incidenti dovuti a fattori umani.
 
-Pur trattandosi di una visione ancora futuristica, il crescente interesse e i grandi sforzi della ricerca stanno rendendo questi sistemi una realtà sempre più concreta.
+Pur trattandosi di una visione ancora futuristica, il crescente interesse da parte delle grandi case automobilistiche e i grandi sforzi della ricerca stanno rendendo questi sistemi una realtà sempre più concreta.
 
 %Pur trattandosi di una visione ancora futuristica, questa realtà si sta concretizzando sempre di più grazie a numerosi sforzi nella ricerca.
 %A testimonianza di questo fatto, sono sempre più numerosi i prototipi di veicoli autonomi in grado di interagire, a diversi livelli, con il traffico cittadino.
 
 \section{PROUD 2013}
 
-{\em PROUD} (Public ROad Urban Driverless) è stato un importante test tenuto a Parma il 12 giugno 2013, in cui VISLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE.
-%TODO foto di Braive
+{\em PROUD} (Public ROad Urban Driverless) è stato un importante test, tenuto a Parma il 12 giugno 2013, in cui VISLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal caompus dell'Università di Parma, ha portato la macchina in centro città.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{imgbraive}
+	\caption{Il veicolo autonomo BRAiVE.\label{imgbraive}}
+\end{figure}
 L'importanza di questo evento sta nel fatto che PROUD è stato il primo test al mondo eseguito su strade pubbliche, in condizioni di traffico nominale ed {\em in modo completamente autonomo}.
 Questa sfida ha comportato diverse difficoltà in quanto il veicolo ha dovuto gestire rotonde, incroci, attraversamenti pedonali, immissioni in tangenziale e semafori, il tutto con il regolare traffico cittadino.
 Inoltre il tracciato comprende un misto di strette strade extraurbane, tangenziali e strade urbane proponendo quindi diversi scenari ognuno dei quali richiede particolari attenzioni.
-%TODO foto del tracciato
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgproudtrack}
+	\caption{Il tracciato della dimostrazione.\label{imgproudtrack}}
+\end{figure}
+Lo scopo della presente tesi è stato quello di sviluppare un pianificatore di percorso, nel seguito riferito come {\em path planner}, in grado di gestire adeguatamente tutte le situazioni previste da questa dimostrazione.
+
+\FloatBarrier
+\section{Stato dell'arte}
+
+Come già anticipato, la ricerca nell'ambito dei veicoli autonomi suscita un interesse sempre maggiore e nell'ultimo decennio sono stati compiuti enormi passi in avanti.
+Di particolare interesse sono le competizioni indette dalla {\em DARPA}\footnote{DARPA, Defense Advanced Research Projects Agency, è un agenzia del dipartimento di difesa Americano, resposabile dello sviluppo di nuove tecnologie ad uso militare} che hanno segnato delle pietre miliari nei progressi della ricerca sui veicoli autonomi.
+
+Nel 2004 la prima DARPA Grand Challenge richiedeva ai veicoli partecipanti di percorrere una strada di circa 240 Km nel deserto del Mojave, in modo del tutto autonomo \cite{DARPAGC01, DARPAGC02}.
+Il premio in palio per il primo classificato era di 1 milione di dollari, ma nessun robot riuscì a completare con successo tutto il percorso quindi non fu dichiarato nessun vincitore.
+Dei 107 iscritti, solo 15 furono ammessi alla gara, ma di questi nessuno completò più del 5\% dell'intero percorso.
+Sebbene il livello tecnologico dei veicoli non si dimostrò all'altezza del compito, questo evento contribuì a stimolare l'interesse verso questo campo di ricerca.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgdarpagc04}
+	\caption{Immagine della Grand Challenge 2004.\label{imgdarpagc04}}
+\end{figure}
+
+Nel 2005 la gara venne ripetuta con il primo premio aumentato a 2 milioni di dollari.
+Questa seconda edizione riscosse un successo maggiore.
+Gli iscritti furono 195, di questi 23 gareggiarono e 5 riuscirono a completare il percorso di 212 Km vicino al confine tra California e Nevada \cite{DARPAGC01, DARPAGC02}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgbeerbottlepass}
+	\caption{Il tratto più impegnativo della Grand Challenge 2005: il ``beer bottle pass''.\label{imgbeerbottlepass}}
+\end{figure}
+
+Entrambe queste competizioni sono state svolte in un ambiente semi-desertico su strade sterrate.
+Questo tipo di ambiente pone delle difficoltà per la presenza di passaggi stretti e terreno impervio, ma non esibisce le complessità legate alla navigazione in ambienti strutturati in cui vige un codice di norme stradali.
+
+Al 2007 risale invece l'ultima Grand Challenge, nota come DARPA Urban Challenge, che si è svolta in un contesto totalmente differente.
+In questo caso ai veicoli era richiesto di operare in un ambiente urbano completo di norme stradali, incroci, immissioni e traffico veicolare umano e robotico (altri concorrenti).
+Inoltre era richiesto loro di riuscire a negoziare lotti di parcheggio, blocchi stradali e inversioni a U.
+Con un primo premio di 2 milioni di dollari gli iscritti furono 89, di questi 35 furono ammessi alle semifinali.
+Solo 11 partecipanti si qualificarono per le finali e in 5 completarono con successo tutta la competizione \cite{DARPAURBAN}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgdarpauc}
+	\caption{Interazione tra due veicoli autonomi durante la Urban Challenge.\label{imgdarpauc}}
+\end{figure}
+
+Sebbene la DARPA Urban Challenge si sia svolta in contesto urbano con l'inerente complessità che ne deriva, si è trattato comunque di un ambiente ``amichevole'', in cui tutti i piloti (stunt-man professionisti) agivano in modo conforme allo stesso codice di regole a cui i robot dovevano sottostare.
+La realtà dei fatti è invece ben diversa quando si deve interagire con il normale traffico cittadino: non ci si può aspettare che tutti gli altri piloti si attengano al codice stradale, sopratutto nel caso in cui il veicolo dimostri ``esitazione'' nel compiere alcune manovre critiche.
+
+Nonostante questa semplificazione, la DARPA Urban Challenge rimane un evento di importanza fondamentale per quanto concerne la ricerca nell'ambito dei veicoli autonomi e quasi tutte le applicazioni selezionate come stato dell'arte provengono proprio da questa competizione.
+
+Sebbene l'evento sia un po' datato e siano note applicazioni più recenti, ad esempio le {\em Google driverless cars} \footnote{\url{http://www.google.com/about/jobs/lifeatgoogle/self-driving-car-test-steve-mahan.html}}, di queste non sono disponibili informazioni aperte come nel caso dei partecipanti alle DARPA Grand Challenge.
+
+Nelle seguenti sezioni verranno presentati alcuni veicoli autonomi selezionati tra i partecipanti alle DARPA Grand Challenge che rappresentano tutt'ora lo stato dell'arte nell'ambito dei veicoli autonomi.
+Dato l'ambito di questa tesi, l'attenzione verrà focalizzata sull'approccio al problema della pianificazione.
+
+\FloatBarrier
+\subsection{Stanley}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgstanley}
+	\caption{Il veicolo Stanley.\label{imgstanley}}
+\end{figure}
+Stanley è il vincitore della DARPA Grand Challenge 2005 \cite{STANLEY}.
+Sviluppato da un gruppo misto composto da Stanford University, Volkswagen of America e Intel Research, questo robot è basato su una Volkswagen Tuareg del 2004 adattata con 6 calcolatori ed una set completo di sensori.
+
+Prima di analizzare le tecniche di pianificazione adottate è importante capire il contesto ed il tipo di informazioni disponibili per la gara.
+Il tracciato della competizione fu fornito ai partecipanti sotto forma di un file {\em RDDF} (Route Definition Data Format), ovvero una lista di record contenenti:
+\begin{itemize}
+	\item Latitudine.
+	\item Longitudine.
+	\item Larghezza del corridoio.
+	\item Velocità limite.
+\end{itemize}
+Questo file rappresenta quindi la strada da percorrere in coordinate GPS, con l'aggiunta delle informazioni sulla larghezza del tracciato e la velocità massima consentita.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.1]{imgrddf}
+	\caption{Esempio di tracciato definito tramite RDDF.\label{imgrddf}}
+\end{figure}
+
+Il formato di dati fornito per la competizione ha eliminato la necessità di disporre di un pianificatore globale in quanto il percorso da seguire risulta fissato prima dell'avvio della gara.
+Invece di utilizzare un pianificatore in coordinate globali, quindi, Stanley adotta un sistema di riferimento locale che definisce la posizione del robot in termini di offset laterale rispetto ad una traiettoria di riferimento, noto in letteratura come sistema di riferimento di Frenet \cite{FRENET}.
+Variando l'offset laterale a destra e sinistra del tracciato di riferimento, Stanley è in grado di evitare gli ostacoli progredendo velocemente verso l'arrivo.
+
+La traiettoria di riferimento è una versione più morbida %{\em smooth} %FIXME: lascio questo inglese????
+del percorso fornito nel file RDDF.
+Da notare che questa traiettoria non ha nessuna pretesa di ottimalità, ma serve soltanto per fissare un comodo sistema di riferimento lungo tuttoil tracciato.
+Il procedimento per ottenerla è detto {\em Path Smoothing} e viene eseguito offline prima di navigare il percorso.
+
+Il processo di Path Smoothing consta di diverse fasi:
+\begin{enumerate}
+	\item Per prima cosa alcuni punti vengono aggiunti al file RDDF in proporzione alla curvatura locale.
+	\item Le coordinate dei punti del percorso vengono modificate tramite un'ottimizzazione ai minimi quadrati.
+	Intuitivamente i nuovi punti vengono scelti in modo da minimizzare la curvatura rimanendo il più possibile vicino ai punti originali e senza uscire dalla larghezza prevista per il corridoio.
+	Detti $y_1, \dots, y_n$ i punti originali i nuovi punti $x_1, \dots, x_n$ sono ottenuti tramite la seguente ottimizzazione:
+	\begin{center}
+	\begin{equation}
+	\begin{split}
+	\left\{x_1, \dots, x_n\right\} = \argmin\limits_{x_1, \dots, x_n} \sum\limits_i\left|y_i - x_i\right|^2\\
+	- \beta \sum\limits_n\frac{\displaystyle \left(x_{n+1} - x_n\right) \cdot \left(x_n - x_{n-1}\right)}{\displaystyle \left|x_{n+1} - x_n\right| \left|x_n - x_{n-1}\right|}\\
+	+ \sum\limits_n f_\text{RDDF}\left(x_n\right)
+	\end{split}
+	\end{equation}
+	\end{center}
+	dove il primo termine indica la distanza dei nuovi punti da quelli di riferimento, il secondo rappresenta la curvatura della traccia e l'ultimo è costituito da una funzione barriera differenziabile $f_\text{RDDF}\left(x_n\right)$ che tente ad infinito quando $x_n$ si avvicina al bordo del corridoio, ma è altrimenti trascurabile.
+	Il parametro $\beta$ permette di scegliere la quantità di ``smoothing'' da applicare.
+	\item Successivamente si esegue un'interpolazione tramite Spline cubiche \cite{NUMENG} in modo da ottenere un percorso differenziabile.
+	\item Il passo finale è quello di calcolo delle velocità limite associate considerando 3 contributi: (a) La velocità massima indicata nel file RDDF, (b) La velocità limite derivante dal vincolo di massima accelerazione laterale, (c) La massima velocità derivante dal limite sulla decelerazione. 
+\end{enumerate}
+
+Una volta ottenuta la traiettoria di riferimento, Stanley è pilotato da un pianificatore che opera online.
+L'obbiettivo di questo pianificatore è di completare la corsa nel minor tempo possibile, evitando contemporaneamente gli ostacoli possibilmente presenti sul tracciato.
+In assenza di ostruzioni Stanley naviga ad una distanza costante dalla traccia di riferimento.
+Nel caso un ostacolo si presenti sulla traiettoria corrente, il pianificatore programma dei graduali cambiamenti nell'offset laterale in modo da evitare l'ostacolo con una manovra accettabile in termini di dinamica del veicolo.
+
+Questo pianificatore è progettato come un semplice algoritmo di ricerca che minimizza una combinazione lineare di funzioni di costo continue, il tutto tramite un modello fissato di veicolo.
+Il modello del veicolo considera vincoli cinematici e dinamici tra cui: la massima accelerazione laterale, massimo angolo di sterzo, la derivata massima dell'angolo di sterzo e la massima decelerazione.
+Le funzioni di costo penalizzano muoversi sopra ad ostacoli, lasciare il corridoio definito nel file RDDF e avere un offset laterale rispetto al centro stimato della traccia.
+Questi vincoli soft generano una classifica di traiettorie ammissibili, Stanley esegue la migliore di quelle disponibili.
+
+Ad ogni ciclo il pianificatore considera le traiettorie derivanti da uno spazio bidimensionale.
+La prima dimensione rappresenta l'offset laterale da aggiungere alla traccia di riferimento; questo parametro permette a Stanley di muoversi a destra e sinistra del tracciato rimanendo sempre sostanzialmente parallelo al percorso.
+Il secondo parametro descrive la velocità con cui il veicolo effettua questo cambiamento di offset.
+
+Stanley valuta una moltitudine di traiettorie che vengono validate tramite un modello del veicolo.
+
+In base alla velocità d'esecuzione le manovre vengono dette {\em swerves} quando evitano l'ostacolo nel minor tempo possibile e {\em nudges} se lo fanno il più dolcemente possibile.
+Questi due tipi di manovre coprono in modo adeguato lo spettro di possibili spostamenti necessari ad effettuare {\em obstacle avoidance} ad alta velocità.
+I cambiamenti repentini di offset laterale possono anche comportare delle frenate per rispettare i vincoli sulla massima accelerazione laterale (fissata a 0.75 $m/s^2$).
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.1]{imgstanleynudgeswerves}
+	\caption{Esempi di manovre valutate da Stanley: (a) swerves, (b) nudges.\label{imgstanleynudgeswerves}}
+\end{figure}
+Il pianificatore online viene eseguito ad una frequenza di 10 Hz ed è completamente ignorante della reale deviazione del veicolo rispetto al percorso desiderato.
+Questo errore viene gestito dal controllore di basso livello per lo sterzo; in questo modo le traiettorie risultano sempre continue.
+
+
+
+
+
+
+
 
 
 
