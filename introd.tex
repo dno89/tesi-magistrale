@@ -52,7 +52,7 @@ Pur trattandosi di una visione ancora futuristica, il crescente interesse da par
 
 \section{PROUD 2013}
 
-{\em PROUD} (Public ROad Urban Driverless) è stato un importante test, tenuto a Parma il 12 giugno 2013, in cui VISLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal caompus dell'Università di Parma, ha portato la macchina in centro città.
+{\em PROUD} (Public ROad Urban Driverless) è stato un importante test, tenuto a Parma il 12 giugno 2013, in cui VISLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal campus dell'Università di Parma, ha portato la macchina in centro città.
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=0.5]{imgbraive}
@@ -72,7 +72,7 @@ Lo scopo della presente tesi è stato quello di sviluppare un pianificatore di p
 \section{Stato dell'arte}
 
 Come già anticipato, la ricerca nell'ambito dei veicoli autonomi suscita un interesse sempre maggiore e nell'ultimo decennio sono stati compiuti enormi passi in avanti.
-Di particolare interesse sono le competizioni indette dalla {\em DARPA}\footnote{DARPA, Defense Advanced Research Projects Agency, è un agenzia del dipartimento di difesa Americano, resposabile dello sviluppo di nuove tecnologie ad uso militare} che hanno segnato delle pietre miliari nei progressi della ricerca sui veicoli autonomi.
+Di particolare interesse sono le competizioni indette dalla {\em DARPA}\footnote{DARPA, Defense Advanced Research Projects Agency, è un agenzia del dipartimento di difesa Americano, responsabile dello sviluppo di nuove tecnologie ad uso militare} che hanno segnato delle pietre miliari nei progressi della ricerca sui veicoli autonomi.
 
 Nel 2004 la prima DARPA Grand Challenge richiedeva ai veicoli partecipanti di percorrere una strada di circa 240 Km nel deserto del Mojave, in modo del tutto autonomo \cite{DARPAGC01, DARPAGC02}.
 Il premio in palio per il primo classificato era di 1 milione di dollari, ma nessun robot riuscì a completare con successo tutto il percorso quindi non fu dichiarato nessun vincitore.
@@ -151,7 +151,7 @@ Variando l'offset laterale a destra e sinistra del tracciato di riferimento, Sta
 
 La traiettoria di riferimento è una versione più morbida %{\em smooth} %FIXME: lascio questo inglese????
 del percorso fornito nel file RDDF.
-Da notare che questa traiettoria non ha nessuna pretesa di ottimalità, ma serve soltanto per fissare un comodo sistema di riferimento lungo tuttoil tracciato.
+Da notare che questa traiettoria non ha nessuna pretesa di ottimalità, ma serve soltanto per fissare un comodo sistema di riferimento lungo tutto il tracciato.
 Il procedimento per ottenerla è detto {\em Path Smoothing} e viene eseguito offline prima di navigare il percorso.
 
 Il processo di Path Smoothing consta di diverse fasi:
@@ -169,7 +169,7 @@ Il processo di Path Smoothing consta di diverse fasi:
 	\end{split}
 	\end{equation}
 	\end{center}
-	dove il primo termine indica la distanza dei nuovi punti da quelli di riferimento, il secondo rappresenta la curvatura della traccia e l'ultimo è costituito da una funzione barriera differenziabile $f_\text{RDDF}\left(x_n\right)$ che tente ad infinito quando $x_n$ si avvicina al bordo del corridoio, ma è altrimenti trascurabile.
+	dove il primo termine indica la distanza dei nuovi punti da quelli di riferimento, il secondo rappresenta la curvatura della traccia e l'ultimo è costituito da una funzione barriera differenziabile $f_\text{RDDF}\left(x_n\right)$ che tende ad infinito quando $x_n$ si avvicina al bordo del corridoio, ma è altrimenti trascurabile.
 	Il parametro $\beta$ permette di scegliere la quantità di ``smoothing'' da applicare.
 	\item Successivamente si esegue un'interpolazione tramite Spline cubiche \cite{NUMENG} in modo da ottenere un percorso differenziabile.
 	\item Il passo finale è quello di calcolo delle velocità limite associate considerando 3 contributi: (a) La velocità massima indicata nel file RDDF, (b) La velocità limite derivante dal vincolo di massima accelerazione laterale, (c) La massima velocità derivante dal limite sulla decelerazione. 
@@ -201,6 +201,31 @@ I cambiamenti repentini di offset laterale possono anche comportare delle frenat
 \end{figure}
 Il pianificatore online viene eseguito ad una frequenza di 10 Hz ed è completamente ignorante della reale deviazione del veicolo rispetto al percorso desiderato.
 Questo errore viene gestito dal controllore di basso livello per lo sterzo; in questo modo le traiettorie risultano sempre continue.
+
+\FloatBarrier
+\subsection{Junior}
+Junior è un concorrente, nonché il secondo classificato, della DARPA Urban Challenge \cite{JUNIORENTRY}.
+Sviluppato dallo stesso team di Stanley, Junior è basato su una Volkswagen Passat wagon del 2006 equipaggiata con PC, sensori ed un sistema drive-by-wire personalizzato.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgjunior}
+	\caption{Il veicolo Junior.\label{imgjunior}}
+\end{figure}
+
+Ancora una volta prima di entrare nel dettaglio della tecniche di pianificazione è importante analizzare il contesto ed i requisiti della DARPA Urban Challenge, in quanto profondamente diversi da quelli della precedente Grand Challenge.
+
+Ai partecipanti viene fornito l'{\em RNDF} (Road Network Definition File).
+Questo file contiene informazioni geometriche sulle corsie, segnaletica orizzontale, segnali di stop, parcheggi e checkpoint speciali.
+Inoltre viene anche fornita una foto aerea ad alta risoluzione così che i team possano migliorare manualmente le informazione dell'RNDF.
+Durante la competizione ai vari team vengono fornite diverse missioni consistenti in una serie di checkpoint da visitare.
+In caso di contatto con altri veicoli le interazioni devono essere gestite secondo il codice stradale .
+Alcune manovre espressamente richieste dalla competizione sono: sorpasso di veicoli lenti o parcheggiati, gestione delle precedenze in incroci con segnali di precedenza multipli, immissione con traffico veloce, svolte a sinistra con traffico nella corsia opposto, parcheggio e inversione a U.
+
+\'E quindi evidente che, data la diversa natura dell'ambiente di operazione, anche gli approcci alla pianificazione devono essere totalmente differenti.
+
+Junior adotta una strategia di pianificazione a due fasi: la prima calcola una traiettoria fattibile con una versione adattata di A* e la seconda raffina il percorso fino ad ottenere una traiettoria ottima (localmente o globalmente) rispetto ad una funzione di costo.
+
+Come in \cite{JUNIORPLANNING} verrà esposta prima la tecnica di pianificazione nel caso di zone libere (come i parcheggi) e successivamente quella utilizzata in ambiente strutturato (navigazione di una corsia).
 
 
 

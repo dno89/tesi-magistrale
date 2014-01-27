@@ -54,6 +54,11 @@
 \DeclareMathOperator{\sgn}{sgn}
 \newcommand{\argmin}{\operatornamewithlimits{argmin}}
 
+%sub and superscript in normal text
+\newcommand{\superscript}[1]{\ensuremath{^{\textrm{#1}}}}
+\newcommand{\subscript}[1]{\ensuremath{_{\textrm{#1}}}}
+
+
 \providecommand{\norm}[1]{\lVert#1\rVert}
 \providecommand{\abs}[1]{\lvert#1\rvert}
 %%~
@@ -107,7 +112,7 @@
 \input{RINGRAZIAMENTI}
 \clearpage
 \addcontentsline{toc}{chapter}{Bibliografia}
-\bibliographystyle{plain}
+\bibliographystyle{abbrv}
 \bibliography{public} 		% ATTENZIONE se
                             % non avete la variabile di ambiente BIBINPUTS
                             % correttamente impostata non vi trova tesid.bib !!

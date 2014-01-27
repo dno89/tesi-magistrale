@@ -1,45 +1,65 @@
 \begin{thebibliography}{10}
 
 \bibitem{NUMENG}
-Canale Chapra.
-\newblock {\em Numerical Methods for Engineers}.
+C.~Chapra.
+\newblock {\em Numerical Methods for Engineers\/}.
 
 \bibitem{DARPAURBAN}
 DARPA.
 \newblock Urban challenge.
+\newblock http://archive.darpa.mil/grandchallenge/.
+
+\bibitem{JUNIORENTRY}
+S.~T. D.~D. David~Stavens, Antone~Vogt.
+\newblock Junior: The stanford entry in the urban challenge.
+\newblock {\em Journal of Field Robotic\/}, 2008.
 
 \bibitem{ADAS}
-Dorde~Vuletic Dejan~Mitrovic.
+D.~V. Dejan~Mitrovic.
 \newblock A survey of advanced driver assistance systems (adas).
+\newblock type, University of Belgrade, Belgrade, Serbia, date.
+
+\bibitem{JUNIORPLANNING}
+M.~M. J.~D. Dmitri~Dolgov, Sebastian~Thrun.
+\newblock Path planning for autonomous vehicles in unknown semi-structured
+  environments.
+\newblock {\em The International Journal of Robotics Research\/}, April 2010.
 
 \bibitem{ELVIK}
-Rune Elvik.
+R.~Elvik.
 \newblock Speed and road safety. synthesis of evidence from evaluation studies.
-\newblock pages (1908):56--69.
+\newblock {\em Transportation Research Record\/}, pp. (1908):56--69, 2005.
 
 \bibitem{ECDGET}
-European Commission Directorate-General for Energy and Transport.
+E.~C. D.-G. for Energy e Transport.
 \newblock Energy and transport in figures - statistical pocketbook 2010.
+\newblock type, European Commission Directorate-General for Energy and
+  Transport, 2010.
 
 \bibitem{DARPAGC01}
-Martin~Buehler Karl~Iagnemma.
+M.~B. Karl~Iagnemma.
 \newblock Special issue: Special issue on the darpa grand challenge, part 1.
+\newblock {\em Journal of Field Robotics\/}, August 2006.
 
 \bibitem{DARPAGC02}
-Martin~Buehler Karl~Iagnemma.
+M.~B. Karl~Iagnemma.
 \newblock Special issue: Special issue on the darpa grand challenge, part 2.
+\newblock {\em Journal of Field Robotics\/}, September 2006.
 
 \bibitem{FRENET}
-Spivak Michael.
+S.~Michael.
 \newblock {\em A Comprehensive Introduction to Differential Geometry (Volume
-  Two)}.
+  Two)\/}.
+\newblock Publish or Perish, Inc., 1999.
 
 \bibitem{ERSO_ASR08}
-European Road~Safety Observatory.
+E.~R.~S. Observatory.
 \newblock Annual statistical report, 2008.
+\newblock type, European Road Safety Observatory, 2008.
 
 \bibitem{STANLEY}
-Hendrik Dahlkamp David~Stavens Sebastian~Thrun, Mike~Montemerlo.
+H.~D. D.~S. Sebastian~Thrun, Mike~Montemerlo.
 \newblock Stanley: The robot that won the darpa grand challenge.
+\newblock {\em Journal of Field Robotics\/}, 2006.
 
 \end{thebibliography}
