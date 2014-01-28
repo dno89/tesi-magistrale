@@ -17,45 +17,45 @@ Too many commas in name 1 of "Dmitri Dolgov, Sebastian Thrun, Michael Montemerlo
 while executing---line 1385 of file abbrv.bst
 Too many commas in name 1 of "Sebastian Thrun, Mike Montemerlo, Hendrik Dahlkamp, David Stavens" for entry STANLEY
 while executing---line 1385 of file abbrv.bst
-You've used 13 entries,
+You've used 14 entries,
             2594 wiz_defined-function locations,
-            662 strings with 6264 characters,
-and the built_in function-call counts, 3162 in all, are:
-= -- 291
-> -- 106
+            670 strings with 6422 characters,
+and the built_in function-call counts, 3496 in all, are:
+= -- 324
+> -- 118
 < -- 1
-+ -- 48
-- -- 32
-* -- 149
-:= -- 561
-add.period$ -- 38
-call.type$ -- 13
-change.case$ -- 56
++ -- 53
+- -- 36
+* -- 181
+:= -- 616
+add.period$ -- 41
+call.type$ -- 14
+change.case$ -- 61
 chr.to.int$ -- 0
-cite$ -- 15
-duplicate$ -- 148
-empty$ -- 283
-format.name$ -- 32
-if$ -- 660
+cite$ -- 16
+duplicate$ -- 159
+empty$ -- 311
+format.name$ -- 36
+if$ -- 726
 int.to.chr$ -- 0
-int.to.str$ -- 13
-missing$ -- 11
-newline$ -- 67
-num.names$ -- 26
-pop$ -- 56
+int.to.str$ -- 14
+missing$ -- 12
+newline$ -- 72
+num.names$ -- 28
+pop$ -- 58
 preamble$ -- 1
-purify$ -- 42
+purify$ -- 46
 quote$ -- 0
-skip$ -- 107
+skip$ -- 113
 stack$ -- 0
-substring$ -- 144
-swap$ -- 34
+substring$ -- 174
+swap$ -- 37
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 48
+type$ -- 52
 warning$ -- 2
-while$ -- 29
-width$ -- 15
-write$ -- 133
+while$ -- 33
+width$ -- 16
+write$ -- 144
 (There were 6 error messages)

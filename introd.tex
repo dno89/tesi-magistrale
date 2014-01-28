@@ -248,14 +248,50 @@ Il funzionamento di Hybrid-state A* (HSA*) è il seguente.
 Come nell'algoritmo originale, lo spazio di ricerca è discretizzato ed il grafo è sovraimposto ad una griglia le cui celle determinano il vicinato durante la ricerca.
 A differenza di A* però, HSA* associa uno stato continuo del veicolo ad ogni cella della griglia.
 La ricerca poi procede nel seguente modo: quando un nodo è prelevato dalla frontiera viene espanso applicando diverse azioni di sterzata (sono state definite 3 possibili azioni: movimento rettilineo, sterzata massima a destra e sterzata massima a sinistra) allo stato del veicolo corrispondente a quella cella ed i nuovi figli vengono generati utilizzando un modello cinematico del veicolo.
-Per ognuno dei nuovi nodi figlio, si calcola in quale cella della griglia cada il loro stato continuo e, se la cella è già presente, lo si aggiunge alla frontiera solo se il costo è minore di quello corrente (rimuovendo il nodo precedentemente presente).
-
-In questo modo è garantito che le traiettorie generate da HSA* siano guidabili, ma non ottime a causa della discretizzazione dei controlli ed al fatto che solo un vertice del grafo viene tenuto per ogni cella.
+Per ognuno dei nuovi nodi figlio, si calcola in quale cella della griglia cada %FIXME o cade??
+ il loro stato continuo e lo si aggiunge alla frontiera solo se il costo è minore di quello corrente (eventualmente rimuovendo il nodo precedentemente presente).
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.3\textwidth]{imghsa}
 	\caption{Esempio di grafo a stato continuo sovrapposto alla griglia.\label{imghsa}}
 \end{figure}
+In questo modo è garantito che le traiettorie generate da HSA* siano guidabili, ma non ottime a causa della discretizzazione dei controlli ed al fatto che solo un vertice del grafo viene tenuto per ogni cella.
+
+Per svolgere questa ricerca informata vengono utilizzate due euristiche: ``non-olonoma senza ostacoli'' e ``olonoma con ostacoli''.
+
+L'euristica ``non-olonoma senza ostacoli'', come suggerisce il nome, ignora la presenza di ostacoli, ma tiene in considerazione la natura non olonoma del veicolo.
+Per valutare questa euristica viene calcolato il costo del percorso a lunghezza minima per raggiungere il goal, da ogni cella dello spazio 4D $\left(x, y, \theta, r\right)$, ipotizzando un ambiente privo di ostacoli.
+Questo calcolo può essere fatto tramite espansione analitica \cite{REEDSSHEPP} e, trascurando completamente gli ostacoli, la mappa dell'euristica non dipende dalle particolari condizioni a tempo d'esecuzione: è possibile precalcolare offline l'intera mappa.
+
+La seconda euristica, ``olonoma con ostacoli'', è duale della prima: ignora la natura non-olonoma della macchina, ma usa la mappa degli ostacoli per calcolare la distanza minima al goal tramite programmazione dinamica in 2D.
+Lo stato tridimensionale del veicolo viene proiettato in due dimensioni prendendo una funzione di costo $f^\prime\left(x, y\right) = \min\limits_\theta f\left(x, y, \theta\right)$.
+In questo modo una rapida ricerca in 2D può guidare la ben più pesante ricerca in 4D in modo da non sprecare tempo esplorando percorsi in prossimità di ostacoli convessi o vicoli ciechi.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgjuniorheuristics}
+	\caption{La distanza Euclidea espande 27790 nodi (a), l'euristica ``non-olonoma senza ostacoli'' si comporta meglio espandendo 12196 nodi (b), ma porta ad esplorazioni inutili in presenza di molti ostacoli espandendo 37181 nodi(c); in questo caso l'euristica ``olonoma con ostacoli'' espande solamente 11302 nodi (d) \label{imgjuniorheuristics}}
+\end{figure}
+
+Entrambe le euristiche funzionano meglio della semplice distanza Euclidea dal goal, ma ognuna garantisce buone prestazioni sotto alcune condizioni.
+Come mostra la figura \ref{imgjuniorheuristics} l'euristica ``non-olonoma senza ostacoli'' funziona molto bene nel caso in cui ci siano pochi ostacoli nell'ambiente, ma può portare all'esplorazione di molti percorsi chiusi nel caso di un ambiente molto ingombrato.
+Per contro l'euristica ``olonoma con ostacoli'' riesce a guidare velocemente la ricerca verso il goal quando sono presenti numerosi ostacoli.
+Essendo entrambe le euristiche matematicamente ammissibili è possibile prendere, per ogni cella, il massimo tra le due per ottenere ancora un'euristica ammissibile: così facendo si ottengono buone prestazioni in tutte le situazioni.
+
+Essendo questo metodo basato su una discretizzazione dei controlli, il robot non raggiungerà mai l'esatta posizione di goal.
+Per ovviare a questo problema, e migliorare le prestazioni, con una certa frequenza vengono tentate delle espansioni analitiche verso il goal.
+%Queste avvengono con le curva di Reed-Shepp \cite{REEDSSHEPP}:
+Ogni $N$ nodi espansi, oltre alle 3 manovre base, viene generato un figlio per espansione analitica con le curve di Reed-Shepp \cite{REEDSSHEPP}; se la traiettoria è priva di collisioni viene aggiunto un nuovo figlio.
+Il valore di $N$ decresce avvicinandosi al goal, quando è più probabile trovare una strada priva di ostacoli.
+
+La seconda fase di pianificazione consiste invece in un ottimizzazione numerica della traiettoria risultante in modo da migliorare lunghezza e dolcezza %FIXME smoothness
+della soluzione.
+
+
+
+
+
+
+
 
 
 

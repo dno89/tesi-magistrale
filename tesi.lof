@@ -9,5 +9,6 @@
 \contentsline {figure}{\numberline {8}{\ignorespaces Esempi di manovre valutate da Stanley: (a) swerves, (b) nudges.}}{9}{figure.0.8}
 \contentsline {figure}{\numberline {9}{\ignorespaces Il veicolo Junior.}}{10}{figure.0.9}
 \contentsline {figure}{\numberline {10}{\ignorespaces Esempio di grafo a stato continuo sovrapposto alla griglia.}}{12}{figure.0.10}
+\contentsline {figure}{\numberline {11}{\ignorespaces La distanza Euclidea espande 27790 nodi (a), l'euristica ``non-olonoma senza ostacoli'' si comporta meglio espandendo 12196 nodi (b), ma porta ad esplorazioni inutili in presenza di molti ostacoli espandendo 37181 nodi(c); in questo caso l'euristica ``olonoma con ostacoli'' espande solamente 11302 nodi (d) }}{13}{figure.0.11}
 \addvspace {10\p@ }
 \addvspace {10\p@ }
