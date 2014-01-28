@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  28 JAN 2014 13:06
+This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  28 JAN 2014 13:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -787,14 +787,14 @@ l.43
 
 
 
-] <img/imgbraive.jpg, id=120, 401.5pt x 248.93pt>
+] <img/imgbraive.jpg, id=122, 401.5pt x 248.93pt>
 File: img/imgbraive.jpg Graphic file (type jpg)
 
 <use img/imgbraive.jpg>
 Package pdftex.def Info: img/imgbraive.jpg used on input line 58.
 (pdftex.def)             Requested size: 200.7495pt x 124.46469pt.
 
-<img/imgproudtrack.png, id=121, 850.17625pt x 663.47874pt>
+<img/imgproudtrack.png, id=123, 850.17625pt x 663.47874pt>
 File: img/imgproudtrack.png Graphic file (type png)
 
 <use img/imgproudtrack.png>
@@ -810,7 +810,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 75.
 
-<img/imgdarpagc04.jpg, id=130, 1199.48125pt x 988.69376pt>
+<img/imgdarpagc04.jpg, id=132, 1199.48125pt x 988.69376pt>
 File: img/imgdarpagc04.jpg Graphic file (type jpg)
 
 <use img/imgdarpagc04.jpg>
@@ -820,7 +820,7 @@ Package pdftex.def Info: img/imgdarpagc04.jpg used on input line 84.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgbeerbottlepass.jpg, id=133, 1927.2pt x 1255.69125pt>
+<img/imgbeerbottlepass.jpg, id=135, 1927.2pt x 1255.69125pt>
 File: img/imgbeerbottlepass.jpg Graphic file (type jpg)
 
 <use img/imgbeerbottlepass.jpg>
@@ -831,7 +831,7 @@ Package pdftex.def Info: img/imgbeerbottlepass.jpg used on input line 94.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [3 <./img/imgproudtrack.png>]
-<img/imgdarpauc.jpg, id=143, 3517.14pt x 2344.76pt>
+<img/imgdarpauc.jpg, id=145, 3517.14pt x 2344.76pt>
 File: img/imgdarpauc.jpg Graphic file (type jpg)
  <use img/imgdarpauc.jpg>
 Package pdftex.def Info: img/imgdarpauc.jpg used on input line 109.
@@ -856,7 +856,7 @@ google / self-[]driving-[]car-[]test-[]steve-[]mahan .
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 124.
 
-<img/imgstanley.jpg, id=159, 201.53726pt x 134.30568pt>
+<img/imgstanley.jpg, id=161, 201.53726pt x 134.30568pt>
 File: img/imgstanley.jpg Graphic file (type jpg)
 
 <use img/imgstanley.jpg>
@@ -866,7 +866,7 @@ Package pdftex.def Info: img/imgstanley.jpg used on input line 127.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgrddf.png, id=161, 948.54375pt x 1016.79875pt>
+<img/imgrddf.png, id=163, 948.54375pt x 1016.79875pt>
 File: img/imgrddf.png Graphic file (type png)
  <use img/imgrddf.png>
 Package pdftex.def Info: img/imgrddf.png used on input line 144.
@@ -876,7 +876,7 @@ Package pdftex.def Info: img/imgrddf.png used on input line 144.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [6 <./img/imgdarpauc.jpg>] [7 <./img/imgstanley.jpg>]
-<img/imgstanleynudgeswerves.png, id=180, 2002.48125pt x 524.96124pt>
+<img/imgstanleynudgeswerves.png, id=182, 2002.48125pt x 524.96124pt>
 File: img/imgstanleynudgeswerves.png Graphic file (type png)
 
 <use img/imgstanleynudgeswerves.png>
@@ -888,13 +888,13 @@ Package pdftex.def Info: img/imgstanleynudgeswerves.png used on input line 199.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [8 <./img/imgrddf.png>] [9 <./img/imgstanleynudgeswerves.png>]
-<img/imgjunior.jpg, id=196, 1606.0pt x 1204.5pt>
+<img/imgjunior.jpg, id=198, 1606.0pt x 1204.5pt>
 File: img/imgjunior.jpg Graphic file (type jpg)
  <use img/imgjunior.jpg>
 Package pdftex.def Info: img/imgjunior.jpg used on input line 211.
 (pdftex.def)             Requested size: 411.93877pt x 308.95378pt.
 
-[10 <./img/imgjunior.jpg>] <img/imghsa.png, id=204, 252.945pt x 257.46187pt>
+[10 <./img/imgjunior.jpg>] <img/imghsa.png, id=206, 252.945pt x 257.46187pt>
 File: img/imghsa.png Graphic file (type png)
 
 <use img/imghsa.png>
@@ -904,7 +904,7 @@ Package pdftex.def Info: img/imghsa.png used on input line 255.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgjuniorheuristics.png, id=206, 884.55469pt x 755.07094pt>
+<img/imgjuniorheuristics.png, id=208, 884.55469pt x 755.07094pt>
 File: img/imgjuniorheuristics.png Graphic file (type png)
 
 <use img/imgjuniorheuristics.png>
@@ -920,21 +920,28 @@ Overfull \hbox (0.15706pt too wide) in paragraph at lines 275--279
 mostra la figu-ra [][]11[][] l'euris-ti-ca ``non-olonoma
  []
 
-[12 <./img/imghsa.png>]) (./cap1.tex [13 <./img/imgjuniorheuristics.png>]
+[12 <./img/imghsa.png>] [13 <./img/imgjuniorheuristics.png>]
+<img/imgjuniorstructured.png, id=232, 805.50937pt x 329.73187pt>
+File: img/imgjuniorstructured.png Graphic file (type png)
+
+<use img/imgjuniorstructured.png>
+Package pdftex.def Info: img/imgjuniorstructured.png used on input line 320.
+(pdftex.def)             Requested size: 411.93877pt x 168.6239pt.
+) (./cap1.tex [14 <./img/imgjuniorstructured.png>]
 Capitolo 1.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20.74> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
-) (./app1.tex [14
+) (./app1.tex [15
 
 ]
 Appendice A.
-[15
+[16
 
-]) (./RINGRAZIAMENTI.tex [16]) [17
+]) (./RINGRAZIAMENTI.tex [17]) [18
 
 ] (./tesi.bbl)
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 125.
- [18
+ [19
 
 
 ]
@@ -947,11 +954,11 @@ Package rerunfilecheck Info: File `tesi.out' has not changed.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 125.
  ) 
 Here is how much of TeX's memory you used:
- 8689 strings out of 495059
- 122856 string characters out of 3182030
- 214966 words of memory out of 3000000
- 11582 multiletter control sequences out of 15000+200000
- 48732 words of font info for 98 fonts, out of 3000000 for 9000
+ 8699 strings out of 495059
+ 123063 string characters out of 3182030
+ 215081 words of memory out of 3000000
+ 11587 multiletter control sequences out of 15000+200000
+ 49868 words of font info for 99 fonts, out of 3000000 for 9000
  14 hyphenation exceptions out of 8191
  36i,17n,47p,499b,424s stack positions out of 5000i,500n,10000p,200000b,50000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
@@ -963,10 +970,10 @@ urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/us
 yr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on tesi.pdf (23 pages, 7890174 bytes).
+Output written on tesi.pdf (24 pages, 8422666 bytes).
 PDF statistics:
- 299 PDF objects out of 1000 (max. 8388607)
- 246 compressed objects within 3 object streams
- 70 named destinations out of 1000 (max. 500000)
- 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 311 PDF objects out of 1000 (max. 8388607)
+ 256 compressed objects within 3 object streams
+ 73 named destinations out of 1000 (max. 500000)
+ 146 words of extra memory for PDF output out of 10000 (max. 10000000)
 

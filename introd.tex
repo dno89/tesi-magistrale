@@ -212,20 +212,19 @@ Sviluppato dallo stesso team di Stanley, Junior è basato su una Volkswagen Pass
 	\caption{Il veicolo Junior.\label{imgjunior}}
 \end{figure}
 
-Ancora una volta prima di entrare nel dettaglio della tecniche di pianificazione è importante analizzare il contesto ed i requisiti della DARPA Urban Challenge, in quanto profondamente diversi da quelli della precedente Grand Challenge.
+Ancora una volta, prima di entrare nel dettaglio della tecniche di pianificazione è importante analizzare il contesto ed i requisiti della DARPA Urban Challenge, in quanto profondamente diversi da quelli della precedente Grand Challenge.
 
-Ai partecipanti viene fornito l'{\em RNDF} (Road Network Definition File).
-Questo file contiene informazioni geometriche sulle corsie, segnaletica orizzontale, segnali di stop, parcheggi e checkpoint speciali.
+Ai partecipanti viene fornito l'{\em RNDF} (Road Network Definition File); questo file contiene informazioni geometriche sulle corsie, segnaletica orizzontale, segnali di stop, parcheggi e checkpoint speciali.
 Inoltre viene anche fornita una foto aerea ad alta risoluzione così che i team possano migliorare manualmente le informazione dell'RNDF.
-Durante la competizione ai vari team vengono fornite diverse missioni consistenti in una serie di checkpoint da visitare.
+Durante la competizione ai vari team vengono assegnate diverse missioni consistenti in una serie di checkpoint da visitare.
 In caso di contatto con altri veicoli le interazioni devono essere gestite secondo il codice stradale .
 Alcune manovre espressamente richieste dalla competizione sono: sorpasso di veicoli lenti o parcheggiati, gestione delle precedenze in incroci con segnali di precedenza multipli, immissione con traffico veloce, svolte a sinistra con traffico nella corsia opposto, parcheggio e inversione a U.
 
-\'E quindi evidente che, data la diversa natura dell'ambiente di operazione, anche gli approcci alla pianificazione devono essere totalmente differenti.
+\'E quindi evidente che, data la diversa natura dell'ambiente rispetto alla Grand Challenge, anche gli approcci alla pianificazione devono essere totalmente differenti.
 
 Junior adotta una strategia di pianificazione a due fasi: la prima calcola una traiettoria fattibile con una versione adattata di A* e la seconda raffina il percorso fino ad ottenere una traiettoria ottima (localmente o globalmente) rispetto ad una funzione di costo.
 
-Come in \cite{JUNIORPLANNING} verrà prima esposta la tecnica di pianificazione nel caso di zone libere (come i parcheggi) e successivamente quella utilizzata in ambiente semi-strutturato (navigazione di una corsia).
+Seguendo \cite{JUNIORPLANNING} verrà prima esposta la tecnica di pianificazione nel caso di zone libere (come i parcheggi) e successivamente le modifiche per l'adattamento ad ambienti semi-strutturati (navigazione di una corsia).
 
 Inizialmente quindi l'assunto è che il robot sia dotato di adeguate capacità percettive e di localizzazione e {\em che l'ambiente non sia strutturato}.
 
@@ -236,18 +235,19 @@ I dati di input sono:
 	\item Lo stato iniziale del robot $s_0 = \left(x, y, \theta\right)_0$ (posizione ed orientamento in un sistema di riferimento globale).
 	\item Lo stato {\em goal} $s_g = \left(x, y, \theta\right)_g$.
 \end{itemize}
-L'output desiderato è una traiettoria (ovvero una sequenza di stati $s_0, s_1, \dots , s_n = s_g$ con risoluzione spaziale $\delta_s$ tale che $\left\|s_i - s_{i+1}\right\| < \delta_s$) che sia sicura (priva di collisioni), quasi a lunghezza minima, smooth e soddisfi i vincoli cinematici del veicolo (raggio massimo di curvatura).
+L'output desiderato è una traiettoria (ovvero una sequenza di stati $s_0, s_1, \dots , s_n = s_g$ con risoluzione spaziale $\delta_s$ tale che $\left\|s_i - s_{i+1}\right\| < \delta_s$) che sia sicura (priva di collisioni), quasi a lunghezza minima, smooth %FIXME
+ e soddisfi i vincoli cinematici del veicolo (raggio massimo di curvatura).
 Da notare che la velocità non viene considerata in questa fase di pianificazione: l'assunto è invece che il veicolo si muova ad una velocità costante $v_0$; dopo aver trovato una traiettoria fattibile il profilo di velocità finale viene determinato come una funzione della curvatura e della prossimità degli ostacoli.
 
-Questa fase utilizza una variante dell'algoritmo A* \cite{HARTASTAR} applicata allo spazio cinematico tridimensionale del veicolo con un'opportuna regola di aggiornamento dei nodi per gestire il fatto che lo stato è continuo.
-Inoltre per ragioni pratiche lo stato è stato aumentato a 4 dimensioni $\left(x, y, \theta, r\right)$ dove $r \in \left\{0, 1\right\}$ indica la direzione del moto: in avanti o retromarcia.
-Utilizzando la direzione del moto è possibile applicare penalità alla guida in retromarcio ed ai cambi del verso di guida.
-La prima penalità moltiplica la lunghezza del segmento perso all'indietro, mentre la seconda è una penalità additiva sommata tutte le volte che il robot inverte la direzione del moto.
+Questa fase utilizza questa variante dell'algoritmo A* \cite{HARTASTAR} applicata allo spazio cinematico tridimensionale del veicolo con un'opportuna regola di aggiornamento dei nodi per gestire il fatto che si tratta di uno stato continuo.
+Durante la ricerca lo stato viene aumentato a 4 dimensioni $\left(x, y, \theta, r\right)$ dove $r \in \left\{0, 1\right\}$ indica la direzione del moto: in avanti o retromarcia.
+Utilizzando la direzione del moto è possibile applicare penalità alla guida in retromarcia ed ai cambi del verso di guida.
+%La prima penalità moltiplica la lunghezza del segmento perso all'indietro, mentre la seconda è una penalità additiva sommata tutte le volte che il robot inverte la direzione del moto.
 
 Il funzionamento di Hybrid-state A* (HSA*) è il seguente.
-Come nell'algoritmo originale, lo spazio di ricerca è discretizzato ed il grafo è sovraimposto ad una griglia le cui celle determinano il vicinato durante la ricerca.
+Come nell'algoritmo originale, lo spazio di ricerca è discretizzato ed il grafo di ricerca è sovraimposto ad una griglia le cui celle determinano il vicinato dei vari nodi.
 A differenza di A* però, HSA* associa uno stato continuo del veicolo ad ogni cella della griglia.
-La ricerca poi procede nel seguente modo: quando un nodo è prelevato dalla frontiera viene espanso applicando diverse azioni di sterzata (sono state definite 3 possibili azioni: movimento rettilineo, sterzata massima a destra e sterzata massima a sinistra) allo stato del veicolo corrispondente a quella cella ed i nuovi figli vengono generati utilizzando un modello cinematico del veicolo.
+La ricerca poi procede nel seguente modo: quando un nodo è prelevato dalla frontiera viene espanso applicando diverse azioni di sterzata (sono state definite 3 possibili azioni: movimento rettilineo, sterzata massima a destra e sterzata massima a sinistra) allo stato del veicolo corrispondente a quel nodo. I nuovi figli vengono generati utilizzando un modello cinematico del veicolo.
 Per ognuno dei nuovi nodi figlio, si calcola in quale cella della griglia cada %FIXME o cade??
  il loro stato continuo e lo si aggiunge alla frontiera solo se il costo è minore di quello corrente (eventualmente rimuovendo il nodo precedentemente presente).
 \begin{figure}[h]
@@ -255,17 +255,17 @@ Per ognuno dei nuovi nodi figlio, si calcola in quale cella della griglia cada %
 	\includegraphics[width=0.3\textwidth]{imghsa}
 	\caption{Esempio di grafo a stato continuo sovrapposto alla griglia.\label{imghsa}}
 \end{figure}
-In questo modo è garantito che le traiettorie generate da HSA* siano guidabili, ma non ottime a causa della discretizzazione dei controlli ed al fatto che solo un vertice del grafo viene tenuto per ogni cella.
+In questo modo è garantito che le traiettorie generate da HSA* siano realizzabili, ma non ottime a causa della discretizzazione dei controlli ed al fatto che solo un vertice del grafo viene tenuto per ogni cella.
 
 Per svolgere questa ricerca informata vengono utilizzate due euristiche: ``non-olonoma senza ostacoli'' e ``olonoma con ostacoli''.
 
 L'euristica ``non-olonoma senza ostacoli'', come suggerisce il nome, ignora la presenza di ostacoli, ma tiene in considerazione la natura non olonoma del veicolo.
-Per valutare questa euristica viene calcolato il costo del percorso a lunghezza minima per raggiungere il goal, da ogni cella dello spazio 4D $\left(x, y, \theta, r\right)$, ipotizzando un ambiente privo di ostacoli.
+Per valutare questa euristica viene calcolato il costo del percorso a lunghezza minima per raggiungere il goal da ogni cella dello spazio 4D $\left(x, y, \theta, r\right)$, ipotizzando un ambiente privo di ostacoli.
 Questo calcolo può essere fatto tramite espansione analitica \cite{REEDSSHEPP} e, trascurando completamente gli ostacoli, la mappa dell'euristica non dipende dalle particolari condizioni a tempo d'esecuzione: è possibile precalcolare offline l'intera mappa.
 
-La seconda euristica, ``olonoma con ostacoli'', è duale della prima: ignora la natura non-olonoma della macchina, ma usa la mappa degli ostacoli per calcolare la distanza minima al goal tramite programmazione dinamica in 2D.
+La seconda euristica, ``olonoma con ostacoli'', è duale della prima: ignora la natura non-olonoma della vettura, ma usa la mappa degli ostacoli per calcolare la distanza minima al goal tramite programmazione dinamica in 2D.
 Lo stato tridimensionale del veicolo viene proiettato in due dimensioni prendendo una funzione di costo $f^\prime\left(x, y\right) = \min\limits_\theta f\left(x, y, \theta\right)$.
-In questo modo una rapida ricerca in 2D può guidare la ben più pesante ricerca in 4D in modo da non sprecare tempo esplorando percorsi in prossimità di ostacoli convessi o vicoli ciechi.
+Così facendo la rapida ricerca in 2D può guidare la ben più pesante ricerca in 4D in modo da non sprecare tempo esplorando percorsi in prossimità di ostacoli convessi o vicoli ciechi.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imgjuniorheuristics}
@@ -280,7 +280,7 @@ Essendo entrambe le euristiche matematicamente ammissibili è possibile prendere
 Essendo questo metodo basato su una discretizzazione dei controlli, il robot non raggiungerà mai l'esatta posizione di goal.
 Per ovviare a questo problema, e migliorare le prestazioni, con una certa frequenza vengono tentate delle espansioni analitiche verso il goal.
 %Queste avvengono con le curva di Reed-Shepp \cite{REEDSSHEPP}:
-Ogni $N$ nodi espansi, oltre alle 3 manovre base, viene generato un figlio per espansione analitica con le curve di Reed-Shepp \cite{REEDSSHEPP}; se la traiettoria è priva di collisioni viene aggiunto un nuovo figlio.
+Ogni $N$ nodi espansi, oltre alle 3 manovre base, viene generato un figlio per espansione analitica con le curve di Reed-Shepp\footnote{Queste curva forniscono la traiettoria {\em ottima} tra due punti per un veicolo non-olonomo in assenza di ostacoli.} \cite{REEDSSHEPP}; se la traiettoria è priva di collisioni viene aggiunto un nuovo figlio.
 Il valore di $N$ decresce avvicinandosi al goal, quando è più probabile trovare una strada priva di ostacoli.
 
 La seconda fase di pianificazione consiste invece in un ottimizzazione numerica della traiettoria risultante in modo da migliorare lunghezza e dolcezza %FIXME smoothness
@@ -301,7 +301,28 @@ w_o \sum\limits_{i=1}^{N}\sigma_o\left(\left|\mathbf{x}_i - \mathbf{o}_i\right| 
 \end{split}
 \end{equation}
 \end{center}
+dove  $\kappa_{\max}$ è la massima curvatura del percorso (derivante dalla curvatura massima del veicolo), $\sigma_o$ e $\sigma_k$ sono funzioni di penalizzazione quadratiche e $w_o$, $w_k$, $w_s$ sono dei pesi.
+Il primo termine penalizza le collisioni con gli ostacoli, il secondo impone il vincolo di massima curvatura ed il terzo misura la levigatezza %FIXME smoothness???????
+del percorso.
 
+Dopo questa fase di ottimizzazione non vi è più garanzia che la traiettoria sia libera da collisioni.
+Per mantenere questa garanzia l'intero percorso viene testato considerando anche le dimensioni del veicolo.
+I punti che collidono con ostacoli vengono ancorati alla loro posizione originale (determinata da HSA*) e viene ripetuta la fase di ottimizzazione con questi punti di posizione fissata.
+Questo processo viene ripetuto fino ad ottenere un percorso completamente privo di collisioni.
+
+La tecnica di pianificazione appena esposta è valida nel caso in cui l'ambiente sia non strutturato, ovvero sia possibile navigare liberamente tutte le aree prive di ostacoli.
+
+Affrontare un ambiente strutturato richiede invece delle modifiche.
+In particolare sia nella prima che nella seconda fase vengono aggiunti dei contributi di costo che penalizzano le azioni che portano il veicolo fuori dalle corsie previste.
+Nella prima fase anche l'euristica ``olonoma con ostacoli'' viene modificata in modo da tener conto di questa penalità.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgjuniorstructured}
+	\caption{Valore dell'euristica ``olonoma con ostacoli'' prima (a) e dopo (b) l'aggiunta di corsie.\label{imgjuniorstructured}}
+\end{figure}
+La figura \ref{imgjuniorstructured} mostra come si modifica il valore dell'euristica aggiungendo una struttura all'ambiente.
+In questo modo Junior è in grado di gestire le diverse situazioni richieste dalla DARPA Urban Challenge.
+\FloatBarrier
 
 
 
