@@ -36,6 +36,12 @@ E.~C. D.-G. for Energy e Transport.
 \newblock type, European Commission Directorate-General for Energy and
   Transport, 2010.
 
+\bibitem{HARTASTAR}
+P.~E. Hart, N.~J. Nilsson e B.~Raphael.
+\newblock A formal basis for the heuristic determination of minimum cost paths.
+\newblock {\em IEEE Transactions on Systems Science and Cybernetics\/},
+  vol.~SSC-4(2):pp.~100--107, 1968.
+
 \bibitem{DARPAGC01}
 M.~B. Karl~Iagnemma.
 \newblock Special issue: Special issue on the darpa grand challenge, part 1.

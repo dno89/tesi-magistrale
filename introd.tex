@@ -225,8 +225,37 @@ Alcune manovre espressamente richieste dalla competizione sono: sorpasso di veic
 
 Junior adotta una strategia di pianificazione a due fasi: la prima calcola una traiettoria fattibile con una versione adattata di A* e la seconda raffina il percorso fino ad ottenere una traiettoria ottima (localmente o globalmente) rispetto ad una funzione di costo.
 
-Come in \cite{JUNIORPLANNING} verrà esposta prima la tecnica di pianificazione nel caso di zone libere (come i parcheggi) e successivamente quella utilizzata in ambiente strutturato (navigazione di una corsia).
+Come in \cite{JUNIORPLANNING} verrà prima esposta la tecnica di pianificazione nel caso di zone libere (come i parcheggi) e successivamente quella utilizzata in ambiente semi-strutturato (navigazione di una corsia).
 
+Inizialmente quindi l'assunto è che il robot sia dotato di adeguate capacità percettive e di localizzazione e {\em che l'ambiente non sia strutturato}.
+
+La prima fase d'elaborazione utilizza un algoritmo di ricerca euristica detto ``Hybrid-state A*''.
+I dati di input sono:
+\begin{itemize}
+	\item Una mappa di ostacoli, nello specifico una griglia discretizzata.
+	\item Lo stato iniziale del robot $s_0 = \left(x, y, \theta\right)_0$ (posizione ed orientamento in un sistema di riferimento globale).
+	\item Lo stato {\em goal} $s_g = \left(x, y, \theta\right)_g$.
+\end{itemize}
+L'output desiderato è una traiettoria (ovvero una sequenza di stati $s_0, s_1, \dots , s_n = s_g$ con risoluzione spaziale $\delta_s$ tale che $\left\|s_i - s_{i+1}\right\| < \delta_s$) che sia sicura (priva di collisioni), quasi a lunghezza minima, smooth e soddisfi i vincoli cinematici del veicolo (raggio massimo di curvatura).
+Da notare che la velocità non viene considerata in questa fase di pianificazione: l'assunto è invece che il veicolo si muova ad una velocità costante $v_0$; dopo aver trovato una traiettoria fattibile il profilo di velocità finale viene determinato come una funzione della curvatura e della prossimità degli ostacoli.
+
+Questa fase utilizza una variante dell'algoritmo A* \cite{HARTASTAR} applicata allo spazio cinematico tridimensionale del veicolo con un'opportuna regola di aggiornamento dei nodi per gestire il fatto che lo stato è continuo.
+Inoltre per ragioni pratiche lo stato è stato aumentato a 4 dimensioni $\left(x, y, \theta, r\right)$ dove $r \in \left\{0, 1\right\}$ indica la direzione del moto: in avanti o retromarcia.
+Utilizzando la direzione del moto è possibile applicare penalità alla guida in retromarcio ed ai cambi del verso di guida.
+La prima penalità moltiplica la lunghezza del segmento perso all'indietro, mentre la seconda è una penalità additiva sommata tutte le volte che il robot inverte la direzione del moto.
+
+Il funzionamento di Hybrid-state A* (HSA*) è il seguente.
+Come nell'algoritmo originale, lo spazio di ricerca è discretizzato ed il grafo è sovraimposto ad una griglia le cui celle determinano il vicinato durante la ricerca.
+A differenza di A* però, HSA* associa uno stato continuo del veicolo ad ogni cella della griglia.
+La ricerca poi procede nel seguente modo: quando un nodo è prelevato dalla frontiera viene espanso applicando diverse azioni di sterzata (sono state definite 3 possibili azioni: movimento rettilineo, sterzata massima a destra e sterzata massima a sinistra) allo stato del veicolo corrispondente a quella cella ed i nuovi figli vengono generati utilizzando un modello cinematico del veicolo.
+Per ognuno dei nuovi nodi figlio, si calcola in quale cella della griglia cada il loro stato continuo e, se la cella è già presente, lo si aggiunge alla frontiera solo se il costo è minore di quello corrente (rimuovendo il nodo precedentemente presente).
+
+In questo modo è garantito che le traiettorie generate da HSA* siano guidabili, ma non ottime a causa della discretizzazione dei controlli ed al fatto che solo un vertice del grafo viene tenuto per ogni cella.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imghsa}
+	\caption{Esempio di grafo a stato continuo sovrapposto alla griglia.\label{imghsa}}
+\end{figure}
 
 
 

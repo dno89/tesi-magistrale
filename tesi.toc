@@ -5,7 +5,7 @@
 \contentsline {section}{\numberline {0.3}Stato dell'arte}{3}{section.0.3}
 \contentsline {subsection}{\numberline {0.3.1}Stanley}{6}{subsection.0.3.1}
 \contentsline {subsection}{\numberline {0.3.2}Junior}{10}{subsection.0.3.2}
-\contentsline {chapter}{\numberline {1}Capitolo 1}{12}{chapter.1}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{13}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{15}{appendix*.5}
-\contentsline {chapter}{Bibliografia}{16}{appendix*.5}
+\contentsline {chapter}{\numberline {1}Capitolo 1}{13}{chapter.1}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{14}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{16}{appendix*.5}
+\contentsline {chapter}{Bibliografia}{17}{appendix*.5}
