@@ -74,4 +74,11 @@ H.~D. D.~S. Sebastian~Thrun, Mike~Montemerlo.
 \newblock Stanley: The robot that won the darpa grand challenge.
 \newblock {\em Journal of Field Robotics\/}, 2006.
 
+\bibitem{CONJGRAD}
+J.~R. Shewchuk.
+\newblock An introduction to the conjugate gradient method without the
+  agonizing pain.
+\newblock School of Computer Science Carnegie Mellon University, August 4,
+  1994.
+
 \end{thebibliography}
