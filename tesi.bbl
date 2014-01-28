@@ -9,21 +9,16 @@ DARPA.
 \newblock Urban challenge.
 \newblock http://archive.darpa.mil/grandchallenge/.
 
-\bibitem{JUNIORENTRY}
-S.~T. D.~D. David~Stavens, Antone~Vogt.
-\newblock Junior: The stanford entry in the urban challenge.
-\newblock {\em Journal of Field Robotic\/}, 2008.
-
 \bibitem{ADAS}
 D.~V. Dejan~Mitrovic.
 \newblock A survey of advanced driver assistance systems (adas).
 \newblock type, University of Belgrade, Belgrade, Serbia, date.
 
 \bibitem{JUNIORPLANNING}
-M.~M. J.~D. Dmitri~Dolgov, Sebastian~Thrun.
+D.~Dolgov, S.~Thrun, M.~Montemerlo e J.~Diebel.
 \newblock Path planning for autonomous vehicles in unknown semi-structured
   environments.
-\newblock {\em The International Journal of Robotics Research\/}, April 2010.
+\newblock {\em Int. J. Rob. Res.\/}, vol.~29(5):pp.~485--501, apr.~2010.
 
 \bibitem{ELVIK}
 R.~Elvik.
@@ -52,11 +47,26 @@ M.~B. Karl~Iagnemma.
 \newblock Special issue: Special issue on the darpa grand challenge, part 2.
 \newblock {\em Journal of Field Robotics\/}, September 2006.
 
+\bibitem{ANYTIMED}
+M.~Likhachev, D.~{Ferguson }, G.~Gordon, A.~T. Stentz e S.~Thrun.
+\newblock Anytime dynamic a*: An anytime, replanning algorithm.
+\newblock In {\em Proceedings of the International Conference on Automated
+  Planning and Scheduling (ICAPS)\/}. June~2005.
+
 \bibitem{FRENET}
 S.~Michael.
 \newblock {\em A Comprehensive Introduction to Differential Geometry (Volume
   Two)\/}.
 \newblock Publish or Perish, Inc., 1999.
+
+\bibitem{JUNIORENTRY}
+M.~Montemerlo, J.~Becker, S.~Bhat, H.~Dahlkamp, D.~Dolgov, S.~Ettinger,
+  D.~Haehnel, T.~Hilden, G.~Hoffmann, B.~Huhnke, D.~Johnston, S.~Klumpp,
+  D.~Langer, A.~Levandowski, J.~Levinson, J.~Marcil, D.~Orenstein, J.~Paefgen,
+  I.~Penny, A.~Petrovskaya, M.~Pflueger, G.~Stanek, D.~Stavens, A.~Vogt e
+  S.~Thrun.
+\newblock Junior: The stanford entry in the urban challenge.
+\newblock {\em Journal of Field Robotics\/}, 2008.
 
 \bibitem{ERSO_ASR08}
 E.~R.~S. Observatory.
@@ -69,16 +79,35 @@ J.~A. Reeds e L.~A. Shepp.
 \newblock {\em Pacific Journal of Mathematics\/}, vol.~145(2):pp.~367--393,
   1990.
 
-\bibitem{STANLEY}
-H.~D. D.~S. Sebastian~Thrun, Mike~Montemerlo.
-\newblock Stanley: The robot that won the darpa grand challenge.
-\newblock {\em Journal of Field Robotics\/}, 2006.
-
 \bibitem{CONJGRAD}
 J.~R. Shewchuk.
 \newblock An introduction to the conjugate gradient method without the
   agonizing pain.
 \newblock School of Computer Science Carnegie Mellon University, August 4,
   1994.
+
+\bibitem{STANLEY}
+S.~Thrun, M.~Montemerlo, H.~Dahlkamp, D.~Stavens, A.~Aron, J.~Diebel, P.~Fong,
+  J.~Gale, M.~Halpenny, G.~Hoffmann, K.~Lau, C.~Oakley, M.~Palatucci, V.~Pratt,
+  P.~Stang, S.~Strohband, C.~Dupont, L.-E. Jendrossek, C.~Koelen, C.~Markey,
+  C.~Rummel, J.~van Niekerk, E.~Jensen, P.~Alessandrini, G.~Bradski, B.~Davies,
+  S.~Ettinger, A.~Kaehler, A.~Nefian e P.~Mahoney.
+\newblock Winning the darpa grand challenge.
+\newblock {\em Journal of Field Robotics\/}, 2006.
+\newblock accepted for publication.
+
+\bibitem{BOSSENTRY}
+C.~Urmson, J.~Anhalt, H.~Bae, J.~A.~D. Bagnell, C.~R. {Baker }, R.~E. Bittner,
+  T.~Brown, M.~N. Clark, M.~Darms, D.~Demitrish, J.~M. Dolan, D.~Duggins,
+  D.~{Ferguson }, T.~Galatali, C.~M. Geyer, M.~Gittleman, S.~Harbaugh,
+  M.~Hebert, T.~Howard, S.~Kolski, M.~Likhachev, B.~Litkouhi, A.~Kelly,
+  M.~McNaughton, N.~Miller, J.~Nickolaou, K.~Peterson, B.~Pilnick, R.~Rajkumar,
+  P.~Rybski, V.~Sadekar, B.~Salesky, Y.-W. Seo, S.~Singh, J.~M. Snider, J.~C.
+  Struble, A.~T. Stentz, M.~{Taylor }, W.~R.~L. Whittaker, Z.~Wolkowicki,
+  W.~Zhang e J.~Ziglar".
+\newblock Autonomous driving in urban environments: Boss and the urban
+  challenge.
+\newblock {\em Journal of Field Robotics Special Issue on the 2007 DARPA Urban
+  Challenge, Part I\/}, vol.~25(8):pp.~425--466, June~2008.
 
 \end{thebibliography}

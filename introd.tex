@@ -110,7 +110,7 @@ Solo 11 partecipanti si qualificarono per le finali e in 5 completarono con succ
 	\caption{Interazione tra due veicoli autonomi durante la Urban Challenge.\label{imgdarpauc}}
 \end{figure}
 
-Sebbene la DARPA Urban Challenge si sia svolta in contesto urbano con l'inerente complessità che ne deriva, si è trattato comunque di un ambiente ``amichevole'', in cui tutti i piloti (stunt-man professionisti) agivano in modo conforme allo stesso codice di regole a cui i robot dovevano sottostare.
+Benché la DARPA Urban Challenge si sia svolta in contesto urbano con l'inerente complessità che ne deriva, si è trattato comunque di un ambiente ``amichevole'' in cui tutti i piloti (stunt-man professionisti) agivano in modo conforme allo stesso codice di regole a cui i robot dovevano sottostare.
 La realtà dei fatti è invece ben diversa quando si deve interagire con il normale traffico cittadino: non ci si può aspettare che tutti gli altri piloti si attengano al codice stradale, sopratutto nel caso in cui il veicolo dimostri ``esitazione'' nel compiere alcune manovre critiche.
 
 Nonostante questa semplificazione, la DARPA Urban Challenge rimane un evento di importanza fondamentale per quanto concerne la ricerca nell'ambito dei veicoli autonomi e quasi tutte le applicazioni selezionate come stato dell'arte provengono proprio da questa competizione.
@@ -118,7 +118,7 @@ Nonostante questa semplificazione, la DARPA Urban Challenge rimane un evento di 
 Sebbene l'evento sia un po' datato e siano note applicazioni più recenti, ad esempio le {\em Google driverless cars} \footnote{\url{http://www.google.com/about/jobs/lifeatgoogle/self-driving-car-test-steve-mahan.html}}, di queste non sono disponibili informazioni aperte come nel caso dei partecipanti alle DARPA Grand Challenge.
 
 Nelle seguenti sezioni verranno presentati alcuni veicoli autonomi selezionati tra i partecipanti alle DARPA Grand Challenge che rappresentano tutt'ora lo stato dell'arte nell'ambito dei veicoli autonomi.
-Dato l'ambito di questa tesi, l'attenzione verrà focalizzata sull'approccio al problema della pianificazione.
+Dato l'ambito di questa tesi, l'attenzione verrà focalizzata sull'approccio al problema della pianificazione di basso livello: quella prettamente competente al moto del veicolo.
 
 \FloatBarrier
 \subsection{Stanley}
@@ -204,6 +204,7 @@ Questo errore viene gestito dal controllore di basso livello per lo sterzo; in q
 
 \FloatBarrier
 \subsection{Junior}
+\label{subsecjunior}
 Junior è un concorrente, nonché il secondo classificato, della DARPA Urban Challenge \cite{JUNIORENTRY}.
 Sviluppato dallo stesso team di Stanley, Junior è basato su una Volkswagen Passat wagon del 2006 equipaggiata con PC, sensori ed un sistema drive-by-wire personalizzato.
 \begin{figure}[h]
@@ -324,6 +325,95 @@ La figura \ref{imgjuniorstructured} mostra come si modifica il valore dell'euris
 In questo modo Junior è in grado di gestire le diverse situazioni richieste dalla DARPA Urban Challenge.
 \FloatBarrier
 
+\subsection{Boss}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgboss}
+	\caption{Il veicolo Boss.\label{imgboss}}
+\end{figure}
+Boss è il vincitore della DARPA Urban Challenge \cite{BOSSENTRY}.
+Basato su una Chevrolet Tahoe del 2007, Boss è sviluppato dal Tartan Racing Team: un gruppo di lavoro misto composto da studenti e ricercatori provenienti da Carnegie Mellon University, General Motors, Caterpillar, Continental e Intel.
+
+Il contesto di applicazione (DARPA Urban Challenge) è lo stesso descritto per Junior, quindi verrà trattato direttamente l'aspetto della pianificazione.
+
+Boss si basa su una gerarchia di pianificatori il cui livello d'astrazione cala progressivamente.
+Al livello più astratto si trova il pianificatore di missione che sceglie, tramite l'RNDF, la strada più veloce verso il checkpoint.
+A medio livello d'astrazione si trova invece uno strato semi-reattivo che, tramite la selezione di un comportamento di guida, utilizza le informazioni strategiche del pianificatore di missione, e quelle locali su traffico e ostacoli, per generare una serie di {\em task} per il pianificatore di moto.
+I task assumono sempre la forma di uno stato goal per il veicolo accompagnato da eventuali vincoli ed altre informazioni come la velocità massima o l'accelerazione desiderata.
+Da notare che la pianificazione di velocità per eseguire manovre come sorpassi, immissioni in traffico veloce o guida in colonna viene a tutti gli effetti eseguita a medio livello.
+
+Il pianificatore di moto, oggetto di interesse nell'ambito di questa tesi, ha il compito di conseguire il corrente obbiettivo richiesto dal livello comportamentale.
+A seconda del contesto possono essere utilizzati due pianificatori distinti: uno per la nominale guida lungo una corsia, ed uno per la navgazione di zone non strutturate e l'esecuzione di manovre complesse.
+Indipendentemente dal tipo di pianificatore, l'output è sempre una traiettoria che porta il robot a raggiungere il goal e che viene eseguita dal controllore di basso livello.
+In caso di fallimento di questo processo, l'errore viene gestito a livello superiore con opportune politiche di {\em recovery}.
+
+La generazione delle traiettorie candidate avviene tramite l'utilizzo di un modello dinamico avente la seguente forma:
+\begin{center}
+\begin{equation}
+\label{eqboss}
+\begin{split}
+\dot{\mathbf{x}}\left(\mathbf{x}, \mathbf{p}\right) = f\left(\mathbf{x}, \mathbf{u}\left(\mathbf{p}, \mathbf{x}\right)\right)
+\end{split}
+\end{equation}
+\end{center}
+dove $\mathbf{x}$ è lo stato del veicolo e $\mathbf{u}\left(\mathbf{p}, \mathbf{x}\right)$ è un input di controllo parametrizzato rispetto allo stato del robot e ad un insieme di parametri $\mathbf{p}$.
+Sia $\mathbf{x}_C$ lo stato goal e siano:
+\begin{center}
+\begin{equation}
+\begin{split}
+\mathbf{x}_F(\mathbf{p}, \mathbf{x}) = \mathbf{x}_I + \int_0^{t_f}\dot{\mathbf{x}}\left(\mathbf{x}, \mathbf{p}\right)dt
+\end{split}
+\end{equation}
+\end{center}
+\begin{center}
+\begin{equation}
+\begin{split}
+\mathbf{C}(\mathbf{x}, \mathbf{p}) = \mathbf{x}_C - \mathbf{x}_F(\mathbf{p}, \mathbf{x})
+\end{split}
+\end{equation}
+\end{center}
+rispettivamente lo stato finale e la funzione di differenza tra lo stato finale e lo stato goal.
+Allora il problema della generazione della traiettoria può essere formulato come la ricerca del vettore di parametri $\mathbf{p}$ che porta $\mathbf{C}(\mathbf{x}, \mathbf{p})$ a zero, quindi $\mathbf{x}_F$ il più possibile vicino a $\mathbf{x}_C$.
+
+In questo caso il controllo $\mathbf{u}\left(\mathbf{p}, \mathbf{x}\right)$ corrisponde a $\left[v(\mathbf{p}, t), \kappa(\mathbf{p}, s)\right]^\top$, dove $v(\mathbf{p}, t)$ è la velocità desiderata parametrizzata nel tempo e $\kappa(\mathbf{p}, s)$ è la curvatura parametrizzata nell'ascissa curvilinea, ovvero la distanza percorsa.
+Nel caso dei veicoli è conveniente parametrizzare la curvatura rispetto all'ascissa curvilinea perchè la forma della traiettoria risultante è (quasi) indipendente dalla velocità con cui viene percorsa.
+Inoltre traiettorie simili hanno parametrizzazioni simili, il che risulta vantaggioso durante la pianificazione.
+
+La velocità $v(\mathbf{p}, t)$ può assumere una forma tra le primitive predefinite, tra cui figurano velocità costante, la rampa lineare ed una forma trapezioidale.
+I parametri di queste primitive sono determinati dal livello comportamentale quindi non rientrano nel vettore $\mathbf{p}$ da ottimizzare.
+
+Il profilo di curvatura definisce la forma della traiettoria ed è l'attenzione primaria del processo di ottimizzazione.
+I parametri che lo definiscono sono:
+\begin{itemize}
+	\item tre nodi di controllo $\kappa_0$, $\kappa_1$ e $\kappa_2$.
+	\item la lunghezza della traiettoria $s_f$.
+\end{itemize}
+L'effettiva curvatura viene ottenuta, dati i punti di controllo, tramite un interpolazione con spline di secondo grado.
+
+Il processo di ottimizzazione avviene linearizzando il sistema di equazioni, descritto da (\ref{eqboss}), e scegliendo una direzione di movimento invertendo lo Jacobiano.
+
+Per fornire una soluzione iniziale all'ottimizzatore viene precalcolata una lookup-table a 5 dimensioni che restituisce una soluzione approssimata in funzione di posizione ed orientamento relativo del goal rispetto allo stato iniziale, curvatura iniziale e velocità del robot.
+
+Nel caso di navigazione in strada (ambiente strutturato), vengono forniti al pianificatore di moto diversi stati goal tutti collocati lungo la corsia, ma aventi diversi offset laterali rispetto al centro.
+Per ognuno di questi goal il pianificatore trova due traiettorie per raggiungelo (tramite il processo descritto prima): una che preserva la continuità del set-point di curvatura (avente quindi $\kappa_0$ fissato alla curvatura iniziale del veicolo) ed una con curvatura iniziale arbitraria.
+A questi due tipi di curvature corrispondono rispettivamente traiettorie dolci e brusche.
+
+Le traiettorie risultanti vengono quindi valutate in base alla distanza da ostacoli statici e dinamici, la distanza rispetto al centro della corsia, la smoothness % FIXME
+, la distanza dal goal desiderato e la loro velocità.
+Per valutare le collisioni con gli ostacoli dinamici la loro posizione viene predetta nel futuro e vengono controllate eventuali collisioni con la traiettoria del robot in uno spazio formato da tempo e stato del robot.
+La migliore tra le traiettorie valutate viene eseguita dal veicolo.
+
+Il pianificatore utilizzato in caso di ambiente non strutturato o manovre complesse è invece totalmente differente.
+Basato sulla ricerca in una griglia a 4 dimensioni, questo pianificatore esplora i possibili stati del veicolo $\left(x, y, \theta, v\right)$ applicando un insieme di primitive di controllo precalcolate offline.
+La ricerca procede a ritroso partendo dal goal fino a raggiungere lo stato corrente del robot.
+L'algoritmo di ricerca utilizzato è Anytime-D* \cite{ANYTIMED}: un algoritmo di ricerca informata derivante da A*.
+Per guidare la ricerca vengono utilizzate due euristiche perfettamente equivalenti a quelle descritte nella sezione \ref{subsecjunior}.
+
+Nel caso in cui questo pianificatore venga utilizzato per pianificare manovre complesse in ambiente {\em strutturato}, è possibile includere i vincoli ambientali utilizzando una funzione di costo aggiuntiva, analoga a quella utilizzata per la pianificazione in aree strutturate, che penalizza alcuni comportamenti come l'allontanarsi dalla corsia di marcia.
+
+La gestione degli ostacoli dinamici è differente nel caso del pianificatore per spazi non strutturati.
+Viene adottata una politica di evasione che porta il robot ad evitare la traiettoria degli ostacoli: di ogni ostacolo viene simulato il moto entro un breve orizzonte temporale e viene attribuita una penalità a tutte le celle coperte durante l'intero movimento.
+Distribuendo anche in modo asimmetrico la penalità attorno all'ostacolo, ne risulta un comportamento d'evasione che preferisce evitare gli ostacoli spostandosi sulla destra, in modo del tutto analogo a quanto fanno i guidatori umani.
 
 
 

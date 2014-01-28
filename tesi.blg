@@ -3,59 +3,47 @@ Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
 The top-level auxiliary file: tesi.aux
 The style file: abbrv.bst
 Database file #1: public.bib
-Too many commas in name 1 of "Sebastian Thrun, Mike Montemerlo, Hendrik Dahlkamp, David Stavens" for entry STANLEY
-while executing---line 1343 of file abbrv.bst
-Too many commas in name 1 of "David Stavens, Antone Vogt, Sebastian Thrun,Dmitri Dolgov" for entry JUNIORENTRY
-while executing---line 1343 of file abbrv.bst
-Too many commas in name 1 of "Dmitri Dolgov, Sebastian Thrun, Michael Montemerlo, James Diebel" for entry JUNIORPLANNING
-while executing---line 1343 of file abbrv.bst
 Warning--empty publisher in NUMENG
 Warning--empty year in NUMENG
-Too many commas in name 1 of "David Stavens, Antone Vogt, Sebastian Thrun,Dmitri Dolgov" for entry JUNIORENTRY
-while executing---line 1385 of file abbrv.bst
-Too many commas in name 1 of "Dmitri Dolgov, Sebastian Thrun, Michael Montemerlo, James Diebel" for entry JUNIORPLANNING
-while executing---line 1385 of file abbrv.bst
-Too many commas in name 1 of "Sebastian Thrun, Mike Montemerlo, Hendrik Dahlkamp, David Stavens" for entry STANLEY
-while executing---line 1385 of file abbrv.bst
-You've used 15 entries,
+You've used 17 entries,
             2594 wiz_defined-function locations,
-            676 strings with 6605 characters,
-and the built_in function-call counts, 3700 in all, are:
-= -- 342
-> -- 125
+            695 strings with 8642 characters,
+and the built_in function-call counts, 7499 in all, are:
+= -- 612
+> -- 644
 < -- 1
-+ -- 57
-- -- 38
-* -- 187
-:= -- 651
-add.period$ -- 44
-call.type$ -- 15
-change.case$ -- 65
++ -- 265
+- -- 244
+* -- 660
+:= -- 1358
+add.period$ -- 52
+call.type$ -- 17
+change.case$ -- 176
 chr.to.int$ -- 0
-cite$ -- 17
-duplicate$ -- 166
-empty$ -- 333
-format.name$ -- 38
-if$ -- 770
+cite$ -- 19
+duplicate$ -- 193
+empty$ -- 399
+format.name$ -- 244
+if$ -- 1416
 int.to.chr$ -- 0
-int.to.str$ -- 15
-missing$ -- 12
-newline$ -- 77
-num.names$ -- 30
-pop$ -- 65
+int.to.str$ -- 17
+missing$ -- 14
+newline$ -- 88
+num.names$ -- 34
+pop$ -- 172
 preamble$ -- 1
-purify$ -- 49
+purify$ -- 156
 quote$ -- 0
-skip$ -- 119
+skip$ -- 128
 stack$ -- 0
-substring$ -- 180
-swap$ -- 38
+substring$ -- 236
+swap$ -- 47
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 56
+type$ -- 64
 warning$ -- 2
-while$ -- 35
-width$ -- 17
-write$ -- 154
-(There were 6 error messages)
+while$ -- 42
+width$ -- 19
+write$ -- 178
+(There were 2 warnings)
