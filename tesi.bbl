@@ -9,6 +9,13 @@ M.~Bertozzi, L.~Bombini, A.~Broggi, M.~Buzzoni, E.~Cardarelli, S.~Cattani,
 \newblock In {\em Intelligent Vehicles Symposium\/}, pp. 175--180. IEEE, 2011.
 \newblock ISBN 978-1-4577-0890-9.
 
+\bibitem{BRAIVE}
+A.~Broggi, M.~Buzzoni, S.~Debattisti, P.~Grisleri, M.~C. Laghi, P.~Medici e
+  P.~Versari.
+\newblock Extensive tests of autonomous driving technologies.
+\newblock {\em IEEE Transactions on Intelligent Transportation Systems\/},
+  vol.~14(3):pp.~1403--1415, 2013.
+
 \bibitem{NUMENG}
 C.~Chapra.
 \newblock {\em Numerical Methods for Engineers\/}.

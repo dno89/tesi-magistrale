@@ -3,50 +3,47 @@ Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
 The top-level auxiliary file: tesi.aux
 The style file: abbrv.bst
 Database file #1: public.bib
-A bad cross reference---entry "VIAC"
-refers to entry "conf/ivs/2011", which doesn't exist
-Warning--I didn't find a database entry for "conf/ivs/2011"
 Warning--empty publisher in NUMENG
 Warning--empty year in NUMENG
-You've used 20 entries,
+You've used 21 entries,
             2594 wiz_defined-function locations,
-            717 strings with 9491 characters,
-and the built_in function-call counts, 9039 in all, are:
-= -- 741
-> -- 775
+            724 strings with 9753 characters,
+and the built_in function-call counts, 9536 in all, are:
+= -- 783
+> -- 812
 < -- 2
-+ -- 318
-- -- 294
-* -- 791
-:= -- 1624
-add.period$ -- 63
-call.type$ -- 20
-change.case$ -- 212
++ -- 333
+- -- 308
+* -- 844
+:= -- 1710
+add.period$ -- 66
+call.type$ -- 21
+change.case$ -- 222
 chr.to.int$ -- 0
-cite$ -- 22
-duplicate$ -- 234
-empty$ -- 485
-format.name$ -- 294
-if$ -- 1722
+cite$ -- 23
+duplicate$ -- 245
+empty$ -- 515
+format.name$ -- 308
+if$ -- 1817
 int.to.chr$ -- 0
-int.to.str$ -- 20
-missing$ -- 16
-newline$ -- 104
-num.names$ -- 40
-pop$ -- 210
+int.to.str$ -- 21
+missing$ -- 17
+newline$ -- 109
+num.names$ -- 42
+pop$ -- 217
 preamble$ -- 1
-purify$ -- 187
+purify$ -- 196
 quote$ -- 0
-skip$ -- 160
+skip$ -- 166
 stack$ -- 0
-substring$ -- 279
-swap$ -- 61
+substring$ -- 311
+swap$ -- 64
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 76
+type$ -- 80
 warning$ -- 2
-while$ -- 50
-width$ -- 22
-write$ -- 212
-(There was 1 error message)
+while$ -- 53
+width$ -- 23
+write$ -- 223
+(There were 2 warnings)

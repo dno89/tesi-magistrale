@@ -9,30 +9,17 @@
 \contentsline {figure}{\numberline {8}{\ignorespaces Esempi di manovre valutate da Stanley: (a) swerves, (b) nudges.}}{9}{figure.0.8}
 \contentsline {figure}{\numberline {9}{\ignorespaces Il veicolo Junior.}}{10}{figure.0.9}
 \contentsline {figure}{\numberline {10}{\ignorespaces Esempio di grafo a stato continuo sovrapposto alla griglia.}}{12}{figure.0.10}
-\contentsline {figure}{\numberline {11}{\ignorespaces La distanza Euclidea espande 27790 nodi (a), l'euristica ``non-olonoma senza ostacoli'' si comporta meglio espandendo 12196 nodi (b), ma porta ad esplorazioni inutili in presenza di molti ostacoli espandendo 37181 nodi(c); in questo caso l'euristica ``olonoma con ostacoli'' espande solamente 11302 nodi (d) }}{13}{figure.0.11}
-\contentsline {figure}{\numberline {12}{\ignorespaces Valore dell'euristica ``olonoma con ostacoli'' prima (a) e dopo (b) l'aggiunta di corsie.}}{14}{figure.0.12}
+\contentsline {figure}{\numberline {11}{\ignorespaces Confronto euristiche}}{13}{figure.0.11}
+\contentsline {figure}{\numberline {12}{\ignorespaces Valore dell'euristica}}{14}{figure.0.12}
 \contentsline {figure}{\numberline {13}{\ignorespaces Il veicolo Boss.}}{15}{figure.0.13}
 \contentsline {figure}{\numberline {14}{\ignorespaces Le primitive per i profili di velocit\IeC {\`a}.}}{16}{figure.0.14}
-\contentsline {figure}{\numberline {15}{\ignorespaces Un esempio di profilo di curvatura. punti di controllo sono interpolati con spline quadratiche.}}{16}{figure.0.15}
+\contentsline {figure}{\numberline {15}{\ignorespaces Profilo di curvatura d'esempio}}{16}{figure.0.15}
 \contentsline {figure}{\numberline {16}{\ignorespaces Esempi di manovre dolci e brusche.}}{17}{figure.0.16}
-\contentsline {figure}{\numberline {17}{\ignorespaces Il veicolo autonomo BRAiVE.}}{19}{figure.0.17}
-\contentsline {figure}{\numberline {18}{\ignorespaces Il tracciato della dimostrazione.}}{20}{figure.0.18}
-\contentsline {figure}{\numberline {19}{\ignorespaces Immagine della Grand Challenge 2004.}}{21}{figure.0.19}
-\contentsline {figure}{\numberline {20}{\ignorespaces Il tratto pi\IeC {\`u} impegnativo della Grand Challenge 2005: il ``beer bottle pass''.}}{22}{figure.0.20}
-\contentsline {figure}{\numberline {21}{\ignorespaces Interazione tra due veicoli autonomi durante la Urban Challenge.}}{23}{figure.0.21}
-\contentsline {figure}{\numberline {22}{\ignorespaces Il veicolo Stanley.}}{24}{figure.0.22}
-\contentsline {figure}{\numberline {23}{\ignorespaces Esempio di tracciato definito tramite RDDF.}}{25}{figure.0.23}
-\contentsline {figure}{\numberline {24}{\ignorespaces Esempi di manovre valutate da Stanley: (a) swerves, (b) nudges.}}{26}{figure.0.24}
-\contentsline {figure}{\numberline {25}{\ignorespaces Il veicolo Junior.}}{27}{figure.0.25}
-\contentsline {figure}{\numberline {26}{\ignorespaces Esempio di grafo a stato continuo sovrapposto alla griglia.}}{29}{figure.0.26}
-\contentsline {figure}{\numberline {27}{\ignorespaces La distanza Euclidea espande 27790 nodi (a), l'euristica ``non-olonoma senza ostacoli'' si comporta meglio espandendo 12196 nodi (b), ma porta ad esplorazioni inutili in presenza di molti ostacoli espandendo 37181 nodi(c); in questo caso l'euristica ``olonoma con ostacoli'' espande solamente 11302 nodi (d) }}{30}{figure.0.27}
-\contentsline {figure}{\numberline {28}{\ignorespaces Valore dell'euristica ``olonoma con ostacoli'' prima (a) e dopo (b) l'aggiunta di corsie.}}{31}{figure.0.28}
-\contentsline {figure}{\numberline {29}{\ignorespaces Il veicolo Boss.}}{32}{figure.0.29}
-\contentsline {figure}{\numberline {30}{\ignorespaces Le primitive per i profili di velocit\IeC {\`a}.}}{33}{figure.0.30}
-\contentsline {figure}{\numberline {31}{\ignorespaces Un esempio di profilo di curvatura. punti di controllo sono interpolati con spline quadratiche.}}{33}{figure.0.31}
-\contentsline {figure}{\numberline {32}{\ignorespaces Esempi di manovre dolci e brusche.}}{34}{figure.0.32}
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Esempi di classificazione secondo la tassonomia introdotta.}}{36}{figure.1.1}
-\contentsline {figure}{\numberline {1.2}{\ignorespaces La classificazione di PROUD secondo la tassonomia introdotta.}}{36}{figure.1.2}
-\contentsline {figure}{\numberline {1.3}{\ignorespaces Tracciato di PROUD pi\IeC {\`u} nel dettaglio.}}{38}{figure.1.3}
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Esempi di classificazione secondo la tassonomia introdotta.}}{19}{figure.1.1}
+\contentsline {figure}{\numberline {1.2}{\ignorespaces La classificazione di PROUD secondo la tassonomia introdotta.}}{19}{figure.1.2}
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Tracciato di PROUD pi\IeC {\`u} nel dettaglio.}}{21}{figure.1.3}
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Copertura sensoriale di BRAiVE}}{22}{figure.1.4}
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Vista degli interni di BRAiVE.}}{22}{figure.1.5}
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Struttura del WPS.}}{23}{figure.1.6}
 \addvspace {10\p@ }

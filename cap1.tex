@@ -65,7 +65,7 @@ Da C il tracciato arriva nel centro urbano vero e proprio, fino a terminare in D
 Quest'ultimo pezzo è caratterizzato dai tipici elementi urbani: corsie relativamente strette, veicoli parcheggiati a bordo strada, rotatorie, semafori e attraversamenti pedonali.
 
 La tabella \ref{tabproudtrack} riassume sommariamente le caratteristiche del tracciato.
-\begin{table}[h!]
+\begin{table}[b]
 \centering
 \begin{tabular}{|l||c|}
     \hline
@@ -79,6 +79,100 @@ La tabella \ref{tabproudtrack} riassume sommariamente le caratteristiche del tra
 \end{tabular}
 \caption{Caratteristiche del tracciato\label{tabproudtrack}}
 \end{table}
+
+Ricorrendo all'esperienza di guida quotidiana è quindi possibile stilare una lista delle situazioni che il veicolo deve poter gestire in modo corretto e dei requisiti che deve soddisfare.
+Complessivamente il veicolo deve essere in grado di:
+\begin{enumerate}
+	\item Navigare a velocità relativamente elevate (fino a 70 km/h).
+	\item Gestire incroci con precedenze.
+	\item Gestire rotatorie.
+	\item Gestire immissioni in tangenziale.
+	\item Gestire il normale traffico cittadino guidando in colonna.
+	\item Fermarsi ai semafori.
+	\item Fermarsi agli attraversamenti pedonali.
+	\item Evitare ostacoli statici e dinamici, ad esempio macchine parcheggiate a bordo strada o biciclette nel normale traffico.
+\end{enumerate}
+
+Questa lista di requisiti si ripercuote sia sulla percezione che sulla pianificazione, incidendo profondamento sull'architettura complessiva del veicolo.
+
+\FloatBarrier
+\section{BRAiVE}
+
+Il veicolo utilizzato per la dimostrazione è BRAiVE, veicolo autonomo di VisLab basato su una Hyundai Sonata adattata con sistemi d'elaborazione, sensori e drive-by-wire \cite{BRAIVE}.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{imgbraivesensors}
+	\caption[Copertura sensoriale di BRAiVE]{Copertura sensoriale di BRAiVE con (a) camere e (b) laser scanners.\label{imgbraivesensors}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgbraiveinteriors}
+	\caption{Vista degli interni di BRAiVE.\label{imgbraiveinteriors}}
+\end{figure}
+Per dettagliare in modo preciso le condizioni a contorno del processo di pianificazione è necessario anche considerare l'architettura software complessiva del sistema.
+
+Per PROUD è stata progettata un apposita architettura con l'obbiettivo di ottenere un sistema fluido, modulare e scalabile.
+Il sistema è suddiviso in 3 layer disaccoppiati che rappresentano fedelmente il ciclo di operazioni necessarie per il funzionamento di un veicolo autonomo: percezione, pianificazione e controllo.
+Questa architettura è stata ottenuta come risultato finale del progetto {\em Open intelligent systems for Future Autonomous Vehicles} (OFAV).
+
+Il disaccoppiamento tra i layer è stato ottenuto tramite la realizzazione di ogni layer come un servizio indipendente che comunica con gli altri tramite un sistema a scambio di messaggi, detto {\em VisLab Bus} (VLBus).
+Il VLBus è un meccanismo astratto che modella la comunicazione interprocesso come scambio di messaggi su un bus dati.
+La comunicazione fisica è realizzata con memoria condivisa per processi locali e tramite rete per processi remoti, in modo del tutto trasparente.
+
+I layer di percezione e pianificazione sono disaccoppiati da un componente chiamato {\em World Perception Server} (WPS).
+Il WPS effettua uno stadio di fusione sensoriale e fornisce al layer di pianificazione una rappresentazione unificata di tutta la percezione del veicolo.
+Questo server, quindi, agisce in modo differente a seconda del tipo di client con cui interagisce.
+
+Dal lato della percezione gli  algoritmi di percezione possono registrarsi come sensori virtuali, ovvero sensori che non forniscono necessariamente un dato grezzo, ma eventualmente già il risultato di un elaborazione.
+La registrazione prevede un {\em two-way handshake} durante il quale il server richiede le seguenti informazioni:
+\begin{itemize}
+	\item Il tipo di percezione che viene fornita.
+	\item Eventuali informazioni di tracking.
+	\item La posizione del sensore.
+	\item Il suo {\em field-of-view} (FOV).
+\end{itemize}
+Se il server supporta quel tipo di percezione allora da risposta affermativa, in caso contrario risponde con un rifiuto o un invito a riprovare più tardi.
+Internamente il WPS è strutturato come un insieme di server, ognuno dedicato ad un tipo differente di percezione.
+Ogni server riceve periodicamente i dati dai sensori che si sono registrati; quando un sensore non invia dati per un certo periodo di tempo viene deregistrato.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgwps}
+	\caption{Struttura del WPS.\label{imgwps}}
+\end{figure}
+La figura \ref{imgwps} mostra la struttura interna del WPS.
+
+Dall'altro lato, il pianificatore inizialmente richiede quali sono i tipi di percezione posseduti.
+Il WPS risponde con la lista delle informazioni che può fornire insieme ai canali di comunicazione per ottenerle.
+Una volta registrato, il pianificatore può richiedere un certo tipo di dati, specificando eventualmente anche il tempo nel futuro su cui vuole proiettati i dati.
+
+I tipi di informazioni gestibili dal WPS sono:
+\begin{enumerate}
+	\item {\em Ostacoli}: gli ostacoli sono rappresentati come liste di punti 2D proiettati sul terreno.
+		Vengono suddivisi in statici e dinamici a seconda della velocità stimata.
+		Se sono disponibili informazioni sulle corsie, agli ostacoli viene anche assegnata una corsia d'appartenenza.
+	\item {\em Corsie}: rappresentano informazioni geometriche sulle corsie della strada.
+	\item {\em Guard rail}: informazione analoga a quella della corsia, ma rappresentano i limiti invalicabili che la delimitano dall'esterno.
+	\item {\em Semafori}: posizione e colore della luce correntemente accesa.
+	\item {\em Segnaletica orizzontale}: informazioni su linee di stop, attraversamenti pedonali e incroci.
+	\item {\em IMU}: Inertial Measurement Unit, fornisce due informazioni differenti: lo spostamento relativo del veicolo e il suo posizionamento globale.
+\end{enumerate}
+
+Il layer di pianificazione, da parte sua, è formato da una gerarchia di pianificatori a diverso grado d'astrazione.
+I tre livelli coinvolti sono:
+\begin{enumerate}
+	\item {\em Navigazione}: selezione delle strade da percorrere per raggiungere la destinazione.
+	\item {\em Manovra}: scelta dei comportamenti di guida che permettono di navigare correttamente la strada indicata dalla Navigazione.
+	\item {\em Traiettoria}: determinazione dell'effettiva traiettoria del veicolo.
+		Questo pianificatore, posto al più basso livello d'astrazione, rappresenta l'oggetto di interesse di questa tesi.
+\end{enumerate}
+
+Il livello di Navigazione ha delle funzionalità simili a quelle di un navigatore %TODO
+
+
+
+
+
+
 
 
 
