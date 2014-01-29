@@ -1,2 +1,20 @@
-\chapter{Capitolo 1}
+\chapter{Architettura del sistema}
 \label{cap:1}
+
+Prima di procedere con la trattazione del problema di pianificazione è necessario analizzare il contesto d'applicazione e l'architettura di BRAiVE.
+In questo modo, tramite una visione generale del problema, è possibile derivare i requisiti che il pianificatore deve soddisfare ed i vincoli che devono essere rispettati.
+
+Il capitolo prosegue descrivendo il contesto di PROUD e l'architettura software di BRAiVE, concludendo con le specifiche formali del problema di pianificazione.
+
+\section{Contesto d'applicazione}
+
+Come già anticipato nell'introduzione, lo scopo del presente lavoro è quello di realizzare un pianificatore di moto in grado di gestire le situazioni previste dal test di guida autonoma PROUD.
+
+\'E possibile dividere i test di guida autonoma secondo una tassonomia che li descrive in base alle seguenti caratteristiche:
+\begin{description}
+	\item [Mappa]: %TODO descrizione più approfondita di cosa significano
+	l'ambiente può essere mappato a priori o non mappato.
+	\item [Scenario]: il test si può svolgere in uno scenario familiare o non familiare.
+	\item [Ambiente]: la guida può avvenire su strada in un ambiente strutturato o fuori strada.
+	\item [Ostacoli]: il tipo di ostacoli che il veicolo può incontrare sul percorso. Possono essere (a) statici, (b) dinamici predicibili o (c) dinamici non predicibili.
+\end{description}
