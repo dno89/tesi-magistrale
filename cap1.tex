@@ -10,11 +10,112 @@ Il capitolo prosegue descrivendo il contesto di PROUD e l'architettura software 
 
 Come già anticipato nell'introduzione, lo scopo del presente lavoro è quello di realizzare un pianificatore di moto in grado di gestire le situazioni previste dal test di guida autonoma PROUD.
 
-\'E possibile dividere i test di guida autonoma secondo una tassonomia che li descrive in base alle seguenti caratteristiche:
+Per meglio inquadrare le caratteristiche di questo evento è possibile classificare i test di guida autonoma secondo i seguenti attributi:
 \begin{description}
-	\item [Mappa]: %TODO descrizione più approfondita di cosa significano
-	l'ambiente può essere mappato a priori o non mappato.
-	\item [Scenario]: il test si può svolgere in uno scenario familiare o non familiare.
-	\item [Ambiente]: la guida può avvenire su strada in un ambiente strutturato o fuori strada.
+	\item [Mappa]: l'ambiente in cui opera il veicolo può essere noto a priori sotto diversi aspetti.%dell'ambiente in cui opera il veicolo può esserci un qualche tipo di mappa sensoriale pregressa o meno.
+		A seconda che il veicolo possieda o meno conoscenze sensoriali pregresse, l'ambiente si dice rispettivamente (a) mappato o (b) non mappato.
+%		In base a questo l'ambiente di dice (a) mappato o (b) non mappato.
+	\item [Scenario]: indica la conoscenza a priori delle situazioni di guida attese.
+		Lo scenario può quindi essere (a) familiare o (b) non familiare.
+	\item [Ambiente]: %la guida può avvenire su strada in un ambiente strutturato o fuori strada.
+		diversi ambienti comportano diverse problematiche.
+		Una differenza sostanziale risiede nella presenza o meno di un codice stradale da rispettare.
+		Tipicamente l'assenza di un codice comporta però difficoltà di tipo differente, possibilmente legate ad un terreno navigabile impervio.
+		In base a questo elemento è possibile classificare gli ambienti come (a) in strada o (b) fuori strada.
 	\item [Ostacoli]: il tipo di ostacoli che il veicolo può incontrare sul percorso. Possono essere (a) statici, (b) dinamici predicibili o (c) dinamici non predicibili.
+	\item [Velocità]: si riferisce alla velocità sostenuta dal veicolo.
+		Velocità entro i 40-50 Km/h sono considerate (a) basse, mentre velocità superiori sono classificate come (b) elevate.
 \end{description}
+
+Seguendo questa tassonomia, un test eseguito in un ambiente mappato, familiare con ostacoli statici e velocità lenta rappresenta la sfida più facile per un veicolo autonomo: la complessità invece cresce mano a mano che queste ipotesi vengono a mancare.
+Mentre gli ostacoli statici possono essere mappati ed evitati facilmente, gestire ostacoli dinamici richiede uno sforzo aggiuntivo dal punto di vista della pianificazione; le cose si complicano ulteriormente se di questi ostacoli non è nemmeno possibile prevedere la posizione futura.
+Anche l'aumentare della velocità pone difficoltà sempre crescenti dal punto di vista del controllo e del design complessivo del sistema.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{imgtaxonomy}
+	\caption{Esempi di classificazione secondo la tassonomia introdotta.\label{imgtaxonomy}}
+\end{figure}
+
+La figura \ref{imgtaxonomy} presenta qualche esempio di questa tassonomia.
+Shelley, veiclo autonomo sviluppato da Stanford University \cite{SHELLEY}, è stato testato in ambiente mappato e familiare, a velocità molto elevata e con ostacoli statici.
+Le Google driverless car \cite{GOOGLECAR} sono state testate in ambiente familiare e mappato, ad alta velocità e con ostacoli di tutti i tipi.
+Durante VIAC \cite{VIAC}, un test intercontinentale con veicoli autonomi compiuto da VisLab, i veicoli hanno giudato in ambiente non mappato e non familiare, gestendo ostacoli di tutti i tipi e a velocità basse.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.75]{imgtaxonomyproud}
+	\caption{La classificazione di PROUD secondo la tassonomia introdotta.\label{imgtaxonomyproud}}
+\end{figure}
+Sempre secondo questa tassonomia, PROUD si può classificare come: ambiente mappato e familiare, alta velocità e ostacoli di tutti i tipi (figura \ref{imgtaxonomyproud}).
+
+Una volta chiarita la collocazione tassonomica di questo evento, si procede ad analizzare più nel dettaglio le situazioni di guida che devono essere gestite.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgproudtrack2}
+	\caption{Tracciato di PROUD più nel dettaglio.\label{imgproudtrack2}}
+\end{figure}
+La figura \ref{imgproudtrack2} ripropone il tracciato di PROUD più nel dettaglio.
+Innanzi tutto è possibile dividere il percorso in 3 segmenti che differiscono per tipologia ambientale.
+Il segmento compreso tra i punti A e B è composto da una stradina extraurbana con tipiche caratteristiche rurali: corsie strette e la presenza di un canale a bordo strada.
+In B il percorso si immette sulla tangenziale di Parma e vi rimane fino a C.
+Questo tratto è caratterizzato da una strada a doppia corsia per senso di marcia, con limite di velocità relativamente elevato pari a  70 Km/h.
+Da C il tracciato arriva nel centro urbano vero e proprio, fino a terminare in D.
+Quest'ultimo pezzo è caratterizzato dai tipici elementi urbani: corsie relativamente strette, veicoli parcheggiati a bordo strada, rotatorie, semafori e attraversamenti pedonali.
+
+La tabella \ref{tabproudtrack} riassume sommariamente le caratteristiche del tracciato.
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l||c|}
+    \hline
+    Distanza totale 				& 12.4 Km\\\hline
+    Straba urbana e extraurbana    	& 2.6 Km\\\hline
+    Tangenziale						& 9.8 Km \\\hline
+    Numero di rotatorie				& 6 \\\hline
+    Numero di immissioni in tangenziale	& 3 \\\hline
+    Numero di attraversamenti pedonali	& 15 \\\hline
+    Numero di semafori					& 1 \\\hline
+\end{tabular}
+\caption{Caratteristiche del tracciato\label{tabproudtrack}}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

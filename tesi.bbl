@@ -1,5 +1,14 @@
 \begin{thebibliography}{10}
 
+\bibitem{VIAC}
+M.~Bertozzi, L.~Bombini, A.~Broggi, M.~Buzzoni, E.~Cardarelli, S.~Cattani,
+  P.~Cerri, A.~Coati, S.~Debattisti, A.~Falzoni, R.~I. Fedriga, M.~Felisa,
+  L.~Gatti, A.~Giacomazzo, P.~Grisleri, M.~C. Laghi, L.~Mazzei, P.~Medici,
+  M.~Panciroli, P.~P. Porta, P.~Zani e P.~Versari.
+\newblock Viac: An out of ordinary experiment.
+\newblock In {\em Intelligent Vehicles Symposium\/}, pp. 175--180. IEEE, 2011.
+\newblock ISBN 978-1-4577-0890-9.
+
 \bibitem{NUMENG}
 C.~Chapra.
 \newblock {\em Numerical Methods for Engineers\/}.
@@ -47,6 +56,11 @@ M.~B. Karl~Iagnemma.
 \newblock Special issue: Special issue on the darpa grand challenge, part 2.
 \newblock {\em Journal of Field Robotics\/}, September 2006.
 
+\bibitem{SHELLEY}
+K.~Kritayakirana e J.~Gerdes.
+\newblock Autonomous vehicle control at the limits of handling.
+\newblock {\em Intl. Journal of Vehicle Autonomous Systems\/}, (in press).
+
 \bibitem{ANYTIMED}
 M.~Likhachev, D.~{Ferguson }, G.~Gordon, A.~T. Stentz e S.~Thrun.
 \newblock Anytime dynamic a*: An anytime, replanning algorithm.
@@ -85,6 +99,12 @@ J.~R. Shewchuk.
   agonizing pain.
 \newblock School of Computer Science Carnegie Mellon University, August 4,
   1994.
+
+\bibitem{GOOGLECAR}
+S.~Thrun.
+\newblock What we?re driving at.
+\newblock blog http://googleblog.blogspot.it/2010/10/what-were-driving-at.html,
+  October~2010.
 
 \bibitem{STANLEY}
 S.~Thrun, M.~Montemerlo, H.~Dahlkamp, D.~Stavens, A.~Aron, J.~Diebel, P.~Fong,
