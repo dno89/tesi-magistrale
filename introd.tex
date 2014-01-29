@@ -338,12 +338,12 @@ Il contesto di applicazione (DARPA Urban Challenge) è lo stesso descritto per J
 
 Boss si basa su una gerarchia di pianificatori il cui livello d'astrazione cala progressivamente.
 Al livello più astratto si trova il pianificatore di missione che sceglie, tramite l'RNDF, la strada più veloce verso il checkpoint.
-A medio livello d'astrazione si trova invece uno strato semi-reattivo che, tramite la selezione di un comportamento di guida, utilizza le informazioni strategiche del pianificatore di missione, e quelle locali su traffico e ostacoli, per generare una serie di {\em task} per il pianificatore di moto.
+A medio livello d'astrazione si trova invece uno strato semi-reattivo che, tramite la selezione di un comportamento di guida, utilizza le informazioni strategiche del pianificatore di missione e quelle locali su traffico e ostacoli, per generare una serie di {\em task} per il pianificatore di moto.
 I task assumono sempre la forma di uno stato goal per il veicolo accompagnato da eventuali vincoli ed altre informazioni come la velocità massima o l'accelerazione desiderata.
 Da notare che la pianificazione di velocità per eseguire manovre come sorpassi, immissioni in traffico veloce o guida in colonna viene a tutti gli effetti eseguita a medio livello.
 
 Il pianificatore di moto, oggetto di interesse nell'ambito di questa tesi, ha il compito di conseguire il corrente obbiettivo richiesto dal livello comportamentale.
-A seconda del contesto possono essere utilizzati due pianificatori distinti: uno per la nominale guida lungo una corsia, ed uno per la navgazione di zone non strutturate e l'esecuzione di manovre complesse.
+A seconda del contesto possono essere utilizzati due pianificatori distinti: uno per la nominale guida lungo una corsia ed uno per la navigazione di zone non strutturate e l'esecuzione di manovre complesse.
 Indipendentemente dal tipo di pianificatore, l'output è sempre una traiettoria che porta il robot a raggiungere il goal e che viene eseguita dal controllore di basso livello.
 In caso di fallimento di questo processo, l'errore viene gestito a livello superiore con opportune politiche di {\em recovery}.
 
@@ -376,11 +376,22 @@ rispettivamente lo stato finale e la funzione di differenza tra lo stato finale 
 Allora il problema della generazione della traiettoria può essere formulato come la ricerca del vettore di parametri $\mathbf{p}$ che porta $\mathbf{C}(\mathbf{x}, \mathbf{p})$ a zero, quindi $\mathbf{x}_F$ il più possibile vicino a $\mathbf{x}_C$.
 
 In questo caso il controllo $\mathbf{u}\left(\mathbf{p}, \mathbf{x}\right)$ corrisponde a $\left[v(\mathbf{p}, t), \kappa(\mathbf{p}, s)\right]^\top$, dove $v(\mathbf{p}, t)$ è la velocità desiderata parametrizzata nel tempo e $\kappa(\mathbf{p}, s)$ è la curvatura parametrizzata nell'ascissa curvilinea, ovvero la distanza percorsa.
-Nel caso dei veicoli è conveniente parametrizzare la curvatura rispetto all'ascissa curvilinea perchè la forma della traiettoria risultante è (quasi) indipendente dalla velocità con cui viene percorsa.
+Nel caso dei veicoli è conveniente parametrizzare la curvatura rispetto all'ascissa curvilinea perché la forma della traiettoria risultante è %(quasi)
+ indipendente dalla velocità con cui viene percorsa.
 Inoltre traiettorie simili hanno parametrizzazioni simili, il che risulta vantaggioso durante la pianificazione.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.75]{imgbossspeedprofiles}
+	\caption{Le primitive per i profili di velocità.\label{imgbossspeedprofiles}}
+\end{figure}
 
-La velocità $v(\mathbf{p}, t)$ può assumere una forma tra le primitive predefinite, tra cui figurano velocità costante, la rampa lineare ed una forma trapezioidale.
+La velocità $v(\mathbf{p}, t)$ può assumere una forma tra alcune primitive predefinite, tra cui figurano velocità costante, la rampa lineare ed una forma trapezoidale.
 I parametri di queste primitive sono determinati dal livello comportamentale quindi non rientrano nel vettore $\mathbf{p}$ da ottimizzare.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.75]{imgbosscurvature}
+	\caption{Un esempio di profilo di curvatura.  punti di controllo sono interpolati con spline quadratiche.\label{imgbosscurvature}}
+\end{figure}
 
 Il profilo di curvatura definisce la forma della traiettoria ed è l'attenzione primaria del processo di ottimizzazione.
 I parametri che lo definiscono sono:
@@ -390,15 +401,21 @@ I parametri che lo definiscono sono:
 \end{itemize}
 L'effettiva curvatura viene ottenuta, dati i punti di controllo, tramite un interpolazione con spline di secondo grado.
 
-Il processo di ottimizzazione avviene linearizzando il sistema di equazioni, descritto da (\ref{eqboss}), e scegliendo una direzione di movimento invertendo lo Jacobiano.
+Il processo di ottimizzazione avviene linearizzando il sistema di equazioni, descritto da (\ref{eqboss}), e scegliendo una direzione di movimento invertendo lo Jacobiano in modo da portare $\mathbf{C}(\mathbf{x}, \mathbf{p})$ a zero.
 
-Per fornire una soluzione iniziale all'ottimizzatore viene precalcolata una lookup-table a 5 dimensioni che restituisce una soluzione approssimata in funzione di posizione ed orientamento relativo del goal rispetto allo stato iniziale, curvatura iniziale e velocità del robot.
+Per fornire una soluzione iniziale all'ottimizzatore viene precalcolata una look-up-table a 5 dimensioni che restituisce una soluzione approssimata in funzione di posizione ed orientamento relativo del goal rispetto allo stato iniziale, curvatura iniziale e velocità del robot.
 
 Nel caso di navigazione in strada (ambiente strutturato), vengono forniti al pianificatore di moto diversi stati goal tutti collocati lungo la corsia, ma aventi diversi offset laterali rispetto al centro.
-Per ognuno di questi goal il pianificatore trova due traiettorie per raggiungelo (tramite il processo descritto prima): una che preserva la continuità del set-point di curvatura (avente quindi $\kappa_0$ fissato alla curvatura iniziale del veicolo) ed una con curvatura iniziale arbitraria.
+Per ognuno di questi goal il pianificatore trova due traiettorie per raggiungerlo (tramite il processo descritto prima): una che preserva la continuità del set-point di curvatura (avente quindi $\kappa_0$ fissato alla curvatura iniziale del veicolo) ed una con curvatura iniziale arbitraria.
 A questi due tipi di curvature corrispondono rispettivamente traiettorie dolci e brusche.
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{imgbossmaneuvers}
+	\caption{Esempi di manovre dolci e brusche.\label{imgbossmaneuvers}}
+\end{figure}
 
-Le traiettorie risultanti vengono quindi valutate in base alla distanza da ostacoli statici e dinamici, la distanza rispetto al centro della corsia, la smoothness % FIXME
+
+Le traiettorie risultanti vengono quindi valutate in base alla distanza da ostacoli statici e dinamici, la distanza rispetto al centro della corsia, la dolcezza % FIXME
 , la distanza dal goal desiderato e la loro velocità.
 Per valutare le collisioni con gli ostacoli dinamici la loro posizione viene predetta nel futuro e vengono controllate eventuali collisioni con la traiettoria del robot in uno spazio formato da tempo e stato del robot.
 La migliore tra le traiettorie valutate viene eseguita dal veicolo.

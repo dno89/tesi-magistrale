@@ -12,5 +12,8 @@
 \contentsline {figure}{\numberline {11}{\ignorespaces La distanza Euclidea espande 27790 nodi (a), l'euristica ``non-olonoma senza ostacoli'' si comporta meglio espandendo 12196 nodi (b), ma porta ad esplorazioni inutili in presenza di molti ostacoli espandendo 37181 nodi(c); in questo caso l'euristica ``olonoma con ostacoli'' espande solamente 11302 nodi (d) }}{13}{figure.0.11}
 \contentsline {figure}{\numberline {12}{\ignorespaces Valore dell'euristica ``olonoma con ostacoli'' prima (a) e dopo (b) l'aggiunta di corsie.}}{14}{figure.0.12}
 \contentsline {figure}{\numberline {13}{\ignorespaces Il veicolo Boss.}}{15}{figure.0.13}
+\contentsline {figure}{\numberline {14}{\ignorespaces Le primitive per i profili di velocit\IeC {\`a}.}}{16}{figure.0.14}
+\contentsline {figure}{\numberline {15}{\ignorespaces Un esempio di profilo di curvatura. punti di controllo sono interpolati con spline quadratiche.}}{16}{figure.0.15}
+\contentsline {figure}{\numberline {16}{\ignorespaces Esempi di manovre dolci e brusche.}}{17}{figure.0.16}
 \addvspace {10\p@ }
 \addvspace {10\p@ }
