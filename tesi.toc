@@ -9,6 +9,6 @@
 \contentsline {chapter}{\numberline {1}Architettura del sistema}{18}{chapter.1}
 \contentsline {section}{\numberline {1.1}Contesto d'applicazione}{18}{section.1.1}
 \contentsline {section}{\numberline {1.2}BRAiVE}{22}{section.1.2}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{25}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{26}{appendix*.5}
-\contentsline {chapter}{Bibliografia}{27}{appendix*.5}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{27}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{28}{appendix*.5}
+\contentsline {chapter}{Bibliografia}{29}{appendix*.5}

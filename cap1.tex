@@ -163,7 +163,7 @@ I tre livelli coinvolti sono:
 	\item {\em Navigazione}: selezione delle strade da percorrere per raggiungere la destinazione.
 	\item {\em Manovra}: scelta dei comportamenti di guida che permettono di navigare correttamente la strada indicata dalla Navigazione.
 	\item {\em Traiettoria}: determinazione dell'effettiva traiettoria del veicolo.
-		Questo pianificatore, posto al più basso livello d'astrazione, rappresenta l'oggetto di interesse di questa tesi.
+		Questo pianificatore, posto al più basso livello d'astrazione e detto anche pianificatore di moto, rappresenta l'oggetto di interesse di questa tesi.
 \end{enumerate}
 
 Il livello di Navigazione ha delle funzionalità simili a quelle di un navigatore GPS: disponendo di una mappa, tramite un opportuno algoritmo di ricerca, calcola il percorso più conveniente per raggiungere la destinazione.
@@ -175,13 +175,49 @@ Una volta stabilito il percorso, il livello di manovra si fa carico di determina
 Questo pianificatore operara su due livelli logici: comportamento di guida e manovra.
 Un comportamento di guida si pone in relazione con l'obbiettivo che il veicolo deve raggiungere, mentre le manovre determinano {\em come} questo obbiettivo viene raggiunto.
 Per fare un esempio si consideri il comportamento ``Highway Driving'' (guida in autostrada); questo comportamento risponde all'esigenza di spostarsi lungo un tratto di strada ad alta velocità (e tipicamente con almeno due corsie per senso di marcia), ma l'obbiettivo può essere raggiunto tramite diverse manovre: navigando la corsia, seguendo un veicolo leader, sorpassando veicoli lenti, a seconda delle condizioni.
-I possibili comportamenti di guida sono:
+I possibili comportamenti di guida sono:	%FIXME: metto anche quelli non implementati??
 \begin{description}
 	\item [Urban Mode]: comportamento utilizzato per navigare strade urbano o extra-urbane con una singola corsia per senso di marcia.
 	Comprende i comportamenti per superare un veicolo, rispettare i semafori e gestire le rotonde.
 	\item [Highway Mode]: guida in autostrada/tangenziale; permette di sorpassare e cambiare corsia di marcia.
-	\item [Vehicle Follower]
+	\item [Vehicle Follower]: comportamento dedicato al paradigma ``Leader-Follower'', in cui il veicolo segue un leader osservando e rispettando il codice stradale.
+	\item [Stop\&Go]: specializzato nella guida incolonnata in cui l'auto segue il veicolo che la precede per distanze brevi ed a bassa velocità, senza la capacità di vedere cartelli e segnaletica orizzontare a causa delle occlusioni.
+	\item [CrossRoad Selection]: comportamento per gestire gli incroci ed i cambi di destinazione.
+	\item [Parking]: dedicato al parcheggio del veicolo.
 \end{description}
+\begin{table}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgmaneuvers}
+	\caption{I comportamenti di guida e le relative manovre.\label{imgmaneuvers}}
+\end{table}
+Ogni comportamento è poi composto da diversi tipi di manovre, come mostra la tabella \ref{imgmaneuvers}.
+Le manovre consistono dei seguenti elementi:
+\begin{itemize}
+	\item {\em Pre-condizioni}: lista di condizioni necessarie all'approvazione della manovra.%che devono essere verificate  
+	\item {\em Post-condizioni}: lista di condizioni che definiscono la terminazione della manovra.
+	\item {\em Condizioni di uscita}: lista di condizioni, non legate al veicolo, che forzano la terminazione della manovra corrente.
+	\item {\em Gates}: lista di {\em gate} che il veicolo deve raggiungere.
+\end{itemize}
+Il concetto di ``gate'' è l'idea fondamentale di questo livello di pianificazione.
+Un gate definisce la posizione, l'orientamento e la velocità che il veicolo deve raggiungere nella traiettoria futura, senza definire concretamente la traiettoria.
+In sostanza il gate rappresenta un {\em checkpoint} attraverso cui il veicolo deve passare.
+Ogni gate è definito da:
+\begin{enumerate}
+	\item {\em Posizione e orientamento}: $x$, $y$ e $\theta$ in un sistema di riferimento globale; il veicolo deve passare per il gate con l'orientamento del gate stesso.
+	\item {\em Dimensione}: definisce la larghezza del gate, ovvero il massimo errore consentito nel suo attraversamento.
+	\item {\em Velocità massima e suggerita}: indicazioni per il pianificatore di moto sul profilo di velocità del veicolo.
+\end{enumerate}
+
+La lista di gates rappresenta quindi l'output del livello di manovra e l'input per il pianificatore di moto.
+A basso livello quindi, data una lista di gate, il pianificatore di moto deve trovare una traiettoria eseguibile dal veicolo che passi attraverso i gate indicati.
+
+L'ultimo layer architetturale, al livello più basso, è quello di controllo dell'auto.
+Il compito di questo livello è di impartire i comandi al veicolo in modo che esegua la traiettoria generata dal pianificatore di moto.
+Per mantenere il disaccoppiamento tra i 3 diversi layer, è necessario che sia questo livello a farsi carico di controllare il robot in modo concorde al suo modello dinamico.
+In questo modo il pianificatore di moto può essere, entro certi limiti, {\em ignorante} della dinamica del veicolo; rimane comunque un vincolo abbastanza forte che deve essere soddisfatto: la traietttoria pianificata deve essere fisicamente {\em fattibile} per il veicolo.
+
+
+
 
 
 
