@@ -207,17 +207,32 @@ Ogni gate è definito da:
 	\item {\em Dimensione}: definisce la larghezza del gate, ovvero il massimo errore consentito nel suo attraversamento.
 	\item {\em Velocità massima e suggerita}: indicazioni per il pianificatore di moto sul profilo di velocità del veicolo.
 \end{enumerate}
+Ulteriori dettagli possono essere trovati in \cite{DIGITALDRIVING}
 
 La lista di gates rappresenta quindi l'output del livello di manovra e l'input per il pianificatore di moto.
-A basso livello quindi, data una lista di gate, il pianificatore di moto deve trovare una traiettoria eseguibile dal veicolo che passi attraverso i gate indicati.
+A livello più basso quindi, data una lista di gate, il pianificatore di moto deve trovare una traiettoria eseguibile dal veicolo che passi attraverso i gate indicati.
 
 L'ultimo layer architetturale, al livello più basso, è quello di controllo dell'auto.
 Il compito di questo livello è di impartire i comandi al veicolo in modo che esegua la traiettoria generata dal pianificatore di moto.
 Per mantenere il disaccoppiamento tra i 3 diversi layer, è necessario che sia questo livello a farsi carico di controllare il robot in modo concorde al suo modello dinamico.
 In questo modo il pianificatore di moto può essere, entro certi limiti, {\em ignorante} della dinamica del veicolo; rimane comunque un vincolo abbastanza forte che deve essere soddisfatto: la traietttoria pianificata deve essere fisicamente {\em fattibile} per il veicolo.
 
+Siccome il controllo del veicolo avviene tramite set-point di curvatura e accelerazione, per mantenere un buon disaccoppiamento il pianificatore di moto deve fornire la curvatura e l'accelerazione desiderate per il veicolo.
+Il livello di controllo, a questo punto, tramite il modello e la dinamica del veicolo, trasforma questi valori in una serie di comandi di input da applicare per ottenere i risultati desiderati.
+Dato che il modello dinamico del veicolo non è noto in maniera perfetta, il controllore è stato realizzato con la tecnica del Model Predictive Control (MPC) \cite{MPC}. %, sopratutto per quanto riguarda il valore di certi parametri, 
+Questa tecnica utilizza una stima lineare a ``scatola nera'' del sistema per calcolare le primitive ottime di controllo. %FIXME
 
+Complessivamente l'architettura software risultante è mostrata in figura \ref{imgbraiveswarchitecture}.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgbraiveswarchitecture}
+	\caption{Architettura software di BRAiVE.\label{imgbraiveswarchitecture}}
+\end{figure}
 
+\FloatBarrier
+\section{Specifiche formali del problema}
+
+Ora si dispone di tutte le informazioni necessarie a dettagliare le specifiche del problema di pianificazione del moto.
 
 
 
