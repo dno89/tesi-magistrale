@@ -1,4 +1,4 @@
-\chapter{Architettura del sistema}
+\chapter{Panoramica del problema}
 \label{cap:1}
 
 Prima di procedere con la trattazione del problema di pianificazione è necessario analizzare il contesto d'applicazione e l'architettura di BRAiVE.
@@ -38,9 +38,9 @@ Anche l'aumentare della velocità pone difficoltà sempre crescenti dal punto di
 \end{figure}
 
 La figura \ref{imgtaxonomy} presenta qualche esempio di questa tassonomia.
-Shelley, veiclo autonomo sviluppato da Stanford University \cite{SHELLEY}, è stato testato in ambiente mappato e familiare, a velocità molto elevata e con ostacoli statici.
+Shelley, veicolo autonomo sviluppato da Stanford University \cite{SHELLEY}, è stato testato in ambiente mappato e familiare, a velocità molto elevata e con ostacoli statici.
 Le Google driverless car \cite{GOOGLECAR} sono state testate in ambiente familiare e mappato, ad alta velocità e con ostacoli di tutti i tipi.
-Durante VIAC \cite{VIAC}, un test intercontinentale con veicoli autonomi compiuto da VisLab, i veicoli hanno giudato in ambiente non mappato e non familiare, gestendo ostacoli di tutti i tipi e a velocità basse.
+Durante VIAC \cite{VIAC}, un test intercontinentale con veicoli autonomi compiuto da VisLab, i veicoli hanno guidato in ambiente non mappato e non familiare, gestendo ostacoli di tutti i tipi, ma a velocità basse.
 
 \begin{figure}[h]
 	\centering
@@ -64,13 +64,13 @@ Questo tratto è caratterizzato da una strada a doppia corsia per senso di marci
 Da C il tracciato arriva nel centro urbano vero e proprio, fino a terminare in D.
 Quest'ultimo pezzo è caratterizzato dai tipici elementi urbani: corsie relativamente strette, veicoli parcheggiati a bordo strada, rotatorie, semafori e attraversamenti pedonali.
 
-La tabella \ref{tabproudtrack} riassume sommariamente le caratteristiche del tracciato.
-\begin{table}[b]
+La tabella \ref{tabproudtrack} riassume le caratteristiche del percorso.
+\begin{table}[h]
 \centering
 \begin{tabular}{|l||c|}
     \hline
     Distanza totale 				& 12.4 Km\\\hline
-    Straba urbana e extraurbana    	& 2.6 Km\\\hline
+    Strada urbana e extraurbana    	& 2.6 Km\\\hline
     Tangenziale						& 9.8 Km \\\hline
     Numero di rotatorie				& 6 \\\hline
     Numero di immissioni in tangenziale	& 3 \\\hline
@@ -93,7 +93,7 @@ Complessivamente il veicolo deve essere in grado di:
 	\item Evitare ostacoli statici e dinamici, ad esempio macchine parcheggiate a bordo strada o biciclette nel normale traffico.
 \end{enumerate}
 
-Questa lista di requisiti si ripercuote sia sulla percezione che sulla pianificazione, incidendo profondamento sull'architettura complessiva del veicolo.
+Questa lista di requisiti si ripercuote sia sulla percezione che sulla pianificazione, incidendo profondamente sull'architettura complessiva del veicolo.
 
 \FloatBarrier
 \section{BRAiVE}
@@ -102,7 +102,7 @@ Il veicolo utilizzato per la dimostrazione è BRAiVE, veicolo autonomo di VisLab
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=0.5]{imgbraivesensors}
-	\caption[Copertura sensoriale di BRAiVE]{Copertura sensoriale di BRAiVE con (a) camere e (b) laser scanners.\label{imgbraivesensors}}
+	\caption[Copertura sensoriale di BRAiVE]{Copertura sensoriale di BRAiVE con (a) camere e (b) laser scanner\label{imgbraivesensors}}
 \end{figure}
 \begin{figure}[h]
 	\centering
@@ -112,7 +112,7 @@ Il veicolo utilizzato per la dimostrazione è BRAiVE, veicolo autonomo di VisLab
 Per dettagliare in modo preciso le condizioni a contorno del processo di pianificazione è necessario anche considerare l'architettura software complessiva del sistema.
 
 Per PROUD è stata progettata un apposita architettura con l'obbiettivo di ottenere un sistema fluido, modulare e scalabile.
-Il sistema è suddiviso in 3 layer disaccoppiati che rappresentano fedelmente il ciclo di operazioni necessarie per il funzionamento di un veicolo autonomo: percezione, pianificazione e controllo.
+Il sistema è suddiviso in 3 layer disaccoppiati che rappresentano fedelmente il ciclo di operazioni necessarie al funzionamento di un veicolo autonomo: percezione, pianificazione e controllo.
 Questa architettura è stata ottenuta come risultato finale del progetto {\em Open intelligent systems for Future Autonomous Vehicles} (OFAV).
 
 Il disaccoppiamento tra i layer è stato ottenuto tramite la realizzazione di ogni layer come un servizio indipendente che comunica con gli altri tramite un sistema a scambio di messaggi, detto {\em VisLab Bus} (VLBus).
@@ -133,7 +133,7 @@ La registrazione prevede un {\em two-way handshake} durante il quale il server r
 \end{itemize}
 Se il server supporta quel tipo di percezione allora da risposta affermativa, in caso contrario risponde con un rifiuto o un invito a riprovare più tardi.
 Internamente il WPS è strutturato come un insieme di server, ognuno dedicato ad un tipo differente di percezione.
-Ogni server riceve periodicamente i dati dai sensori che si sono registrati; quando un sensore non invia dati per un certo periodo di tempo viene deregistrato.
+Ogni server riceve periodicamente i dati dai sensori che si sono registrati; quando un sensore non invia dati per un certo periodo di tempo viene cancellato.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.5\textwidth]{imgwps}
@@ -171,17 +171,17 @@ La mappa di cui dispone viene detta {\em Road Junction Map} ed è ottenuta compr
 Riducendo la dimensione della mappa di circa il 40\%, questo formato permette di effettuare un'efficiente ricerca tramite l'algoritmo di ricerca informata A* \cite{HARTASTAR}.
 La metrica di costo utilizzata è il tempo di percorrenza derivato dalla lunghezza del segmento ed il limite di velocità; la funzione euristica è anch'essa basata sul tempo di percorrenza ideale della distanza Euclidea dal goal.
 
-Una volta stabilito il percorso, il livello di manovra si fa carico di determinare i comportamenti di guida e le manovre necessarie a navigare le strade indicate.
-Questo pianificatore operara su due livelli logici: comportamento di guida e manovra.
+Una volta stabilito il percorso, il livello di manovra si fa carico di determinare i comportamenti di guida e le manovre necessarie a navigare le strade indicate \cite{DIGITALDRIVING}.
+Questo pianificatore opera su due livelli logici: comportamento di guida e manovra.
 Un comportamento di guida si pone in relazione con l'obbiettivo che il veicolo deve raggiungere, mentre le manovre determinano {\em come} questo obbiettivo viene raggiunto.
-Per fare un esempio si consideri il comportamento ``Highway Driving'' (guida in autostrada); questo comportamento risponde all'esigenza di spostarsi lungo un tratto di strada ad alta velocità (e tipicamente con almeno due corsie per senso di marcia), ma l'obbiettivo può essere raggiunto tramite diverse manovre: navigando la corsia, seguendo un veicolo leader, sorpassando veicoli lenti, a seconda delle condizioni.
+Per fare un esempio si consideri il comportamento ``Highway Driving'' (guida in autostrada); questo comportamento risponde all'esigenza di spostarsi lungo un tratto di strada ad alta velocità (e tipicamente con almeno due corsie per senso di marcia), ma l'obbiettivo può essere raggiunto tramite diverse manovre: navigando la corsia, seguendo un veicolo leader o sorpassando veicoli lenti, a seconda delle condizioni.
 I possibili comportamenti di guida sono:	%FIXME: metto anche quelli non implementati??
 \begin{description}
 	\item [Urban Mode]: comportamento utilizzato per navigare strade urbano o extra-urbane con una singola corsia per senso di marcia.
 	Comprende i comportamenti per superare un veicolo, rispettare i semafori e gestire le rotonde.
 	\item [Highway Mode]: guida in autostrada/tangenziale; permette di sorpassare e cambiare corsia di marcia.
 	\item [Vehicle Follower]: comportamento dedicato al paradigma ``Leader-Follower'', in cui il veicolo segue un leader osservando e rispettando il codice stradale.
-	\item [Stop\&Go]: specializzato nella guida incolonnata in cui l'auto segue il veicolo che la precede per distanze brevi ed a bassa velocità, senza la capacità di vedere cartelli e segnaletica orizzontare a causa delle occlusioni.
+	\item [Stop\&Go]: specializzato nella guida incolonnata in cui l'auto segue il veicolo che la precede per distanze brevi ed a bassa velocità, senza la capacità di vedere cartelli e segnaletica orizzontale a causa delle occlusioni.
 	\item [CrossRoad Selection]: comportamento per gestire gli incroci ed i cambi di destinazione.
 	\item [Parking]: dedicato al parcheggio del veicolo.
 \end{description}
@@ -191,7 +191,9 @@ I possibili comportamenti di guida sono:	%FIXME: metto anche quelli non implemen
 	\caption{I comportamenti di guida e le relative manovre.\label{imgmaneuvers}}
 \end{table}
 Ogni comportamento è poi composto da diversi tipi di manovre, come mostra la tabella \ref{imgmaneuvers}.
-Le manovre consistono dei seguenti elementi:
+Per PROUD non tutti i comportamenti e le manovre mostrati in tabella sono state implementati.
+
+Le manovre sono determinate dai seguenti elementi:
 \begin{itemize}
 	\item {\em Pre-condizioni}: lista di condizioni necessarie all'approvazione della manovra.%che devono essere verificate  
 	\item {\em Post-condizioni}: lista di condizioni che definiscono la terminazione della manovra.
@@ -207,20 +209,21 @@ Ogni gate è definito da:
 	\item {\em Dimensione}: definisce la larghezza del gate, ovvero il massimo errore consentito nel suo attraversamento.
 	\item {\em Velocità massima e suggerita}: indicazioni per il pianificatore di moto sul profilo di velocità del veicolo.
 \end{enumerate}
-Ulteriori dettagli possono essere trovati in \cite{DIGITALDRIVING}
 
-La lista di gates rappresenta quindi l'output del livello di manovra e l'input per il pianificatore di moto.
+La lista di gate rappresenta quindi l'output del livello di manovra e l'input per il pianificatore di moto.
 A livello più basso quindi, data una lista di gate, il pianificatore di moto deve trovare una traiettoria eseguibile dal veicolo che passi attraverso i gate indicati.
 
-L'ultimo layer architetturale, al livello più basso, è quello di controllo dell'auto.
+L'ultimo layer architetturale è quello di controllo dell'auto.
 Il compito di questo livello è di impartire i comandi al veicolo in modo che esegua la traiettoria generata dal pianificatore di moto.
-Per mantenere il disaccoppiamento tra i 3 diversi layer, è necessario che sia questo livello a farsi carico di controllare il robot in modo concorde al suo modello dinamico.
-In questo modo il pianificatore di moto può essere, entro certi limiti, {\em ignorante} della dinamica del veicolo; rimane comunque un vincolo abbastanza forte che deve essere soddisfatto: la traietttoria pianificata deve essere fisicamente {\em fattibile} per il veicolo.
+Per mantenere il disaccoppiamento tra i 3 diversi layer e massimizzare la flessibilità e generalità del sistema, è necessario che sia questo livello a farsi carico di controllare il robot in modo concorde al suo modello dinamico.
+In questo modo il pianificatore di moto può essere, entro certi limiti, {\em ignorante} della dinamica del veicolo; rimane comunque un vincolo abbastanza forte che deve essere soddisfatto: la traiettoria pianificata deve essere {\em fisicamente fattibile} per il veicolo.
 
-Siccome il controllo del veicolo avviene tramite set-point di curvatura e accelerazione, per mantenere un buon disaccoppiamento il pianificatore di moto deve fornire la curvatura e l'accelerazione desiderate per il veicolo.
-Il livello di controllo, a questo punto, tramite il modello e la dinamica del veicolo, trasforma questi valori in una serie di comandi di input da applicare per ottenere i risultati desiderati.
+Il controllo del veicolo avviene tramite set-point di curvatura dello sterzo e accelerazione. %, per mantenere un buon disaccoppiamento il pianificatore di moto deve fornire la curvatura e l'accelerazione desiderate per il veicolo.
+Per mantenere il pianificatore di moto il più possibile generale, la pianificazione deve produrre la traiettoria in un formato indipendente dal veicolo.
+Il livello di controllo, a questo punto, tramite il modello e la dinamica del veicolo, trasforma questa traiettoria in una serie di comandi di input da applicare per ottenere i risultati desiderati.
 Dato che il modello dinamico del veicolo non è noto in maniera perfetta, il controllore è stato realizzato con la tecnica del Model Predictive Control (MPC) \cite{MPC}. %, sopratutto per quanto riguarda il valore di certi parametri, 
 Questa tecnica utilizza una stima lineare a ``scatola nera'' del sistema per calcolare le primitive ottime di controllo. %FIXME
+Per accomodare eventuali variazioni, inoltre, la stima lineare viene continuamente regolata online.
 
 Complessivamente l'architettura software risultante è mostrata in figura \ref{imgbraiveswarchitecture}.
 \begin{figure}[h]
@@ -233,6 +236,27 @@ Complessivamente l'architettura software risultante è mostrata in figura \ref{i
 \section{Specifiche formali del problema}
 
 Ora si dispone di tutte le informazioni necessarie a dettagliare le specifiche del problema di pianificazione del moto.
+Queste specifiche saranno esposte sotto forma di {\em requisiti}, che a loro volta verranno suddivisi in requisiti funzionali e architetturali.
+
+I requisiti funzionali sono quelli derivanti dal contesto di applicazione e strettamente legati alle {\em funzionalità} che il pianificatore deve possedere.
+\'E possibile individuare i seguenti requisiti funzionali:
+\begin{enumerate}
+	\item Il pianificatore deve essere in grado di evitare le collisioni con ostacoli statici.
+	\item Il pianificatore deve poter gestire ostacoli dinamici di cui non si conosce il modello preciso del moto, evitando le collisioni.
+	\item Il pianificatore deve arrestare correttamente il veicolo agli stop, gli attraversamenti pedonali e gli incroci con precedenza.
+	\item Il pianificatore deve gestire correttamente le rotatorie.
+	\item Il pianificatore deve poter guidare in condizioni di traffico ed in colonna. 
+\end{enumerate}
+
+A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche architetturali del sistema e quelli più legati alla specifica implementazione del pianificatore:
+\begin{enumerate}
+	\item Il pianificatore deve accettare come ingresso una lista di gate e deve pianificare una traiettoria che porti il veicolo attraverso i gate, compatibilmente con le possibilità della vettura.
+	\item La traiettoria deve essere espressa in un formato che massimizzi l'indipendenza del livello di pianificazione dalla specifica dinamica del veicolo.
+	\item La traiettoria generata deve essere fisicamente eseguibile dal veicolo.
+	\item Il processo di pianificazione deve avere garanzie real-time e deve essere eseguito con una frequenza di almeno 7 Hz.
+		Ne consegue che il tempo massimo d'esecuzione deve essere inferiore a 140 ms.
+\end{enumerate}
+
 
 
 
