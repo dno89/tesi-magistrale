@@ -123,7 +123,7 @@ I layer di percezione e pianificazione sono disaccoppiati da un componente chiam
 Il WPS effettua uno stadio di fusione sensoriale e fornisce al layer di pianificazione una rappresentazione unificata di tutta la percezione del veicolo.
 Questo server, quindi, agisce in modo differente a seconda del tipo di client con cui interagisce.
 
-Dal lato della percezione gli  algoritmi di percezione possono registrarsi come sensori virtuali, ovvero sensori che non forniscono necessariamente un dato grezzo, ma eventualmente già il risultato di un elaborazione.
+Dal lato della percezione gli  algoritmi possono registrarsi come sensori virtuali, ovvero sensori che non forniscono necessariamente un dato grezzo, ma eventualmente già il risultato di un elaborazione.
 La registrazione prevede un {\em two-way handshake} durante il quale il server richiede le seguenti informazioni:
 \begin{itemize}
 	\item Il tipo di percezione che viene fornita.
@@ -143,7 +143,7 @@ La figura \ref{imgwps} mostra la struttura interna del WPS.
 
 Dall'altro lato, il pianificatore inizialmente richiede quali sono i tipi di percezione posseduti.
 Il WPS risponde con la lista delle informazioni che può fornire insieme ai canali di comunicazione per ottenerle.
-Una volta registrato, il pianificatore può richiedere un certo tipo di dati, specificando eventualmente anche il tempo nel futuro su cui vuole proiettati i dati.
+Una volta registrato, il pianificatore può richiedere un certo tipo di dati, specificando eventualmente anche il tempo nel futuro su cui vuole proiettarli.
 
 I tipi di informazioni gestibili dal WPS sono:
 \begin{enumerate}
@@ -151,7 +151,7 @@ I tipi di informazioni gestibili dal WPS sono:
 		Vengono suddivisi in statici e dinamici a seconda della velocità stimata.
 		Se sono disponibili informazioni sulle corsie, agli ostacoli viene anche assegnata una corsia d'appartenenza.
 	\item {\em Corsie}: rappresentano informazioni geometriche sulle corsie della strada.
-	\item {\em Guard rail}: informazione analoga a quella della corsia, ma rappresentano i limiti invalicabili che la delimitano dall'esterno.
+	\item {\em Guard rail}: informazione analoga a quella della corsia, ma rappresentano i limiti invalicabili che la delimitano la strada dall'esterno.
 	\item {\em Semafori}: posizione e colore della luce correntemente accesa.
 	\item {\em Segnaletica orizzontale}: informazioni su linee di stop, attraversamenti pedonali e incroci.
 	\item {\em IMU}: Inertial Measurement Unit, fornisce due informazioni differenti: lo spostamento relativo del veicolo e il suo posizionamento globale.
@@ -166,7 +166,22 @@ I tre livelli coinvolti sono:
 		Questo pianificatore, posto al più basso livello d'astrazione, rappresenta l'oggetto di interesse di questa tesi.
 \end{enumerate}
 
-Il livello di Navigazione ha delle funzionalità simili a quelle di un navigatore %TODO
+Il livello di Navigazione ha delle funzionalità simili a quelle di un navigatore GPS: disponendo di una mappa, tramite un opportuno algoritmo di ricerca, calcola il percorso più conveniente per raggiungere la destinazione.
+La mappa di cui dispone viene detta {\em Road Junction Map} ed è ottenuta comprimendo le mappe cartografiche del progetto {\em Open Street Map Project} \footnote{\url{http://www.openstreetmap.org/}} fino ad ottenere un grafo in cui ogni vertice rappresenta la biforcazione di una strada e gli spigoli i percorsi di connessione.
+Riducendo la dimensione della mappa di circa il 40\%, questo formato permette di effettuare un'efficiente ricerca tramite l'algoritmo di ricerca informata A* \cite{HARTASTAR}.
+La metrica di costo utilizzata è il tempo di percorrenza derivato dalla lunghezza del segmento ed il limite di velocità; la funzione euristica è anch'essa basata sul tempo di percorrenza ideale della distanza Euclidea dal goal.
+
+Una volta stabilito il percorso, il livello di manovra si fa carico di determinare i comportamenti di guida e le manovre necessarie a navigare le strade indicate.
+Questo pianificatore operara su due livelli logici: comportamento di guida e manovra.
+Un comportamento di guida si pone in relazione con l'obbiettivo che il veicolo deve raggiungere, mentre le manovre determinano {\em come} questo obbiettivo viene raggiunto.
+Per fare un esempio si consideri il comportamento ``Highway Driving'' (guida in autostrada); questo comportamento risponde all'esigenza di spostarsi lungo un tratto di strada ad alta velocità (e tipicamente con almeno due corsie per senso di marcia), ma l'obbiettivo può essere raggiunto tramite diverse manovre: navigando la corsia, seguendo un veicolo leader, sorpassando veicoli lenti, a seconda delle condizioni.
+I possibili comportamenti di guida sono:
+\begin{description}
+	\item [Urban Mode]: comportamento utilizzato per navigare strade urbano o extra-urbane con una singola corsia per senso di marcia.
+	Comprende i comportamenti per superare un veicolo, rispettare i semafori e gestire le rotonde.
+	\item [Highway Mode]: guida in autostrada/tangenziale; permette di sorpassare e cambiare corsia di marcia.
+	\item [Vehicle Follower]
+\end{description}
 
 
 
