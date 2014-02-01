@@ -74,6 +74,12 @@ K.~Kritayakirana e J.~Gerdes.
 \newblock Autonomous vehicle control at the limits of handling.
 \newblock {\em Intl. Journal of Vehicle Autonomous Systems\/}, (in press).
 
+\bibitem{LAVALLE}
+S.~M. LaValle.
+\newblock {\em Planning Algorithms\/}.
+\newblock Cambridge University Press, Cambridge, U.K., 2006.
+\newblock Available at http://planning.cs.uiuc.edu/.
+
 \bibitem{ANYTIMED}
 M.~Likhachev, D.~{Ferguson }, G.~Gordon, A.~T. Stentz e S.~Thrun.
 \newblock Anytime dynamic a*: An anytime, replanning algorithm.

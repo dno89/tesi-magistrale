@@ -1,11 +1,45 @@
 \chapter{Prerequisiti Teorici}
 \label{cap:2}
 
-In questo capitolo verrà trattata la teoria relativa ad un semplice modello cinamitico di un auto e la formulazione teorica del problema di pianificazione.
+In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare la trattazione successiva.
+L'esposizione prosegue con la teoria relativa ad un semplice modello cinamitico di un auto e la formulazione teorica del problema di pianificazione.
+
+\section{Definizioni importanti}
+
+Di seguito sono presentati alcuni concetti importanti per il problema di pianificazione.
+L'esposizione è volutamente semplificata tralasciando alcuni tecnicismi irrilevanti in questo contesto specifico, ma di fondamentale importanza per un eventuale estensione a problemi più complessi.
+Tutta la trattazione è presa da \cite{LAVALLE}, riferimento costante per maggiori dettagli.
+
+\subsection{Rappresentazione geometrica}
+
+La formulazione e la soluzione dei problemi di pianificazione presuppone la manipolazione di entità geometriche.
+Diversi approcci esistono per la rappresentazione di queste entità, e la loro scelta dipende dalle condizioni specifiche di applicazione.
+Nella maggior parte dei casi le alternative sono due: (a) rappresentazione del contorno e (b) rappresentazione piena.
+Per fare un esempio, se si volesse rappresentare il pianeta terra tramite una sfera, l'equazione della sfera corrisponderebbe ad una rappresentazione del contorno, mentre la rappresentazione solida è data dall'insieme di tutti i punti contenuti nella sfera stessa.
+
+Il primo passo è la definizione di un mondo \ca{W}; nel caso in questione, siccome l'automobile è vincolata ad aderire al piano stradale, è possibile considerare il mondo come se fosse bidimensionale, quindi \ca{W} = \bb{R}\super{2}.
+A questo punto si ipotizzi che il mondo sia composto da due tipi di entità:
+\begin{itemize}
+	\item {\em Ostacoli}: porzioni di mondo in cui il robot non può stare.
+	\item {\em Robot}: corpo rappresentato geometricamente, controllabile tramite il processo di pianificazione.
+	In qesto caso il robot coincide con la vettura che deve essere guidata.
+\end{itemize}
+Entrambe queste entità verranno considerate come sottoinsiemi chiusi di \ca{W}.
+
+Sia una regione ostacolo \ca{O} l'insieme di tutti i punti di \ca{W} che cadono sull'area di uno o più ostacoli, quindi $\cal O \subseteq W$.
+Il prossimo passo è definire una rappresentazione di \ca{O} che sia espressiva e computazionalmente facile da trattare.
+Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso.
+La rappresentazione del contorno di un poligono convesso può essere data utilizzando gli spigoli ed i vertici del poligono stesso.
+L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_1, y_1\right), \dots, \left(x_m, y_m\right) \left| \left(x_i, y_i\right)\in \bb{R}^2 \right.\right\}$, corrispondenti ad i vertici ordinati in senso antiorario.
+
 
 \section{Modello cinematico dell'auto}
 
-Come formalizzato nella sezione \ref{secspecifiche}
+Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del pianificatore di moto è l'indipendenza dalla dinamica del veicolo (requisiti architetturali, punto 2).
+Tuttavia, come specifica il punto 3 degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
+Questi due requisiti, apparentemente in contrasto tra loro, possono essere entrambi soddisfatti limitando l'attenzione alla {\em cinematica} del veicolo. %TODO
+
+
 
 
 
