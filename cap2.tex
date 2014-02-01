@@ -15,22 +15,202 @@ Tutta la trattazione è presa da \cite{LAVALLE}, riferimento costante per maggio
 La formulazione e la soluzione dei problemi di pianificazione presuppone la manipolazione di entità geometriche.
 Diversi approcci esistono per la rappresentazione di queste entità, e la loro scelta dipende dalle condizioni specifiche di applicazione.
 Nella maggior parte dei casi le alternative sono due: (a) rappresentazione del contorno e (b) rappresentazione piena.
-Per fare un esempio, se si volesse rappresentare il pianeta terra tramite una sfera, l'equazione della sfera corrisponderebbe ad una rappresentazione del contorno, mentre la rappresentazione solida è data dall'insieme di tutti i punti contenuti nella sfera stessa.
+Per fare un esempio, se si volesse rappresentare il pianeta terra tramite una sfera, l'equazione della sfera corrisponderebbe ad una rappresentazione del contorno, mentre la rappresentazione solida sarebbe data dall'insieme di tutti i punti contenuti nella sfera stessa.
 
 Il primo passo è la definizione di un mondo \ca{W}; nel caso in questione, siccome l'automobile è vincolata ad aderire al piano stradale, è possibile considerare il mondo come se fosse bidimensionale, quindi \ca{W} = \bb{R}\super{2}.
 A questo punto si ipotizzi che il mondo sia composto da due tipi di entità:
 \begin{itemize}
 	\item {\em Ostacoli}: porzioni di mondo in cui il robot non può stare.
-	\item {\em Robot}: corpo rappresentato geometricamente, controllabile tramite il processo di pianificazione.
+	\item {\em Robot}: corpo controllabile tramite il processo di pianificazione.
 	In qesto caso il robot coincide con la vettura che deve essere guidata.
 \end{itemize}
-Entrambe queste entità verranno considerate come sottoinsiemi chiusi di \ca{W}.
+Entrambe queste entità necessitano di una rappresentazione e verranno considerate come sottoinsiemi chiusi di \ca{W}.
 
 Sia una regione ostacolo \ca{O} l'insieme di tutti i punti di \ca{W} che cadono sull'area di uno o più ostacoli, quindi $\cal O \subseteq W$.
 Il prossimo passo è definire una rappresentazione di \ca{O} che sia espressiva e computazionalmente facile da trattare.
-Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso.
-La rappresentazione del contorno di un poligono convesso può essere data utilizzando gli spigoli ed i vertici del poligono stesso.
-L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_1, y_1\right), \dots, \left(x_m, y_m\right) \left| \left(x_i, y_i\right)\in \bb{R}^2 \right.\right\}$, corrispondenti ad i vertici ordinati in senso antiorario.
+Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso; la sua rappresentazione del contorno può essere data utilizzando gli spigoli ed i vertici del poligono stesso.
+L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_1, y_1\right), \dots, \left(x_m, y_m\right) \left| \left(x_i, y_i\right)\in \bb{R}^2 \right.\right\}$, corrispondenti agli $m$ vertici ordinati in senso antiorario.
+Una sua rappresentazione piena può essere invece data come l'intersezione di $m$ semipiani.
+Ogni semipiano corrisponde all'insieme di tutti i punti che giacciono da una parte rispetto alle rette individuate dagli spigoli del poligono.
+Ogni spigolo è individuato da una coppia di vertici $\left(x_i, y_i\right)$ e $\left(x_{i+1}, y_{i+1}\right)$.
+Calcolando l'equazione della retta passante per i due vertici si ottiene $ax + by + c = 0$ con $a, b, c \in \bb{R}$.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.2\textwidth]{imgfsign}
+	\caption{Le tre regioni determinate dal segno di $f(x, y)$.\label{imgfsign}}
+\end{figure}
+Si consideri la funzione $f_i:\bb{R}^2 \mapsto \bb{R}$ data da $f_i(x, y) = ax + by + c$; il segno di questa funzione divide \bb{R}\super{2} in tre porzioni date da $f_i(x, y) > 0$, $f_i(x, y) < 0$  e $f_i(x, y) = 0$, come mostrato in figura \ref{imgfsign}.
+Assumendo, senza perdere generalità, che $f_i(x, y) < 0$ all'interno del poligono, si può definire la primitiva:
+\begin{center}
+\begin{equation*}
+	H_i = \left\{(x, y)\in \ca{W} \left| f_i(x, y) \le 0\right. \right\}
+\end{equation*}
+\end{center}
+La rappresentazione piena di un poligono convesso a $m$ lati può essere espressa come:
+\begin{center}
+\begin{equation*}
+	\ca{O} = H_1 \cap H_2 \cap \dots \cap H_m
+\end{equation*}
+\end{center}
+A questo punto è possibile rilassare l'ipotesi che \ca{O} sia convesso, esprimendo i poligoni concavi come unione di poligoni convessi.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.9\textwidth]{imgsolidoctagon}
+	\caption{Esempio di rappresentazione piena di un ottagono.\label{imgsolidoctagon}}
+\end{figure}
+
+\'E possibile fare un ulteriore generalizzazione notando che la formulazione rimane consistente anche nel caso in cui la funzione $f_i$ non sia lineare.
+Si può definire la classe dei modelli semi-algebrici in cui $f_i$ può essere un qualsiasi polinomio a coefficienti reali in \bb{R}\super{2}: il modello poligonale diventa un caso particolare per polinomi di grado 1.
+
+Uno sviluppo equivalente può essere fatto per la rappresentazione del robot \ca{A}.
+
+\subsubsection{Rappresentazione a bitmap}
+
+\'E possibile discretizzare una porzione limitata di \ca{W} in celle rettangolari che possono essere o non essere occupate da ostacoli.
+La porzione di \ca{W} rappresentata e la dimensione delle celle determinano il numero di celle, ognuna delle quali assume valore in $\{0, 1\}$, dove `0' indica una cella libera e `1' un ostacolo.
+La mappa ottenuta in questo modo viene detta {\em bitmap}.
+
+Sebbene questo metodo non abbia l'eleganza delle altre rappresentazioni è comunque rilevante per la sua semplicità e le numerose applicazioni pratiche.
+
+\'E inoltre possibile generalizzare la bitmap in una mappa a toni di grigio o griglia di occupazione.
+In questo caso le celle possono assumere un valore numerico che indica la probabilità che la cella contenga un ostacolo o una stima della difficoltà di attraversamento della cella.
+
+\subsection{Trasformazioni rigide}
+
+Il problema di pianificazione richiede tipicamente di muovere \ca{A} in \ca{W}, è quindi necessario definire quali sono le trasformazioni che è possibile applicare al robot.
+Un'altra possibile fonte di movimento, stavolta applicata alla regione ostacolo \ca{O}, è la presenza di ostacoli dinamici, anch'essi soggetti alle stesse trasformazioni.
+
+Considerando il robot, una {\em trasformazione rigida} è una funzione $h:\ca{A} \mapsto \ca{W}$ che mappa tutti i punti di \ca{A} in \ca{W} con due requisiti:
+\begin{enumerate}
+	\item La distanza tra una coppia qualsiasi di punti in \ca{A} deve essere preservata.
+	\item L'orientamento di \ca{A} deve essere preservato, ovvero \ca{A} non deve essere specchiato.
+\end{enumerate}
+
+Usando questa notazione quindi $h(a)$, per qualche $a \in \ca{A}$, si riferisce al punto di \ca{W} occupato da $a$.
+Quindi:
+\begin{center}
+\begin{equation}
+	h\left(\ca{A}\right) = \left\{h(a)\in \ca{W} \left| a \in \ca{A}\right.\right\}
+\end{equation}
+\end{center}
+
+Quando il robot è rappresentato tramite primitive, la trasformazione deve essere applicata alle primitive stesse:
+\begin{center}
+\begin{equation}
+	h\left(H_i\right) = \left\{h(a)\in \ca{W} \left| f_i(a) \le 0\right.\right\}
+\end{equation}
+\end{center}
+oppure, in modo più intuitivo:
+\begin{center}
+\begin{equation}
+	\label{eqhH}
+	h\left(H_i\right) = \left\{w \in \ca{W} \left| f_i\left(h_i^{-1}(w)\right) \le 0\right.\right\}
+\end{equation}
+\end{center}
+
+Nel caso della pianificazione è importante considerare delle trasformazioni parametrizzate $h\left(\ca{A}, q\right)$ che dipendono anche da una serie di parametri $q$, specifici della trasformazione.
+
+Le possibili trasformazioni rigide applicabili ad un corpo in $\bb{R}^2$ sono le seguenti.
+
+\subsubsection{Traslazione}
+
+Un robot $\ca{A} \in \bb{R}^2$ è traslato usando due parametri $x_t, y_t \in \bb{R}$.
+In questo caso $q = \left(x_t, y_t\right)$ e $h$ è definita come:
+\begin{center}
+\begin{equation}
+	h_q(x, y) = \left(x + x_t, y + y_t\right)
+\end{equation}
+\end{center}
+
+Usando una rappresentazione del contorno di \ca{A}, ogni punto $(x_i, y_i)$ viene sostituito da $(x_i + x_t, y_i + y_t)$.
+Utilizzando invece la rappresentazione piena, secondo l'equazione \ref{eqhH} la primitiva $h\left(H_i\right)$ diventa:
+\begin{center}
+\begin{equation}
+	h_q\left(H_i\right) = \left\{(x, y)\in \bb{R} \left| f(x - x_t, y - y_t) \le 0\right.\right\}
+\end{equation}
+\end{center}
+
+\subsubsection{Rotazione}
+
+Il robot \ca{A} può essere ruotato in senso antiorario di un angolo $\theta \in [0, 2\pi)$ mappando ogni punto $(x, y) \in \ca{A}$ come:
+\begin{center}
+\begin{equation}
+	(x, y) \mapsto (x \cos\theta - y \sin\theta,\; x \sin\theta + y \cos\theta)
+\end{equation}
+\end{center}
+
+\'E possibile utilizzare la matrice di rotazione $R(\theta) \in \bb{R}^{2\times 2}$:
+\begin{center}
+\begin{equation}
+R(\theta) = \begin{pmatrix}
+\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta\\
+\end{pmatrix}
+\end{equation}
+\end{center}
+Ed esprimere la rotazione come:
+\begin{center}
+\begin{equation}
+\begin{pmatrix}
+x \cos\theta - y \sin\theta\\ x \sin\theta + y \cos\theta
+\end{pmatrix} = \begin{pmatrix}
+\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta\\
+\end{pmatrix} \cdot \begin{pmatrix} x\\y\end{pmatrix}
+\end{equation}
+\end{center}
+Per ruotare le primitive $H_i$ di \ca{A}m, la rotazione inversa $R(-\theta)$ deve essere applicata ad ognuna.
+
+\subsubsection{Combinare traslazione e rotazione}
+\label{subsubsechomo}
+
+L'applicazione di una rotazione seguita da traslazione risulta in una corrispondenza:
+\begin{center}
+\begin{equation}
+\begin{pmatrix} x\\y\end{pmatrix} \mapsto
+\begin{pmatrix}
+x \cos\theta - y \sin\theta + x_t\\ x \sin\theta + y \cos\theta+y_t
+\end{pmatrix}
+\end{equation}
+\end{center}
+
+Siccome questa operazione è piuttosto frequente, è possibile sfruttare una notazione compatta e computazionalmente vantaggiosa, tramite l'utilizzo delle coordinate omogenee \cite{HOMCOO}:
+\begin{center}
+\begin{equation}
+\begin{pmatrix}
+x \cos\theta - y \sin\theta + x_t\\ x \sin\theta + y \cos\theta + y_t
+\end{pmatrix} = \begin{pmatrix}
+\cos\theta & -\sin\theta & x_t\\
+\sin\theta & \cos\theta & y_t\\
+0 & 0 & 1\\
+\end{pmatrix} \cdot \begin{pmatrix} x\\y\\1\end{pmatrix}
+\end{equation}
+\end{center}
+Ne deriva che la matrice $T \in \bb{R}^{3\times 3}$ definita come:
+\begin{center}
+\begin{equation}
+T = \begin{pmatrix}
+\cos\theta & -\sin\theta & x_t\\
+\sin\theta & \cos\theta & y_t\\
+0 & 0 & 1\\
+\end{pmatrix}
+\end{equation}
+\end{center}
+rappresenta una rotazione seguita da una traslazione in coordinate omogenee.
+
+\subsection{Lo spazio delle configurazioni}
+
+Lo spazio degli stati utilizzato nel caso della pianificazione di moto è l'insieme delle possibili trasformazioni che possono essere applicate.
+Questo spazio viene comunemente chiamato spazio delle configurazioni, o \ca{C}-space.
+
+Sebbene una trattazione generale e rigorosa richieda numerose nozioni di topologia, in questo contesto è possibile limitare l'attenzione al \ca{C}-space associato ai corpi rigidi in 2D: $SE(2)$.
+
+Nella sezione \ref{subsubsechomo} si è visto che le trasformazioni rigide applicabili ad un corpo in \bb{R}\super{2} sono esprimibili tramite una matrice di trasformazione omogenea $T$.
+Per derivare il \ca{C}-space corrispondente è necessario caratterizzare tutte le trasformazioni possibili.
+
+
+
+
 
 
 \section{Modello cinematico dell'auto}
@@ -38,6 +218,22 @@ L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_
 Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del pianificatore di moto è l'indipendenza dalla dinamica del veicolo (requisiti architetturali, punto 2).
 Tuttavia, come specifica il punto 3 degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
 Questi due requisiti, apparentemente in contrasto tra loro, possono essere entrambi soddisfatti limitando l'attenzione alla {\em cinematica} del veicolo. %TODO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
