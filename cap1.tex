@@ -257,6 +257,15 @@ A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche
 		Ne consegue che il tempo massimo d'esecuzione deve essere inferiore a 140 ms.
 \end{enumerate}
 
+%\'E da notare che non tutte le situazioni di guida sono gestite dal pianificatore.
+Le scelte che sono state fatte hanno portato alla decisione di non gestire tutte le possibili situazioni di guida.
+In particolare è stato deciso di tralasciare due manovre principali: il sorpasso ed il parcheggio.
+Di queste due, l'assenza della manovra di parcheggio è quella che incide più a fondo nelle scelte di progettazione del pianificatore.
+Come già evidenziato durante l'analisi dello stato dell'arte, il parcheggio del veicolo, ed in generale la navigazione di zone non strutturate, presenta un contesto molto differente dalla normale navigazione in strada e, quindi, comporta anche un'approccio completamente differente alla soluzione del problema.
+Le differenze sono talmente sostanziali che tipicamente sono presenti due pianificatori specializzati.
+
+Venendo a mancare la necessità di gestire il parcheggio del veicolo e la navigazione di aree non strutturate, l'attenzione è stata focalizzata sulla soluzione del problema di navigazione in strada.
+
 
 
 
