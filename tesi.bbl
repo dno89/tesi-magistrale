@@ -31,6 +31,20 @@ A.~Broggi, S.~Debattisti, M.~Panciroli e P.~P. Porta.
 C.~Chapra.
 \newblock {\em Numerical Methods for Engineers\/}.
 
+\bibitem{ROBOTMOTION}
+H.~Choset, K.~M. Lynch, S.~Hutchinson, G.~A. Kantor, W.~Burgard, L.~E. Kavraki
+  e S.~Thrun.
+\newblock {\em Principles of Robot Motion: Theory, Algorithms, and
+  Implementations\/}.
+\newblock MIT Press, Cambridge, MA, June~2005.
+
+\bibitem{COWALGI}
+R.~Cowlagi e P.~Tsiotras.
+\newblock Kinematic feasibility guarantees in geometric path planning using
+  history-based transition costs over cell decompositions.
+\newblock In {\em American Control Conference\/}, pp. 5388--5393. Baltimore,
+  MD, June 30--July 2, 2010.
+
 \bibitem{DARPAURBAN}
 DARPA.
 \newblock Urban challenge.
@@ -46,6 +60,12 @@ D.~Dolgov, S.~Thrun, M.~Montemerlo e J.~Diebel.
 \newblock Path planning for autonomous vehicles in unknown semi-structured
   environments.
 \newblock {\em Int. J. Rob. Res.\/}, vol.~29(5):pp.~485--501, apr.~2010.
+
+\bibitem{DUBINS}
+L.~E. Dubins.
+\newblock {On curves of minimal length with a constraint on average curvature,
+  and with prescribed initial and terminal positions and tangents}.
+\newblock {\em American Journal of Mathematics\/}, vol.~79:pp.~497--516, 1957.
 
 \bibitem{ELVIK}
 R.~Elvik.

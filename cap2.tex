@@ -199,6 +199,7 @@ T = \begin{pmatrix}
 rappresenta una rotazione seguita da una traslazione in coordinate omogenee.
 
 \subsection{Lo spazio delle configurazioni}
+\label{subseccspace}
 
 Lo spazio degli stati utilizzato nel caso della pianificazione di moto è l'insieme delle possibili trasformazioni che possono essere applicate.
 Questo spazio viene comunemente chiamato spazio delle configurazioni, o \ca{C}-space.
@@ -258,10 +259,176 @@ Questo valore, legato rigidità in curva degli pneumatici, al coefficiente di at
 In generale questi vincoli possono essere soddisfatti regolando in modo opportuno la velocità del veicolo.
 Per le scelte che verranno esposte in seguito, il metodo di pianificazione adottato permette di ignorare temporaneamente questi vincoli, considerandoli in una fase successiva.
 
-Infine c'è un ultimo tipo di vincoli: 
+Infine c'è un ultimo tipo di vincoli: quelli legati alla dinamica degli attuatori ed al motore esotermico della macchina.
+Questi vincoli sono quelli da cui il pianificatore di moto deve essere il più possibile indipendente: sarà il livello di controllo a impartire comandi che, nel possibile, compensino questa dinamica per eseguire le richieste del pianificatore.
 
+Fatta questa breve introduzione sui vincoli inerenti al problema di pianificazione, si procede con la derivazione di un semplice modello cinematico per un automobile a 4 ruote, di cui solo le due frontali sono sterzanti.
 
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgcarvehicle}
+	\caption{Modello di riferimento per l'automobile.\label{imgcarvehicle}}
+\end{figure}
 
+Un automobile è raffigurabile come un corpo rigido in \ca{W}=\bb{R}\super{2}, grazie al vincolo che le ruote devono aderire al piano stradale.
+Come visto nella sezione \ref{subseccspace}, lo spazio delle configurazioni per un tale corpo è $\ca{C} = \bb{R}^2\times\bb{S}^1$; la configurazione del veicolo viene quindi indicata con $q=(x, y, \theta)$.
+Il sistema di riferimento dell'automobile viene fissato solidale al centro del semi-asse posteriore, orientato lungo la lunghezza della macchina.
+
+In riferimento alla figura \ref{imgcarvehicle}, si introducono le seguenti quantità:
+\begin{itemize}
+	\item $x$ e $y$ rappresentano la posizione del sistema di riferimento (posto sul centro del semi-asse posteriore) rispetto al mondo \ca{W}.
+	\item $\theta$ è l'orientamento del sistema di riferimento (dell'automobile) rispetto al mondo $\ca{W}$.
+	\item $L$ è il passo della macchina, ovvero la distanza tra i due semiassi.
+	\item $\phi$ è l'angolo di sterzata delle ruote anteriori rispetto all'asse della macchina (l'angolo indicato in figura \ref{imgcarvehicle} è negativo).
+	\item $\rho$ è il raggio di curvatura corrente.
+\end{itemize}
+Si noti che il raggio di curvatura può essere trovato dall'intersezione dei due semiassi considerando l'angolo di sterzata.
+
+L'obbiettivo è di arrivare ad un sistema nella forma:
+\begin{center}
+\begin{equation}
+\begin{array}{c}
+\dot{x} = f_1\left(x, y, \theta, v, \phi\right)\\
+\dot{y} = f_2\left(x, y, \theta, v, \phi\right)\\
+\dot{\theta} = f_3\left(x, y, \theta, v, \phi\right)
+\end{array}
+\end{equation}
+\end{center}
+dove $v$ rappresenta la velocità del veicolo.
+
+In un piccolo intervallo di tempo, $\Delta t$, la macchina deve muoversi approssimativamente nella direzione delle ruote posteriori, che puntano lungo l'asse della macchina.
+Al limite, per $\Delta t \mapsto 0$, la condizione diventa:
+\begin{center}
+\begin{equation}
+\frac{dy}{dx} = \tan\theta
+\end{equation}
+\end{center}
+riorganizzando l'espressione:
+\begin{center}
+\begin{equation}
+\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{\dot{y}}{\dot{x}}=\tan\theta = \frac{\sin\theta}{\cos\theta}
+\end{equation}
+\end{center}
+si può scrivere:
+\begin{center}
+\begin{equation}
+-\dot{x}\sin\theta + \dot{y}\cos\theta = 0
+\end{equation}
+\end{center}
+Questo vincolo è nella forma detta di {\em Pfaffin} \cite{ROBOTMOTION}, ovvero lineare rispetto a $\dot{q}$, ipotizzando $q$ noto.
+Il vincolo è soddisfatto per $\dot{x} = \cos\theta$ e $\dot{y} = \sin\theta$.
+Inoltre, essendo un sistema lineare con 2 gradi di libertà ed una sola equazione, ogni multiplo di questa soluzione è anch'esso soluzione.
+Il fattore di scala corrisponde esattamente alla velocità dell'automobile: $v$.
+Quindi le prime due funzioni determinate sono:
+\begin{center}
+\begin{equation}
+\begin{array}{c}
+\dot{x} = f_1\left(x, y, \theta, v, \phi\right) = v\cos\theta\\
+\dot{y} = f_2\left(x, y, \theta, v, \phi\right) = v\sin\theta\\
+\end{array}
+\end{equation}
+\end{center}
+
+Ora deve essere derivata un equazione per $\dot{\theta}$.
+Si indichi con $ds$ lo spazio percorso dalla macchina nell'intervallo $\Delta t$ (l'integrale della velocità).
+Come mostrato in figura, $\rho$ è il raggio del cerchio percorso dal centro dell'asse posteriore quando l'angolo di sterzo rimane costante.
+Vale quindi che $ds = d\theta \rho$.
+Da una relazione trigonometrica si ottiene anche che $\rho = L / \tan\phi$, quindi:
+\begin{center}
+\begin{equation}
+d\theta = \frac{ds}{L} \tan\phi
+\end{equation}
+\end{center}
+dividendo entrambi i membri per $dt$:
+\begin{center}
+\begin{equation}
+\label{eqf3}
+\frac{d\theta}{dt} = \dot{\theta} = \frac{ds/dt}{L} \tan\phi = \frac{v}{L} \tan\phi
+\end{equation}
+\end{center}
+
+Il sistema complessivo è quindi:
+\begin{center}
+\begin{equation}
+\begin{array}{l}
+\dot{x} = f_1\left(x, y, \theta, v, \phi\right) = v\cos\theta\\
+\dot{y} = f_2\left(x, y, \theta, v, \phi\right) = v\sin\theta\\
+\dot{\theta} = f_3\left(x, y, \theta, v, \phi\right) = \frac{v}{L} \tan\phi
+\end{array}
+\end{equation}
+\end{center}
+in cui $v$ e $\phi$ possono essere scelte in modo indipendente.
+Queste due variabili indipendenti corrispondono all'azione di controllo attuabile sull'auto.
+Per convenzione si è soliti indicare le variabili di controllo con la lettera $u$, quindi si impone la corrispondenza $u_v = v$ e $u_\phi = \phi$.
+Il sistema diventa:
+\begin{center}
+\begin{equation}
+\label{eqsimplecar}
+\left\{\begin{array}{l}
+\dot{x} = u_v\cos\theta\\
+\dot{y} = u_v\sin\theta\\
+\dot{\theta} = \frac{u_v}{L} \tan u_\phi
+\end{array}\right.
+\end{equation}
+\end{center}
+
+L'equazione \ref{eqsimplecar} rappresenta il sistema di transizione dello stato per il modello semplice di automobile.
+Si noti che, come spesso accade in robotica, il sistema è sottoposto a vincoli non-olonomi, ovvero non integrabili.
+Questo significa che il sistema in equazione \ref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$, non può essere integrato ed espresso come $f(q, u) = 0$.
+La conseguenza di tutto ciò è che i vincoli restringono solo l'inseme delle velocità che il veicolo può avere, quindi \ca{C} mantiene 3 gradi di libertà ed il sistema è completamente controllabile anche se è sotto-attuato.
+
+Il sistema però non è ancora completo, bisogna infatti determinare $U$: l'insieme dei possibili comandi nella forma $u = (u_v, u_\phi)$.
+
+Lasciando momentaneamente che qualsiasi $u_v \in \bb{R}$ sia accettabile, si consideri invece l'insieme dei possibili $u_\phi$.
+L'intervallo $[-\pi/2, \pi/2]$ è sufficiente a rappresentare tutte le possibili sterzate, in quanto tutti gli altri angoli sono equivalenti ad uno compreso in questo intervallo.
+Tuttavia gli angoli $-\pi/2$ e $\pi/2$ sono problematici.
+Il modello è stato ricavato con l'ipotesi che l'auto si muova nella direzione delle ruote anteriori; si immagini adesso di muovere una macchina con le ruote sterzate di esattamente $\pi/2$: l'auto girerebbe su se stessa, tenendo fisso il centro del semiasse posteriore.
+In pratica però questa singolarità del modello non rappresenta un problema in quanto le ruote di una tipica vettura non possono ruotare di $\pm \pi/2$ perchè la ruota urterebbe il proprio semi-asse.
+Inoltre per ragioni meccaniche l'angolo di sterzata viene solitamente limitato ad un valore $\phi_{\max} < \pi/2$.
+Ne deriva quindi un vincolo sull'attuazione, ovvero $|\phi| < \phi_{\max}$.
+Da notare che limitare l'angolo massimo di sterzata significa anche imporre un raggio minimo di curvatura $\rho_{\min} = L / \tan\phi_{\max}$.
+
+Si introduca il concetto di {\em curvatura del veicolo} $\kappa = 1/\rho$, ovvero il reciproco del raggio di curvatura; il raggio minimo di curvatura implica che ci sia una curvatura massima $\kappa_{\max}$, quindi $|\kappa| < \kappa_{\max}$.
+
+Riprendendo l'equazione \ref{eqf3}, introducendo la curvatura del veicolo si ottiene:
+\begin{center}
+\begin{equation}
+\dot{\theta} = \frac{v}{L} \tan\phi = \frac{v}{\rho} = v \kappa
+\end{equation}
+\end{center}
+Introducendo allora $u_\kappa = \kappa$, il sistema diventa:
+\begin{center}
+\begin{equation}
+\left\{\begin{array}{l}
+\dot{x} = u_v\cos\theta\\
+\dot{y} = u_v\sin\theta\\
+\dot{\theta} = u_v u_\kappa
+\end{array}\right.
+\end{equation}
+\end{center}
+
+Tornando alle considerazioni su $u_v$ è logico ipotizzare l'esistenza di una velocità limite $v_{\max}$.
+Inoltre, in riferimento al requisito funzionale \ref{itmnormdriv}, risulta che il pianificatore non deve gestire situazioni che richiedono retromarcia.
+\'E possibile allora imporre l'ulteriore limitazione $0 \le u_v$.
+Il sistema complessivo è descritto da:
+\begin{center}
+\begin{equation}
+\left\{\begin{array}{l}
+\dot{x} = u_v\cos\theta\\
+\dot{y} = u_v\sin\theta\\
+\dot{\theta} = u_v u_\kappa
+\end{array}\right. \wedge
+\left\{\begin{array}{l}
+|u_\kappa| \le \kappa_{\max}\\
+0 \le u_v \le v_{\max}
+\end{array}\right.
+\end{equation}
+\end{center}
+
+Il modello così ottenuto è conosciuto come modello semplice di Dubins \cite{DUBINS}.
+La condizione affinché una traiettoria sia fisicamente realizzabile tramite questo modello è che il percorso sia continuo e differenziabile, di curvatura al più $\kappa_{\max}$ \cite{COWALGI}.
+
+%TODO cito la qustione di controlli autonomatici sulla continuità del sistema C0 --> C1, etc...1
 
 
 

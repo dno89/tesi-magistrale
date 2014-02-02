@@ -242,11 +242,12 @@ Queste specifiche saranno esposte sotto forma di {\em requisiti}, che a loro vol
 I requisiti funzionali sono quelli derivanti dal contesto di applicazione e strettamente legati alle {\em funzionalità} che il pianificatore deve possedere.
 \'E possibile individuare i seguenti requisiti funzionali:
 \begin{enumerate}
+	\item Il pianificatore deve poter navigare in condizioni nominali lungo la corsia. \'E esente dalla gestione di manovre complesse come parcheggi e inversioni di marcia. \label{itmnormdriv}
 	\item Il pianificatore deve essere in grado di evitare le collisioni con ostacoli statici.
 	\item Il pianificatore deve poter gestire ostacoli dinamici di cui non si conosce il modello preciso del moto, evitando le collisioni.
 	\item Il pianificatore deve arrestare correttamente il veicolo agli stop, gli attraversamenti pedonali e gli incroci con precedenza.
 	\item Il pianificatore deve gestire correttamente le rotatorie.
-	\item Il pianificatore deve poter guidare in condizioni di traffico ed in colonna. 
+	\item Il pianificatore deve poter guidare in condizioni di traffico ed in colonna.
 \end{enumerate}
 
 A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche architetturali del sistema e quelli più legati alla specifica implementazione del pianificatore:
