@@ -222,8 +222,26 @@ Questa distinzione può sembrare una sottiliezza, ma nell'ambito della pianifica
 \end{figure}
 
 Complessivamente quindi, dato che ogni parametro può essere scelto in modo indipendente, si ottiene \ca{C}-space = $\bb{R}\times\bb{R}\times\bb{S}^1 = \bb{R}^2\times\bb{S}^1$. \footnote{In realtà quello che si ottiene è una {\em varietà geometrica}, ovvero uno spazio topologico che gode ci certe proprietà interessanti. Tuttavia la trattazione rigorosa è stata evitata in quanto, negli sviluppi seguenti, queste proprietà particolari non verranno sfruttate. Il lettore interessato è invitato a trovare tutti i dettagli sull'affascinante mondo delle varietà geometriche in \cite{LAVALLE}}
+%TODO aggiungo un'immagine che spieghi SE(2) con una scatole in cui l'altezza è wrapping
 
+\subsection{Ostacoli nello spazio delle configurazioni}
 
+La sezione precedente ha descritto il \ca{C}-space, in breve \ca{C}, nel caso di corpo rigido in \ca{W}=\ca{R}\super{2} in {\em assenza di ostacoli}.
+Si supponga ora che il mondo contenga una regione ostacolo $\ca{O} \subset \ca{W}$ e sia definito un robot $\ca{A} \subset \ca{W}$.
+Allora è possibile definire una nuova regione ostacolo $\ca{C}_{obs} \subseteq \ca{C}$ come:
+\begin{center}
+\begin{equation}
+\ca{C}_{obs} = \left\{q \in \ca{C} \left| \ca{A}(q) \cap \ca{O} \neq \emptyset \right.\right\}
+\end{equation}
+\end{center}
+ovvero tutte le configurazioni, $q$, per cui il robot trasformato $\ca{A}(q)$ interseca la regione ostacolo \ca{O}.
+Siccome sia $\ca{A}(q)$ che \ca{O} sono insiemi chiusi in $W$, anche $\ca{C}_{obs}$ è un insieme chiuso in \ca{C}.
+Le configurazioni rimanenti possono essere indicate con $\ca{C}_{free} = \ca{C} \smallsetminus \ca{C}_{obs}$, che è un insieme aperto in \ca{C}.
+
+$\ca{C}_{free}$ è quindi lo spazio delle configurazioni entro cui dovrà essere definita la traiettoria che risolve il problema di pianificazione in quanto si vogliono evitare le collisioni con gli ostacoli.
+
+Dal punto di vista teorico il fatto che $\ca{C}_{free}$ sia un insieme aperto pone alcuni problemi; ad esempio è impossibile formulare, in modo consistente, un problema di ottimizzazione del tipo ``trovare la strada più breve verso il goal'' in quanto il robot può passare arbitrariamente vicino agli ostacoli, quindi, in generale, per ogni dato percorso è sempre possibile trovarne uno più corto.
+Nella pratica però queste considerazioni sono di scarsa rilevanza siccome è più importante che il robot stia {\em suffcientemente lontano} dagli ostacoli, piuttosto che trovi la strada più corta.
 
 
 
