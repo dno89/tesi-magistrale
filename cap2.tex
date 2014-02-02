@@ -203,10 +203,25 @@ rappresenta una rotazione seguita da una traslazione in coordinate omogenee.
 Lo spazio degli stati utilizzato nel caso della pianificazione di moto è l'insieme delle possibili trasformazioni che possono essere applicate.
 Questo spazio viene comunemente chiamato spazio delle configurazioni, o \ca{C}-space.
 
-Sebbene una trattazione generale e rigorosa richieda numerose nozioni di topologia, in questo contesto è possibile limitare l'attenzione al \ca{C}-space associato ai corpi rigidi in 2D: $SE(2)$.
+Sebbene una trattazione generale e rigorosa richieda numerose nozioni di topologia, in questo contesto è possibile limitare l'attenzione al \ca{C}-space associato ai corpi rigidi in 2D. %: $SE(2)$.
 
 Nella sezione \ref{subsubsechomo} si è visto che le trasformazioni rigide applicabili ad un corpo in \bb{R}\super{2} sono esprimibili tramite una matrice di trasformazione omogenea $T$.
 Per derivare il \ca{C}-space corrispondente è necessario caratterizzare tutte le trasformazioni possibili.
+Per farlo si consideri in che modo è possibile scegliere i parametri che determinano questa trasformazione: $x_t, y_t$ e $\theta$.
+
+La scelta di $x_t$ e $y_t$ viene fatta in modo indipendente tra tutti i valori di \bb{R}, quindi la traslazione da sola porta allo spazio \bb{R}\super{2}.
+
+Per la rotazione invece viene scelto un angolo $\theta$ nell'intervallo $[0, 2\pi)$, in modo indipendente dalla traslazione.
+A differenza della traslazione, è importante notare che le rotazioni di $0$ e $2\pi$ sono equivalenti: questo accade perchè l'intervallo $[0, 2\pi)$ è solo una parametrizzazione $\theta \mapsto (\cos\theta, \sin\theta)$ del cerchio unitario $\bb{S}^1 = \left\{(x, y) \in \bb{R}^2 \left| x^2 + y^2 = 1\right.\right\}$; riscritto in questo modo appare molto più evidente che $\theta = 0$ e $\theta = 2\pi$ mappano sullo stesso punto.
+Lo spazio risultante viene quindi chiamato \bb{S}\super{1} e differisce da \bb{R} per la sua natura circolare.
+Questa distinzione può sembrare una sottiliezza, ma nell'ambito della pianificazione ha dei risvolti importanti: si veda l'esempio mostrato in figura \ref{imgidentifications}; si ipotizzi che sui lati segnati con la freccia ``$>$'' esista un identificazione, come tra gli estremi di \bb{S}\super{1}, allora un algoritmo di pianificazione per raggiungere $q_G$ partendo da $q_I$ può sfruttare l'identificazione per evitare la regione ostacolo (in verde).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgidentifications}
+	\caption[Esempio di identificazione]{Esempio di identificazione che permette di risolvere un problema altrimenti insolvibile.\label{imgidentifications}}
+\end{figure}
+
+Complessivamente quindi, dato che ogni parametro può essere scelto in modo indipendente, si ottiene \ca{C}-space = $\bb{R}\times\bb{R}\times\bb{S}^1 = \bb{R}^2\times\bb{S}^1$. \footnote{In realtà quello che si ottiene è una {\em varietà geometrica}, ovvero uno spazio topologico che gode ci certe proprietà interessanti. Tuttavia la trattazione rigorosa è stata evitata in quanto, negli sviluppi seguenti, queste proprietà particolari non verranno sfruttate. Il lettore interessato è invitato a trovare tutti i dettagli sull'affascinante mondo delle varietà geometriche in \cite{LAVALLE}}
 
 
 
