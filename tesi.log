@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  2 FEB 2014 12:06
+This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  2 FEB 2014 12:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1084,10 +1084,10 @@ Package rerunfilecheck Info: File `tesi.out' has not changed.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 128.
  ) 
 Here is how much of TeX's memory you used:
- 9248 strings out of 495059
- 131840 string characters out of 3182030
- 224489 words of memory out of 3000000
- 11998 multiletter control sequences out of 15000+200000
+ 9250 strings out of 495059
+ 131861 string characters out of 3182030
+ 224597 words of memory out of 3000000
+ 12000 multiletter control sequences out of 15000+200000
  58168 words of font info for 119 fonts, out of 3000000 for 9000
  14 hyphenation exceptions out of 8191
  36i,17n,47p,646b,461s stack positions out of 5000i,500n,10000p,200000b,50000s
@@ -1103,10 +1103,10 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/zapfchan/uzcmi8a.pfb>
-Output written on tesi.pdf (43 pages, 16385598 bytes).
+Output written on tesi.pdf (43 pages, 16385685 bytes).
 PDF statistics:
- 641 PDF objects out of 1000 (max. 8388607)
- 546 compressed objects within 6 object streams
+ 643 PDF objects out of 1000 (max. 8388607)
+ 548 compressed objects within 6 object streams
  185 named destinations out of 1000 (max. 500000)
  341 words of extra memory for PDF output out of 10000 (max. 10000000)
 

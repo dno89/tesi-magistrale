@@ -252,8 +252,8 @@ I requisiti funzionali sono quelli derivanti dal contesto di applicazione e stre
 A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche architetturali del sistema e quelli più legati alla specifica implementazione del pianificatore:
 \begin{enumerate}
 	\item Il pianificatore deve accettare come ingresso una lista di gate e deve pianificare una traiettoria che porti il veicolo attraverso i gate, compatibilmente con le possibilità della vettura.
-	\item La traiettoria deve essere espressa in un formato che massimizzi l'indipendenza del livello di pianificazione dalla specifica dinamica del veicolo.
-	\item La traiettoria generata deve essere fisicamente eseguibile dal veicolo.
+	\item La traiettoria deve essere espressa in un formato che massimizzi l'indipendenza del livello di pianificazione dalla specifica dinamica del veicolo \label{itmarchind}.
+	\item La traiettoria generata deve essere fisicamente eseguibile dal veicolo \label{itmfeas}.
 	\item Il processo di pianificazione deve avere garanzie real-time e deve essere eseguito con una frequenza di almeno 7 Hz.
 		Ne consegue che il tempo massimo d'esecuzione deve essere inferiore a 140 ms.
 \end{enumerate}

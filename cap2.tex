@@ -243,14 +243,22 @@ $\ca{C}_{free}$ è quindi lo spazio delle configurazioni entro cui dovrà essere
 Dal punto di vista teorico il fatto che $\ca{C}_{free}$ sia un insieme aperto pone alcuni problemi; ad esempio è impossibile formulare, in modo consistente, un problema di ottimizzazione del tipo ``trovare la strada più breve verso il goal'' in quanto il robot può passare arbitrariamente vicino agli ostacoli, quindi, in generale, per ogni dato percorso è sempre possibile trovarne uno più corto.
 Nella pratica però queste considerazioni sono di scarsa rilevanza siccome è più importante che il robot stia {\em suffcientemente lontano} dagli ostacoli, piuttosto che trovi la strada più corta.
 
-
-
-
 \section{Modello cinematico dell'auto}
 
-Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del pianificatore di moto è l'indipendenza dalla dinamica del veicolo (requisiti architetturali, punto 2).
-Tuttavia, come specifica il punto 3 degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
-Questi due requisiti, apparentemente in contrasto tra loro, possono essere entrambi soddisfatti limitando l'attenzione alla {\em cinematica} del veicolo. %TODO
+Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del pianificatore di moto è l'indipendenza dalla dinamica del veicolo (requisiti architetturali, punto \ref{itmarchind}).
+Tuttavia, come specifica il punto \ref{itmfeas} degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
+Questi due requisiti, apparentemente in contrasto tra loro, possono essere entrambi soddisfatti limitando, in prima approssimazione, l'attenzione alla {\em cinematica} del veicolo.
+
+I vincoli cinematici sono inerenti ai limiti fisici intrinseci del veicolo.
+Un esempio di questi vincoli è la curvatura massima del veicolo: un percorso con curvatura superiore a quella massima non potrà mai essere eseguito, indipendentemente dalla dinamica della vettura.
+
+Un'altra classe di vincoli deriva dalle considerazioni sulle forze in gioco: i vincoli {\em dinamici}.
+Un esempio di vincolo dinamico è quello sulla massima accelerazione laterale sviluppabile in curva.
+Questo valore, legato rigidità in curva degli pneumatici, al coefficiente di attrito dell'asfalto e alla massa della vettura, ci dice che per il veicolo è impossibile affrontare una curva a curvatura massima ad una velocità troppo elevata.
+In generale questi vincoli possono essere soddisfatti regolando in modo opportuno la velocità del veicolo.
+Per le scelte che verranno esposte in seguito, il metodo di pianificazione adottato permette di ignorare temporaneamente questi vincoli, considerandoli in una fase successiva.
+
+Infine c'è un ultimo tipo di vincoli: 
 
 
 
