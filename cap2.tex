@@ -434,7 +434,7 @@ Quindi, com'era naturale aspettarsi, la condizione di eseguibilità fisica corri
 
 \subsection{Vincoli dinamici}
 
-Sebbene i vincoli cinematici forniscano una buona base per stabilire la realizzabilità di un percorso, l'esigenza di guidare l'auto a velocità elevate (requisito funzionale \ref{itmhighspeed}) pone la necessità di considerare anche la dinamica del veicolo. %, per ragioni di sicurezza è necessario considerare anche
+Sebbene i vincoli cinematici forniscano una buona base per stabilire la realizzabilità di un percorso, l'esigenza di guidare l'auto a velocità elevate (requisito funzionale \ref{itmhighspeed}) pone la necessità di considerare parzialmente anche la dinamica del veicolo. %, per ragioni di sicurezza è necessario considerare anche
 Tuttavia la derivazione del modello dinamico completo dell'automobile è volutamente evitata: violerebbe il requisito architetturale \ref{itmarchind}.
 Per questo motivo l'attenzione sarà limitata principalmente ai vincoli di sicurezza per il veicolo.
 
@@ -452,7 +452,7 @@ Esiste quindi un valore massimo di accelerazione laterale, $a_{c\max}$, che il v
 Espandendo l'equazione per l'accelerazione centripeta:
 \begin{center}
 \begin{equation}
-a_c = \frac{v^2}{r} = v^2 \kappa \le a_{c\max}
+a_c = \frac{v^2}{r} = v^2 |\kappa| \le a_{c\max}
 \end{equation}
 \end{center}
 si ottiene una relazione che lega tra di loro la velocità $v$ e la curvature $\kappa$ in funzione della massima accelerazione laterale $a_{c\max}$.
@@ -475,12 +475,13 @@ A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere 
 \left\{\begin{array}{l}
 |u_\kappa| \le \kappa_{\max}\\
 0 \le v \le v_{\max}\\
+v^2 |u_\kappa| \le a_{c\max}\\
 a_{\min} \le u_a \le a_{\max}
 \end{array}\right.
 \end{equation}
 \end{center}
-Da notare che lo stato del modello ${\bf x}=(x, y, \theta, v)$ non coincide più con il \ca{C}-space di un corpo rigido, ma è stato aumentato per introdurre i vincoli sull'accelerazione.
-Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \ca{X}, e può essere proiettato sul \ca{C}-space tramite una funzione $h:\ca{X}\mapsto\ca{C}$ che semplicemente scarta le dimensioni extra aggiunte.
+Da notare che lo stato del modello ${\bf x}=(x, y, \theta, v)$ non coincide più con il \ca{C}-space di un corpo rigido, ma la dimensione è stata aumentato per introdurre i vincoli sull'accelerazione.
+Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \ca{X}, e può essere proiettato sul \ca{C}-space tramite una funzione $h:\ca{X}\mapsto\ca{C}$ che semplicemente scarta le dimensioni extra aggiunte: $(x, y, \theta, v) \mapsto (x, y, \theta)$.
 
 %Infine è possibile inserire ancora un ulteriore vincolo: la massima derivata della curvatura.
 %Questo limite è legato al fatto che l'impianto di sterzo della macchina è un sistema fisico, con una propria dinamica, e quindi non può curvare in modo arbitrariamente veloce.
@@ -505,7 +506,7 @@ Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \c
 %\end{equation}
 %\end{center}
 
-Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
+Complessivamente si ottiene quindi uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
 %Questo sistema è composto da vincoli olonomi e non-olonomi, ma si può notare che i vincoli olonomi sono imposti sulle variabili aggiunte allo spazio delle fasi ($v$), quindi non influenzano il \ca{C}-space originale, che rimane completamente raggiungibile.
 
 \section{Pianificazione con vincoli cinematici e dinamici}	%TODO
@@ -513,17 +514,23 @@ Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con sta
 I tipici problemi di pianificazione ricercano la soluzione come traiettoria {\em nello spazio degli stati} \ca{C}.
 Si tratta del caso più semplice e numerosi algoritmi sono stati sviluppati per affrontarlo \cite{LAVALLE}.
 
-Tuttavia, quando il sistema è soggetto ad una serie di vincoli, non è possibile muoversi arbitrariamente in \ca{C} o nella sua estensione \ca{X}, quindi è necessario trovare approcci alternativi alla soluzione.
+Tuttavia, quando il sistema è soggetto ad una serie di vincolidel tipo $\dot{{\bf x}}(t) = f({\bf x}(t), u(t)) $, non è possibile muoversi arbitrariamente in \ca{C} o nella sua estensione \ca{X}, quindi è necessario trovare approcci alternativi alla soluzione.
 
 Per il caso in cui lo spazio delle configurazioni \ca{C} sia completamente libero da ostacoli ($\ca{C} = \ca{C}_{free}$), sono state sviluppate delle tecniche di soluzione analitica.
-Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a lunghezza minima) alla pianificazione nel caso del modello semplice di Dubins.
+Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a lunghezza minima) al problema di pianificazione pianificazione nel caso del modello semplice di Dubins.
 Tuttavia la presenza di ostacoli rende praticamente inutilizzabile qualsiasi tecnica analitica.
 
 L'idea di base, nel caso di un sistema vincolato in presenza di ostacoli, è quella di eseguire una ricerca nello spazio delle azioni $U$, invece che in \ca{C} (o \ca{X}).
+Trovata quindi un azione di controllo $u(t) \in U$, la traiettoria dello stato viene calcolata come:
+\begin{center}
+\begin{equation}
+{\bf x}(t) = {\bf x}(0) + \int_{0}^{t} f({\bf x}(\tau), u(\tau))d\tau
+\end{equation}
+\end{center}
 %Data la natura continua di $U$, per poter effettuare una ricerca, è consueto indurre una discretizzazione per ottenere $U_d$, la sua versione discreta.
-Una ricerca esaustiva in questo spazio continuo richiede però una qualche forma di discretizzazione o campionamento.
+Una ricerca esaustiva di U, che in generale è uno spazio continuo, richiede una qualche forma di discretizzazione o campionamento.
 Una scelta tipica, che rende anche il problema trattabile al calcolatore, è quella di discretizzare il tempo.
-Fissato un $\Delta t$, moltiplicando entrambi i lati per questo intervallo:
+Fissato un $\Delta t$, moltiplicando entrambi i lati per questa quantità si ottiene:
 \begin{center}
 \begin{equation}
 \left\{\begin{array}{l}
@@ -535,7 +542,7 @@ Fissato un $\Delta t$, moltiplicando entrambi i lati per questo intervallo:
 \end{array}\right.
 \end{equation}
 \end{center}
-Che porta ad ottenere un sistema di transizione dello stato alle differenze finite:
+Che porta ad un sistema di transizione dello stato alle differenze finite:
 \begin{center}
 \begin{equation}
 \label{eqcompletediscrsys}
@@ -551,28 +558,28 @@ y(k+1) = y(k) + \Delta t v(k)\sin\theta(k)\\
 dove i controlli sono quelli riferiti al passo attuale $k$.
 I vincoli del sistema rimangono invece invariati.
 
-Prima di fornire l'approccio alla soluzione del problema, è necessario fare ulteriori considerazioni.
+%Prima di fornire l'approccio alla soluzione del problema è necessario fare ulteriori considerazioni.
 
 \section{Tempo varianza}
 
 Fino ad ora è stata ignorata la presenza di ostacoli dinamici nell'ambiente.
 Questa comporta infatti un'ulteriore complicazione nella soluzione del problema di pianificazione, rendendolo tempo variante.
-Senza ostacoli dinamici, infatti, data una legge di controllo $\left(u_a(t), u_{\kappa}(t)\right)$ soluzione del problema, anche le leggi $\left(u_a(t-\tau), u_{\kappa}(t-\tau)\right)$ sono soluzioni $\forall \tau$.
+Senza ostacoli dinamici, data una legge di controllo $\left(u_a(t), u_{\kappa}(t)\right)$ soluzione del problema, anche le leggi $\left(u_a(t-\tau), u_{\kappa}(t-\tau)\right)$ sono soluzioni $\forall \tau$.
 
 Con l'introduzione degli ostacoli dinamici si deve aggiornare la definizione di regione ostacolo come $\ca{O}(t) \subseteq \ca{W}$ per tutti i $t$ appartenenti ad un intervallo temporale $T$.
-La modifica induce una dipendenza dal tempo anche per lo spazio delle configurazioni ammissibili, che diventa $\ca{C}_{free}(t), t \in T$.
+La modifica induce una dipendenza dal tempo anche per lo spazio delle configurazioni ammissibili, che diventa $\ca{C}_{free}(t), t \in T$, ovvero $\ca{C}_{free} \times T$.
 Da questo ne deriva che la soluzione, giacente in $\ca{C}_{free}(t)$, deve esplicitare la presenza del tempo, diventando una serie di stati $q=(x, y, \theta, t)$.
 
 Il risultato finale è un aumento effettivo della dimensione dello stato.
-La dimensione dello spazio delle fasi diventa 6 e la soluzione deve essere ricercata nello spazio tridimensionale $\left(u_a, u_{\kappa}, t\right)$.
+La dimensione dello spazio delle fasi diventa 5 e la soluzione deve essere ricercata nello spazio tridimensionale $\left(u_a, u_{\kappa}, t\right)$.
 
 Questo va ad esacerbare il problema già gravoso dell'alta dimensionalità.
 Per il contesto d'applicazione è inoltre necessario fornire una soluzione real-time dai tempi d'esecuzione contenuti (requisito architetturale \ref{itmrealtime}): la dimensionalità raggiunta dal problema diventa proibitiva.
 
-Fortunatamente esiste un approccio alternativo al problema tempo-variante che, come si vedrà più avanti, riesce anche ridurre la complessità relativa ai vincoli dinamici.
+Fortunatamente esiste un approccio alternativo al problema tempo-variante che, come si vedrà più avanti, riesce anche a ridurre la complessità relativa ai vincoli dinamici.
 
 L'approccio è quello del {\em disaccoppiamento temporale}.
-Il funzionamento di base di questo approccio è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sottoproblemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
+Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sottoproblemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
 
 Nella seguente sezione questo approccio viene formalizzato.
 
@@ -580,10 +587,10 @@ Nella seguente sezione questo approccio viene formalizzato.
 
 Questo approccio prevede di disaccoppiare la soluzione di un problema tempo variante in due problemi di pianificazione distinti.
 
-Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) = \ca{O}_{s} \bigcup \ca{O}_d(t)$, dove $\ca{O}_s$ è la componente statica e $\ca{O}_d(t)$ quella dinamica.
+Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$, dove $\ca{O}_s$ è la componente statica e $\ca{O}_d(t)$ quella dinamica.
 
 A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$ che sia libero da collisioni con ostacoli statici.
-Da notare che questa fase è del tutto ignorante dell'esistenza di un tempo $t$.
+Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$.
 Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins, equazione \ref{eqdubin}.
 Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, che corrisponde alla velocità della vettura.
 Il concetto di velocità presuppone però una nozione di tempo, cosa che invece si cerca di eliminare in questa fase.
@@ -613,12 +620,25 @@ Questo sistema corrisponde a quello ottenuto parametrizzando e discretizzando la
 La parametrizzazione rispetto alla distanza percorsa, tecnicamente rispetto all'ascissa curvilinea del percorso, è una prassi diffusa nei sistemi di controllo \cite{BOSSPLANNING}.
 L'eliminazinoe della velocità dalle equazioni comporta anche un altro beneficio: la forma del percorso è indipendente dalla velocità con cui viene eseguito.
 
-Definita quindi una distanza massima di pianificazione $s_{\max}$
-%implica quindi che il percorso derivante è {\em indipendente} dalla velocità con cui viene eseguito.
+Definita quindi una distanza massima di pianificazione $s_{\max}$ e $S$ l'intervallo $\left[0, s_{\max}\right]$, lo scopo della prima fase di pianificazione è quello di trovare un percorso continuo $\tau: S \mapsto \ca{C}_{free}$ che sia privo di collisioni con gli ostacoli della regione $\ca{O}_s$.
+Per quanto appena esposto, il percorso verrà trovato ricercando un profilo di curvatura $\kappa(s)$ applicato tramite la legge di controllo discreta ${u}_\kappa: k \mapsto \kappa(k\Delta s)$.
 
-%La modifica rende necessario esplicitare la dipendenza dal tempo della soluzione e della regione ostacolo.
-%\'E necessario introdurre un intervallo temporale $T$ su cui vengono definiti sia la soluzione che gli ostacoli dinamici.
-%Questo è dovuto al comportamento degli pneumatici che in curva possono sviluppare una quantità limitata di forza centripeta
+A questo punto viene definito un nuovo spazio degli stati $\ca{Y} = T \times S$.
+Ogni punto di questo spazio $(t, s) \in \ca{Y}$ indica il tempo $t \in T$ e la posizione sul percorso $s \in S$.
+Una regione ostacolo viene definita su \ca{Y} nel seguente modo:
+\begin{center}
+\begin{equation}
+\ca{Y}_{obs} = \left\{(t, s) \in \ca{Y} \left| \ca{A}\left(\tau(s)\right) \cap \ca{O}_d(t) \ne \emptyset\right.\right\}
+\end{equation}
+\end{center}
+Equivalentemente, $\ca{Y}_{free}$ viene definito come $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
+Adesso è possibile formulare un nuovo problema di pianificazione come la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$.
+Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
+Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$ che determina lo stato del veicolo in ogni istante.
+
+La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$
+
+
 
 
 
