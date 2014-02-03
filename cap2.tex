@@ -482,31 +482,31 @@ a_{\min} \le u_a \le a_{\max}
 Da notare che lo stato del modello ${\bf x}=(x, y, \theta, v)$ non coincide più con il \ca{C}-space di un corpo rigido, ma è stato aumentato per introdurre i vincoli sull'accelerazione.
 Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \ca{X}, e può essere proiettato sul \ca{C}-space tramite una funzione $h:\ca{X}\mapsto\ca{C}$ che semplicemente scarta le dimensioni extra aggiunte.
 
-Infine è possibile inserire ancora un ulteriore vincolo: la massima derivata della curvatura.
-Questo limite è legato al fatto che l'impianto di sterzo della macchina è un sistema fisico, con una propria dinamica, e quindi non può curvare in modo arbitrariamente veloce.
-Ne deriva un limite massimo sulla derivata della curvatua: $|\dot{\kappa}| \le \dot{\kappa}_{\max}$.
-Seguendo la stessa procedura, si definisce la variabile di controllo ausiliaria $u_{\kappa^\prime}$ e si inserisce uno stadio di integrazione nel modello:
-\begin{center}
-\begin{equation}
-\label{eqcompletesys}
-\left\{\begin{array}{l}
-\dot{\kappa} = u_{\kappa^\prime}\\
-\dot{v} = u_a\\
-\dot{x} = v\cos\theta\\
-\dot{y} = v\sin\theta\\
-\dot{\theta} = v \kappa
-\end{array}\right. \wedge
-\left\{\begin{array}{l}
-|\kappa| \le \kappa_{\max}\\
-0 \le v \le v_{\max}\\
-a_{\min} \le u_a \le a_{\max}\\
-| u_{\kappa^\prime}| \le \dot{\kappa}_{\max}
-\end{array}\right.
-\end{equation}
-\end{center}
+%Infine è possibile inserire ancora un ulteriore vincolo: la massima derivata della curvatura.
+%Questo limite è legato al fatto che l'impianto di sterzo della macchina è un sistema fisico, con una propria dinamica, e quindi non può curvare in modo arbitrariamente veloce.
+%Ne deriva un limite massimo sulla derivata della curvatua: $|\dot{\kappa}| \le \dot{\kappa}_{\max}$.
+%Seguendo la stessa procedura, si definisce la variabile di controllo ausiliaria $u_{\kappa^\prime}$ e si inserisce uno stadio di integrazione nel modello:
+%\begin{center}
+%\begin{equation}
+%\label{eqcompletesys}
+%\left\{\begin{array}{l}
+%\dot{\kappa} = u_{\kappa^\prime}\\
+%\dot{v} = u_a\\
+%\dot{x} = v\cos\theta\\
+%\dot{y} = v\sin\theta\\
+%\dot{\theta} = v \kappa
+%\end{array}\right. \wedge
+%\left\{\begin{array}{l}
+%|\kappa| \le \kappa_{\max}\\
+%0 \le v \le v_{\max}\\
+%a_{\min} \le u_a \le a_{\max}\\
+%| u_{\kappa^\prime}| \le \dot{\kappa}_{\max}
+%\end{array}\right.
+%\end{equation}
+%\end{center}
 
-Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v, \kappa)$.
-Questo sistema è composto da vincoli olonomi e non-olonomi, ma si può notare che i vincoli olonomi sono imposti sulle variabili aggiunte allo spazio delle fasi, quindi non influenzano il \ca{C}-space originale, che rimane completamente raggiungibile.
+Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
+%Questo sistema è composto da vincoli olonomi e non-olonomi, ma si può notare che i vincoli olonomi sono imposti sulle variabili aggiunte allo spazio delle fasi ($v$), quindi non influenzano il \ca{C}-space originale, che rimane completamente raggiungibile.
 
 \section{Pianificazione con vincoli cinematici e dinamici}	%TODO
 
@@ -527,11 +527,11 @@ Fissato un $\Delta t$, moltiplicando entrambi i lati per questo intervallo:
 \begin{center}
 \begin{equation}
 \left\{\begin{array}{l}
-\Delta{\kappa} = \Delta t u_{\kappa^\prime}\\
+%\Delta{\kappa} = \Delta t u_{\kappa^\prime}\\
 \Delta{v} = \Delta t u_a\\
 \Delta{x} = \Delta t v\cos\theta\\
 \Delta{y} = \Delta t v\sin\theta\\
-\Delta{\theta} = \Delta t v \kappa
+\Delta{\theta} = \Delta t v u_\kappa
 \end{array}\right.
 \end{equation}
 \end{center}
@@ -540,11 +540,11 @@ Che porta ad ottenere un sistema di transizione dello stato alle differenze fini
 \begin{equation}
 \label{eqcompletediscrsys}
 \left\{\begin{array}{l}
-\kappa(k+1) = \kappa(k) + \Delta t u_{\kappa^\prime}\\
+%\kappa(k+1) = \kappa(k) + \Delta t u_{\kappa^\prime}\\
 v(k+1) = v(k) + \Delta t u_a\\
 x(k+1) = x(k) + \Delta t v(k)\cos\theta(k)\\
 y(k+1) = y(k) + \Delta t v(k)\sin\theta(k)\\
-\theta(k+1) = \theta(k) + \Delta t v(k) \kappa
+\theta(k+1) = \theta(k) + \Delta t v(k) u_\kappa
 \end{array}\right.
 \end{equation}
 \end{center}
@@ -557,14 +557,14 @@ Prima di fornire l'approccio alla soluzione del problema, è necessario fare ult
 
 Fino ad ora è stata ignorata la presenza di ostacoli dinamici nell'ambiente.
 Questa comporta infatti un'ulteriore complicazione nella soluzione del problema di pianificazione, rendendolo tempo variante.
-Senza ostacoli dinamici, infatti, data una legge di controllo $\left(u_a(t), u_{\kappa^\prime}(t)\right)$ soluzione del problema, anche le leggi $\left(u_a(t-\tau), u_{\kappa^\prime}(t-\tau)\right)$ sono soluzioni $\forall \tau$.
+Senza ostacoli dinamici, infatti, data una legge di controllo $\left(u_a(t), u_{\kappa}(t)\right)$ soluzione del problema, anche le leggi $\left(u_a(t-\tau), u_{\kappa}(t-\tau)\right)$ sono soluzioni $\forall \tau$.
 
 Con l'introduzione degli ostacoli dinamici si deve aggiornare la definizione di regione ostacolo come $\ca{O}(t) \subseteq \ca{W}$ per tutti i $t$ appartenenti ad un intervallo temporale $T$.
 La modifica induce una dipendenza dal tempo anche per lo spazio delle configurazioni ammissibili, che diventa $\ca{C}_{free}(t), t \in T$.
 Da questo ne deriva che la soluzione, giacente in $\ca{C}_{free}(t)$, deve esplicitare la presenza del tempo, diventando una serie di stati $q=(x, y, \theta, t)$.
 
 Il risultato finale è un aumento effettivo della dimensione dello stato.
-La dimensione dello spazio delle fasi diventa 6 e la soluzione deve essere ricercata nello spazio tridimensionale $\left(u_a, u_{\kappa^\prime}, t\right)$.
+La dimensione dello spazio delle fasi diventa 6 e la soluzione deve essere ricercata nello spazio tridimensionale $\left(u_a, u_{\kappa}, t\right)$.
 
 Questo va ad esacerbare il problema già gravoso dell'alta dimensionalità.
 Per il contesto d'applicazione è inoltre necessario fornire una soluzione real-time dai tempi d'esecuzione contenuti (requisito architetturale \ref{itmrealtime}): la dimensionalità raggiunta dal problema diventa proibitiva.
@@ -584,7 +584,7 @@ Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) 
 
 A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$ che sia libero da collisioni con ostacoli statici.
 Da notare che questa fase è del tutto ignorante dell'esistenza di un tempo $t$.
-Si ignorino momentaneamente anche tutti i vincoli dinamici, tornando al modello di Dubins, equazione \ref{eqdubin}.
+Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins, equazione \ref{eqdubin}.
 Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, che corrisponde alla velocità della vettura.
 Il concetto di velocità presuppone però una nozione di tempo, cosa che invece si cerca di eliminare in questa fase.
 Si consideri allora la versione a tempo di discreto di questo sistema:
