@@ -2,7 +2,7 @@
 \label{cap:2}
 
 In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare la trattazione successiva.
-L'esposizione prosegue con la teoria relativa ad un semplice modello cinamitico di un auto e la formulazione teorica del problema di pianificazione.
+L'esposizione prosegue con la teoria relativa ad un semplice modello cinematico di un auto e la formulazione teorica del problema di pianificazione.
 
 \section{Definizioni importanti}
 
@@ -22,7 +22,7 @@ A questo punto si ipotizzi che il mondo sia composto da due tipi di entità:
 \begin{itemize}
 	\item {\em Ostacoli}: porzioni di mondo in cui il robot non può stare.
 	\item {\em Robot}: corpo controllabile tramite il processo di pianificazione.
-	In qesto caso il robot coincide con la vettura che deve essere guidata.
+	In questo caso il robot coincide con la vettura che deve essere guidata.
 \end{itemize}
 Entrambe queste entità necessitano di una rappresentazione e verranno considerate come sottoinsiemi chiusi di \ca{W}.
 
@@ -213,9 +213,9 @@ Per farlo si consideri in che modo è possibile scegliere i parametri che determ
 La scelta di $x_t$ e $y_t$ viene fatta in modo indipendente tra tutti i valori di \bb{R}, quindi la traslazione da sola porta allo spazio \bb{R}\super{2}.
 
 Per la rotazione invece viene scelto un angolo $\theta$ nell'intervallo $[0, 2\pi)$, in modo indipendente dalla traslazione.
-A differenza della traslazione, è importante notare che le rotazioni di $0$ e $2\pi$ sono equivalenti: questo accade perchè l'intervallo $[0, 2\pi)$ è solo una parametrizzazione $\theta \mapsto (\cos\theta, \sin\theta)$ del cerchio unitario $\bb{S}^1 = \left\{(x, y) \in \bb{R}^2 \left| x^2 + y^2 = 1\right.\right\}$; riscritto in questo modo appare molto più evidente che $\theta = 0$ e $\theta = 2\pi$ mappano sullo stesso punto.
+A differenza della traslazione, è importante notare che le rotazioni di $0$ e $2\pi$ sono equivalenti: questo accade perché l'intervallo $[0, 2\pi)$ è solo una parametrizzazione $\theta \mapsto (\cos\theta, \sin\theta)$ del cerchio unitario $\bb{S}^1 = \left\{(x, y) \in \bb{R}^2 \left| x^2 + y^2 = 1\right.\right\}$; riscritto in questo modo appare molto più evidente che $\theta = 0$ e $\theta = 2\pi$ mappano sullo stesso punto.
 Lo spazio risultante viene quindi chiamato \bb{S}\super{1} e differisce da \bb{R} per la sua natura circolare.
-Questa distinzione può sembrare una sottiliezza, ma nell'ambito della pianificazione ha dei risvolti importanti: si veda l'esempio mostrato in figura \ref{imgidentifications}; si ipotizzi che sui lati segnati con la freccia ``$>$'' esista un identificazione, come tra gli estremi di \bb{S}\super{1}, allora un algoritmo di pianificazione per raggiungere $q_G$ partendo da $q_I$ può sfruttare l'identificazione per evitare la regione ostacolo (in verde).
+Questa distinzione può sembrare una sottigliezza, ma nell'ambito della pianificazione ha dei risvolti importanti: si veda l'esempio mostrato in figura \ref{imgidentifications}; si ipotizzi che sui lati segnati con la freccia ``$>$'' esista un identificazione, come tra gli estremi di \bb{S}\super{1}, allora un algoritmo di pianificazione per raggiungere $q_G$ partendo da $q_I$ può sfruttare l'identificazione per evitare la regione ostacolo (in verde).
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.5\textwidth]{imgidentifications}
@@ -242,7 +242,7 @@ Le configurazioni rimanenti possono essere indicate con $\ca{C}_{free} = \ca{C} 
 $\ca{C}_{free}$ è quindi lo spazio delle configurazioni entro cui dovrà essere definita la traiettoria che risolve il problema di pianificazione in quanto si vogliono evitare le collisioni con gli ostacoli.
 
 Dal punto di vista teorico il fatto che $\ca{C}_{free}$ sia un insieme aperto pone alcuni problemi; ad esempio è impossibile formulare, in modo consistente, un problema di ottimizzazione del tipo ``trovare la strada più breve verso il goal'' in quanto il robot può passare arbitrariamente vicino agli ostacoli, quindi, in generale, per ogni dato percorso è sempre possibile trovarne uno più corto.
-Nella pratica però queste considerazioni sono di scarsa rilevanza siccome è più importante che il robot stia {\em suffcientemente lontano} dagli ostacoli, piuttosto che trovi la strada più corta.
+Nella pratica però queste considerazioni sono di scarsa rilevanza siccome è più importante che il robot stia {\em sufficientemente lontano} dagli ostacoli, piuttosto che trovi la strada più corta.
 
 \section{Modello cinematico dell'auto}
 
@@ -383,7 +383,7 @@ Lasciando momentaneamente che qualsiasi $u_v \in \bb{R}$ sia accettabile, si con
 L'intervallo $[-\pi/2, \pi/2]$ è sufficiente a rappresentare tutte le possibili sterzate, in quanto tutti gli altri angoli sono equivalenti ad uno compreso in questo intervallo.
 Tuttavia gli angoli $-\pi/2$ e $\pi/2$ sono problematici.
 Il modello è stato ricavato con l'ipotesi che l'auto si muova nella direzione delle ruote anteriori; si immagini adesso di muovere una macchina con le ruote sterzate di esattamente $\pi/2$: l'auto girerebbe su se stessa, tenendo fisso il centro del semiasse posteriore.
-In pratica però questa singolarità del modello non rappresenta un problema in quanto le ruote di una tipica vettura non possono ruotare di $\pm \pi/2$ perchè la ruota urterebbe il proprio semi-asse.
+In pratica però questa singolarità del modello non rappresenta un problema in quanto le ruote di una tipica vettura non possono ruotare di $\pm \pi/2$ perché la ruota urterebbe il proprio semi-asse.
 Inoltre per ragioni meccaniche l'angolo di sterzata viene solitamente limitato ad un valore $\phi_{\max} < \pi/2$.
 Ne deriva quindi un vincolo sull'attuazione, ovvero $|\phi| < \phi_{\max}$.
 Da notare che limitare l'angolo massimo di sterzata significa anche imporre un raggio minimo di curvatura $\rho_{\min} = L / \tan\phi_{\max}$.
@@ -428,7 +428,7 @@ Il sistema complessivo è descritto da:
 Il modello così ottenuto è conosciuto come modello semplice di Dubins \cite{DUBINS}.
 La condizione affinché una traiettoria sia fisicamente realizzabile tramite questo modello è che il percorso sia continuo e differenziabile, di curvatura al più $\kappa_{\max}$ \cite{COWALGI}.
 
-%TODO cito la qustione di controlli autonomatici sulla continuità del sistema C0 --> C1, etc...1
+Quindi, com'era naturale aspettarsi, la condizione di eseguibilità fisica corrisponde ad una continuità delle azioni $u_v$ e $u_\kappa$. %FIXME???
 
 
 
