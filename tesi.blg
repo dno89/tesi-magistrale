@@ -5,45 +5,45 @@ The style file: abbrv.bst
 Database file #1: public.bib
 Warning--empty publisher in NUMENG
 Warning--empty year in NUMENG
-You've used 28 entries,
+You've used 29 entries,
             2594 wiz_defined-function locations,
-            770 strings with 10969 characters,
-and the built_in function-call counts, 12146 in all, are:
-= -- 1028
-> -- 926
+            775 strings with 11051 characters,
+and the built_in function-call counts, 12370 in all, are:
+= -- 1045
+> -- 933
 < -- 4
-+ -- 380
-- -- 348
-* -- 1032
-:= -- 2117
-add.period$ -- 90
-call.type$ -- 28
-change.case$ -- 265
++ -- 383
+- -- 350
+* -- 1041
+:= -- 2154
+add.period$ -- 93
+call.type$ -- 29
+change.case$ -- 268
 chr.to.int$ -- 0
-cite$ -- 30
-duplicate$ -- 350
-empty$ -- 741
-format.name$ -- 348
-if$ -- 2380
+cite$ -- 31
+duplicate$ -- 362
+empty$ -- 769
+format.name$ -- 350
+if$ -- 2430
 int.to.chr$ -- 0
-int.to.str$ -- 28
-missing$ -- 25
-newline$ -- 145
-num.names$ -- 56
-pop$ -- 267
+int.to.str$ -- 29
+missing$ -- 27
+newline$ -- 150
+num.names$ -- 58
+pop$ -- 275
 preamble$ -- 1
-purify$ -- 230
+purify$ -- 233
 quote$ -- 0
-skip$ -- 239
+skip$ -- 246
 stack$ -- 0
-substring$ -- 472
-swap$ -- 100
+substring$ -- 477
+swap$ -- 101
 text.length$ -- 4
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 104
+type$ -- 106
 warning$ -- 2
-while$ -- 76
-width$ -- 30
-write$ -- 300
+while$ -- 78
+width$ -- 31
+write$ -- 310
 (There were 2 warnings)

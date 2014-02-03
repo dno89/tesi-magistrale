@@ -244,7 +244,7 @@ $\ca{C}_{free}$ è quindi lo spazio delle configurazioni entro cui dovrà essere
 Dal punto di vista teorico il fatto che $\ca{C}_{free}$ sia un insieme aperto pone alcuni problemi; ad esempio è impossibile formulare, in modo consistente, un problema di ottimizzazione del tipo ``trovare la strada più breve verso il goal'' in quanto il robot può passare arbitrariamente vicino agli ostacoli, quindi, in generale, per ogni dato percorso è sempre possibile trovarne uno più corto.
 Nella pratica però queste considerazioni sono di scarsa rilevanza siccome è più importante che il robot stia {\em sufficientemente lontano} dagli ostacoli, piuttosto che trovi la strada più corta.
 
-\section{Modello cinematico dell'auto}
+\section{Modello del sistema}
 
 Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del pianificatore di moto è l'indipendenza dalla dinamica del veicolo (requisiti architetturali, punto \ref{itmarchind}).
 Tuttavia, come specifica il punto \ref{itmfeas} degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
@@ -261,6 +261,8 @@ Per le scelte che verranno esposte in seguito, il metodo di pianificazione adott
 
 Infine c'è un ultimo tipo di vincoli: quelli legati alla dinamica degli attuatori ed al motore esotermico della macchina.
 Questi vincoli sono quelli da cui il pianificatore di moto deve essere il più possibile indipendente: sarà il livello di controllo a impartire comandi che, nel possibile, compensino questa dinamica per eseguire le richieste del pianificatore.
+
+\subsection{Modello e vincoli cinematici}
 
 Fatta questa breve introduzione sui vincoli inerenti al problema di pianificazione, si procede con la derivazione di un semplice modello cinematico per un automobile a 4 ruote, di cui solo le due frontali sono sterzanti.
 
@@ -374,7 +376,7 @@ Il sistema diventa:
 
 L'equazione \ref{eqsimplecar} rappresenta il sistema di transizione dello stato per il modello semplice di automobile.
 Si noti che, come spesso accade in robotica, il sistema è sottoposto a vincoli non-olonomi, ovvero non integrabili.
-Questo significa che il sistema in equazione \ref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$, non può essere integrato ed espresso come $f(q, u) = 0$.
+Questo significa che il sistema in equazione \ref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$ dove $q=(x, y, \theta)$, non può essere integrato ed espresso come $f(q, u) = 0$.
 La conseguenza di tutto ciò è che i vincoli restringono solo l'inseme delle velocità che il veicolo può avere, quindi \ca{C} mantiene 3 gradi di libertà ed il sistema è completamente controllabile anche se è sotto-attuato.
 
 Il sistema però non è ancora completo, bisogna infatti determinare $U$: l'insieme dei possibili comandi nella forma $u = (u_v, u_\phi)$.
@@ -413,6 +415,7 @@ Inoltre, in riferimento al requisito funzionale \ref{itmnormdriv}, risulta che i
 Il sistema complessivo è descritto da:
 \begin{center}
 \begin{equation}
+\label{eqdubin}
 \left\{\begin{array}{l}
 \dot{x} = u_v\cos\theta\\
 \dot{y} = u_v\sin\theta\\
@@ -427,9 +430,84 @@ Il sistema complessivo è descritto da:
 
 Il modello così ottenuto è conosciuto come modello semplice di Dubins \cite{DUBINS}.
 La condizione affinché una traiettoria sia fisicamente realizzabile tramite questo modello è che il percorso sia continuo e differenziabile, di curvatura al più $\kappa_{\max}$ \cite{COWALGI}.
-
 Quindi, com'era naturale aspettarsi, la condizione di eseguibilità fisica corrisponde ad una continuità delle azioni $u_v$ e $u_\kappa$. %FIXME???
 
+\subsection{Vincoli dinamici}
+
+Sebbene i vincoli cinematici forniscano una buona base per stabilire la realizzabilità di un percorso, l'esigenza di guidare l'auto a velocità elevate (requisito funzionale \ref{itmhighspeed}) pone la necessità di considerare anche la dinamica del veicolo. %, per ragioni di sicurezza è necessario considerare anche
+Tuttavia la derivazione del modello dinamico completo dell'automobile è volutamente evitata: violerebbe il requisito architetturale \ref{itmarchind}.
+Per questo motivo l'attenzione sarà limitata principalmente ai vincoli di sicurezza per il veicolo.
+
+A livello dinamico, il principale vincolo legato alla sicurezza del veicolo è quello di affrontare le curve a velocità adeguata.
+Questa limitazione, molto evidente nell'esperienza di guida quotidiana, è legata al comportamento degli pneumatici in curva.
+Tralasciando i dettagli tecnici, esiste una quantità massima di {\em forza centripeta} che gli pneumatici possono sviluppare prima di entrare in regione di ``satuarazione'', ovvero di slittare sull'asfalto \cite{VEHICLEDYN}.
+Tramite le equazioni del moto circolare si può scrivere che:
+\begin{center}
+\begin{equation}
+F_c = m a_c \le F_{c\max} \Leftrightarrow a_c \le a_{c\max}
+\end{equation}
+\end{center}
+dove $F_c$ è la forza centripeta, $m$ la massa del veicolo e $a_c$ l'accelerazione centripeta.
+Esiste quindi un valore massimo di accelerazione laterale, $a_{c\max}$, che il veicolo può sviluppare in curva.
+Espandendo l'equazione per l'accelerazione centripeta:
+\begin{center}
+\begin{equation}
+a_c = \frac{v^2}{r} = v^2 \kappa \le a_{c\max}
+\end{equation}
+\end{center}
+si ottiene una relazione che lega tra di loro la velocità $v$ e la curvature $\kappa$ in funzione della massima accelerazione laterale $a_{c\max}$.
+Tramite questa equazione quindi è possibile determinare una curvatura massima, data la velocità, o viceversa una velocità massima data la curvatura.
+
+Un altro vincolo che può essere integrato è quello sui limiti di accelerazione del veicolo.
+Ovviamente esiste un accelerazione massima che il veicolo può fornire e anche una frenata massima, ovvero un accelerazione minima, che è in grado di eseguire.
+Per essere realmente eseguibile, una traiettoria deve ovviamente rispettare anche questi vincoli.
+L'introduzione di queste limitazioni comporta delle piccole modifiche al modello \ref{eqdubin}: è necessario sostituire la variabile di controllo $u_v$ con una nuova variabile $u_a$, ovvero l'accelerazione del veicolo.
+Per mantenere il modello consistente bisogna aumentare lo stato $q$ a ${\bf x}=(x, y, \theta, v)$, aggiungendo la velocità.
+A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere la velocità:
+\begin{center}
+\begin{equation}
+\left\{\begin{array}{l}
+\dot{v} = u_a\\
+\dot{x} = v\cos\theta\\
+\dot{y} = v\sin\theta\\
+\dot{\theta} = v u_\kappa
+\end{array}\right. \wedge
+\left\{\begin{array}{l}
+|u_\kappa| \le \kappa_{\max}\\
+0 \le v \le v_{\max}\\
+a_{\min} \le u_a \le a_{\max}
+\end{array}\right.
+\end{equation}
+\end{center}
+Da notare che lo stato del modello ${\bf x}=(x, y, \theta, v)$ non coincide più con il \ca{C}-space di un corpo rigido, ma è stato aumentato per introdurre i vincoli sull'accelerazione.
+Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \ca{X}, e può essere proiettato sul \ca{C}-space tramite una funzione $h:\ca{X}\mapsto\ca{C}$ che semplicemente scarta le dimensioni extra aggiunte.
+
+Infine è possibile inserire ancora un ulteriore vincolo: la massima derivata della curvatura.
+Questo limite è legato al fatto che l'impianto di sterzo della macchina è un sistema fisico, con una propria dinamica, e quindi non può curvare in modo arbitrariamente veloce.
+Ne deriva un limite massimo sulla derivata della curvatua: $|\dot{\kappa}| \le \dot{\kappa}_{\max}$.
+Seguendo la stessa procedura, si definisce la variabile di controllo ausiliaria $u_{\kappa^\prime}$ e si inserisce uno stadio di integrazione nel modello:
+\begin{center}
+\begin{equation}
+\label{eqcompletesys}
+\left\{\begin{array}{l}
+\dot{\kappa} = u_{\kappa^\prime}\\
+\dot{v} = u_a\\
+\dot{x} = v\cos\theta\\
+\dot{y} = v\sin\theta\\
+\dot{\theta} = v \kappa
+\end{array}\right. \wedge
+\left\{\begin{array}{l}
+|\kappa| \le \kappa_{\max}\\
+0 \le v \le v_{\max}\\
+a_{\min} \le u_a \le a_{\max}\\
+| u_{\kappa^\prime}| \le \dot{\kappa}_{\max}
+\end{array}\right.
+\end{equation}
+\end{center}
+
+Complessivamente si ottiene uno spazio delle fasi \ca{X} a 5 dimensioni, con stato ${\bf x} = (x, y, \theta, v, \kappa)$.
+
+%Questo è dovuto al comportamento degli pneumatici che in curva possono sviluppare una quantità limitata di forza centripeta
 
 
 
