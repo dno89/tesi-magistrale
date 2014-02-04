@@ -650,18 +650,21 @@ Può accadere inoltre che alcuni problemi risolvibili con l'approccio integrato 
 Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare alle garanzie di ottimalità e completezza.
 
 In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
+
 \section{Definizione formale del problema di pianificazione}
+
 
 \section{Approccio alla soluzione}
 
-Questo approccio prevede di disaccoppiare la soluzione di un problema tempo variante in due problemi di pianificazione distinti.
+Di seguito viene presentato l'approccio adottato per la soluzione del problema di pianificazione.
 
-Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$, dove $\ca{O}_s$ è la componente statica e $\ca{O}_d(t)$ quella dinamica.
+La tecnica utilizzata è quella del disaccoppiamento temporale.
 
-A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$ che sia libero da collisioni con ostacoli statici.
-Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$.
+Si partizioni la regione ostacolo nelle due componenti statica e dinamica: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$.
+A questo punto, il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$.
+Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$ e di una regione ostacolo dinamica $\ca{O}_d(t)$.
 Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins dell'equazione \ref{eqdubin}.
-Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, che corrisponde alla velocità della vettura.
+Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, corrispondente alla velocità della vettura.
 Il concetto di velocità presuppone però una nozione di tempo, cosa che invece si cerca di eliminare in questa fase.
 Si consideri allora la versione a tempo di discreto di questo sistema:
 \begin{center}
@@ -674,7 +677,7 @@ y(k+1) = y(k) + \Delta t u_v\sin\theta(k)\\
 \end{equation}
 \end{center}
 La componente $\Delta t u_v$ corrisponde allo spostamento $\Delta s$ compiuto dal veicolo nell'intervallo temporale $\Delta t$.
-\'E possibile allora eliminare la nozione di tempo, e di velocità, introducendo il termine $\Delta s$:
+\'E possibile dunque eliminare la nozione di tempo, e di velocità, introducendo il termine $\Delta s$:
 \begin{center}
 \begin{equation}
 \left\{\begin{array}{l}
@@ -689,33 +692,57 @@ Questo sistema corrisponde a quello ottenuto parametrizzando e discretizzando la
 La parametrizzazione rispetto alla distanza percorsa, tecnicamente rispetto all'ascissa curvilinea del percorso, è una prassi diffusa nei sistemi di controllo \cite{BOSSPLANNING}.
 L'introduzione di questa parametrizzazione comporta anche un altro beneficio: la forma del percorso è indipendente dalla velocità con cui viene eseguito.
 
-Definita quindi una distanza massima di pianificazione $s_{\max}$ e $S$ l'intervallo $\left[0, s_{\max}\right]$, lo scopo della prima fase di pianificazione è quello di trovare un percorso continuo $\tau: S \mapsto \ca{C}_{free}$ che sia privo di collisioni con gli ostacoli della regione $\ca{O}_s$.
-Per quanto appena esposto, il percorso verrà trovato ricercando un profilo di curvatura $\kappa(s)$.
+Si definisce quindi una distanza massima di pianificazione $s_{\max}$ e l'intervallo $S=[0, s_{\max}]$.
+Il percorso continuo $\tau: S \mapsto \ca{C}_{free}$, privo di collisioni con gli ostacoli statici, verrà trovato ricercando un profilo di curvatura $\tilde{u}_\kappa(s) : S \mapsto \kappa$, che associa una curvatura alla distanza percorsa dall'auto.
 Ad opera del disaccoppiamento anche lo spazio dei controlli $U$ viene separato in due componenti $U=U^\kappa \times U^a$ relative a curvatura e accelerazione.
-Come già discusso nella sezione \ref{seckindyn}, il controllo è costituito da una legge discreta ${u}_\kappa: k \mapsto \kappa(k\Delta s)$, con $u_\kappa$ appartenente ad un opportuno sottospazio $U^\kappa_d$ delle funzioni di curvatura continue.
+Come già discusso nella sezione \ref{seckindyn}, il controllo è in realtà costituito da una legge discreta ${u}_\kappa(j): j \mapsto \kappa$ (definita con la corrispondenza $u_\kappa(j) = \tilde{u}_\kappa(j\Delta s)$), con $u_\kappa$ appartenente ad un opportuno sottospazio $U^\kappa_d$ delle funzioni di curvatura continue.
+Per imporre il vincolo cinematico $\left|u_\kappa\right| \le \kappa_{\max}$ è sufficiente restringere $u_\kappa$ ad un sottospazio $\overline{U}_d$ tale che:
+\begin{center}
+\begin{equation}
+\overline{U}_d = \left\{u_\kappa \in U_d \mid \left|u_\kappa(j)\right| \le \kappa_{\max}, \forall j\right\}
+\end{equation}
+\end{center}
 
-A questo punto viene definito un nuovo spazio degli stati $\ca{Y} = T \times S$.
+A questo punto viene definito il nuovo spazio degli stati $\ca{Y} = T \times S$.
 Ogni punto di questo spazio $(t, s) \in \ca{Y}$ indica il tempo $t \in T$ e la posizione sul percorso $s \in S$.
-Una regione ostacolo viene definita su \ca{Y} nel seguente modo:
+La nuova regione ostacolo viene definita nel seguente modo:
 \begin{center}
 \begin{equation}
 \ca{Y}_{obs} = \left\{(t, s) \in \ca{Y} \left| \ca{A}\left(\tau(s)\right) \cap \ca{O}_d(t) \ne \emptyset\right.\right\}
 \end{equation}
 \end{center}
-Equivalentemente, $\ca{Y}_{free}$ viene definito come $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
-Adesso è possibile formulare un nuovo problema di pianificazione come la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$.
-Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
-Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$ che determina lo stato del veicolo in ogni istante.
+E $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
+La seconda fase prevede la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$ privo di collisioni con ostacoli dinamici.
+Questo percorso viene appositamente ricercato affinché sia monot\'ono in $t$, in modo da poterlo esprimere come una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$.
+Analogamente a quanto fatto nella prima fase, questo secondo problema può essere risolto tramite la ricerca di una legge di controllo ${u}_a(t) : [0, t_F] \mapsto a$ (per qualche tempo finale $t_F$) che stabilisce, per ogni istante, l'accelerazione desiderata della vettura.
+Anche in questo caso la funzione $u_a$ deve essere scelta in un sottospazio $U_d^a \subset U^a$ opportunamente scelto in modo da avere dimensione finita (e contenuta).
+Avendo reintegrato il concetto di tempo, quindi di velocità e accelerazione, è necessario considerare nuovamente i vincoli dinamici.
+Il vincolo posto dai limiti di accelerazione e frenata è banalmente soddisfatto richiedendo che la legge di controllo sia $a_{\min} \le u_a(t) \le a_{\max}, \forall t$.
+Accantonando temporaneamente la richiesta che $0 \le v \le v_{\max}$, si concentri l'attenzione sul vincolo $v^2 |u_\kappa| \le a_{c\max}$.
+La prima fase di pianificazione restituisce il percorso $\tau: S \mapsto \ca{C}_{free}$, ma anche la legge di controllo $u_\kappa(j) = \tilde{u}_\kappa(j\Delta s)$ che fornisce, per ogni punto del percorso, la sua curvatura.
+Ignorando la natura discreta del controllo, è possibile ottenere una funzione $v^\prime_{\max}(s) : S \mapsto \bb{R}$ che associa ad ogni punto del percorso una limite superiore per la velocità.
+Per integrare anche il primo vincolo di velocità, questa funzione può essere definita come:
+\begin{center}
+\begin{equation}
+v^\prime_{\max}(s) = \min\left(\sqrt{\frac{a_{c\max}}{\tilde{u}_\kappa(s)}}, v_{\max}\right)
+\end{equation}
+\end{center}
+sfruttando il fatto che $v \ge 0$.
+A questo punto la corrispondenza tra $s$ e $t$ viene derivata direttamente da $u_a(t)$:
+\begin{center}
+\begin{equation}
+s(t) = \iint_0^{t} u_a(\tau) d\tau\,d\tau
+\end{equation}
+\end{center}
+quindi si ottiene $v^\prime_{\max}\left(s(t)\right) = V_{\max}\left(t\right)$.
+In conclusione, per soddisfare i vincoli dinamici, è necessario restringere $u_a$ ad uno spazio $\overline{U}_d^a \subset U_d^a$ tale che:
+\begin{center}
+\begin{equation}
+\overline{U}_d^a = \left\{u_a \in U_d^a \left| a_{\min} \le u_a(t) \le a_{\max} \wedge 0 \le \int_0^t u_a(\tau) d\tau \le V_{\max}(t), \forall t \in [0, t_F] \right.\right\}
+\end{equation}
+\end{center}
 
 
-La figura \ref{imgdynob12} fornisce un esempio visivo di questo processo per $\ca{C} = \bb{R}^2 \times T$.
-Il robot, rappresentato in giallo, pianifica un percorso $\tau: [0, 1] \mapsto \ca{C}_{free}$ con $\ca{C} = \bb{R}^2$ (linea tratteggiata in figura \ref{imgdynob1}) che ignora totalmente la presenza dell'ostacolo dinamico $\ca{O}(t)$.
-Dato $\tau$ e la traiettoria dell'ostacolo, linea continua in figura \ref{imgdynob1}, è possibile costruire la regione $\ca{Y}_{obs}$ mostrata in figura \ref{imgdynob2}.
-Le regioni in verde corrispondono a tutte le coppie $(t, s)$ per cui il robot \ca{A} e l'ostacolo $\ca{O}(t)$ collidono, ossia occupano lo stesso spazio nello stesso tempo.
-Una possibile soluzione è raffigurata in figura \ref{imgdynob3}, dove il percorso in rosso corrisponde alla funzione $\sigma: T \mapsto S$.
-
-La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$ rappresenta quindi la soluzione finale del problema di pianificazione.
-Si noti però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale, ed uno bidimensionale.
 Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
 
 
