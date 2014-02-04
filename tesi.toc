@@ -27,7 +27,7 @@
 \contentsline {section}{\numberline {2.4}Tempo varianza}{40}{section.2.4}
 \contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento temporale}{40}{subsection.2.4.1}
 \contentsline {section}{\numberline {2.5}Definizione formale del problema di pianificazione}{42}{section.2.5}
-\contentsline {section}{\numberline {2.6}Approccio alla soluzione}{42}{section.2.6}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{44}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{45}{appendix*.41}
-\contentsline {chapter}{Bibliografia}{46}{appendix*.41}
+\contentsline {section}{\numberline {2.6}Approccio alla soluzione}{43}{section.2.6}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{45}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{46}{appendix*.41}
+\contentsline {chapter}{Bibliografia}{47}{appendix*.41}

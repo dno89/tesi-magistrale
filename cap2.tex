@@ -614,6 +614,7 @@ Una regione ostacolo viene definita su \ca{Y} nel seguente modo:
 \end{equation}
 \end{center}
 Equivalentemente, $\ca{Y}_{free}$ viene definito come $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
+Da notare che la costruzione di $\ca{Y}_{obs}$ presuppone che, in qualche modo, si possibile prevedere il moto degli ostacoli dinamici.
 Adesso è possibile formulare un nuovo problema di pianificazione come la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$.
 Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
 Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma: T \mapsto \ca{C}_{free}(t)$ che determina lo stato del veicolo in ogni istante.
@@ -652,6 +653,42 @@ Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare
 In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
 
 \section{Definizione formale del problema di pianificazione}
+
+Una volta introdotti tutti i concetti necessari si può procedere con una definizione formale del problema.
+Facendo ricorso alla sezione \ref{secspecifiche} ed alle nozioni appena introdotte, è possibile formulare il problema di pianificazione in termini di un {\em ottimizzazione} di una funzione costo.
+
+In particolare, siano dati:
+\begin{enumerate}
+	\item Un mondo $\ca{W} = \bb{R}^2$.
+	\item Un robot \ca{A}, corpo rigido in \ca{W}.
+	\item Un intervallo temporale $T=[0, t_F]$.
+	\item Un \ca{C}-space $\ca{C}=\bb{R}^2 \times \bb{S}^1 \times T$ tale che $q \in \ca{C}, q = (x, y, \theta, t)$.
+	\item Una lista di ostacoli statici $\ca{O}_s = \ca{O}_{s,1} \cup \dots \cup \ca{O}_{s,N}$.
+	\item Una lista di ostacoli dinamici $\ca{O}_d(t) = \ca{O}_{d,1}(t) \cup \dots \cup \ca{O}_{d,M}(t)$.
+	Di ogni ostacolo $\ca{O}_{d, i}$ non sia noto il modello del moto, ma sia disponibile una stima della velocità corrente $v_{d, i}$.
+	\item Uno spazio delle fasi \ca{X} derivato da \ca{C}, con una funzione di proiezione $h:\ca{X}\mapsto\ca{C}$ che associa ad ogni ${\bf x} \in \ca{X}$ la relativa configurazione $q \in \ca{C}$.
+	\item Una regione di collisione $\ca{X}_{obs}$ e $\ca{X}_{free} = \ca{X} \setminus \ca{X}_{obs}$.
+	\item Un sistema di transizione dello stato a tempo discreto: ${\bf x}(k+1) = {\bf x}(k) + f({\bf x}, {\bf u}, k)$, soggetto ad una serie di vincoli $\xi_1({\bf x}, {\bf u}), \dots, \xi_P({\bf x}, {\bf u})$.
+	\item Uno stato iniziale ${\bf x}(0)$.
+	\item Una lista di {\em gate} $\left\{G_1, \dots, G_R\right\}$, $G_i = \left(x_{G_i}, y_{G_i}, \theta_{G_i}\right)$.
+	\item Una stima della posizione della corsia attualmente navigata $L$.
+\end{enumerate}
+Sia poi ${\bf u}(k) = (u_\kappa(k), u_a(k)), k = 1, \dots, K$, la legge di controllo trovata dall'algoritmo.
+Siano $\left\{{\bf x}_1, {\bf x}_2, \dots {\bf x}_K\right\}$ gli stati ottenuti applicando la legge di controllo con la funzione di transizione dello stato; si definisca $Q= \left\{q_1, \dots, q_K \mid q_i = h({\bf x}_i)\right\}$, la serie di stati del sistema.
+
+Allora la legge di controllo ${\bf u}(k)$ deve essere trovata in modo da minimizzare:
+\begin{center}
+\begin{equation}
+\begin{split}
+\sum\limits_{i=0}^{K}\left[
+\sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) + 
+\sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right) +
+\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) +
+\right]
+\end{split}
+\end{equation}
+\end{center}
+
 
 
 \section{Approccio alla soluzione}
@@ -731,6 +768,7 @@ sfruttando il fatto che $v \ge 0$.
 A questo punto la corrispondenza tra $s$ e $t$ viene derivata direttamente da $u_a(t)$:
 \begin{center}
 \begin{equation}
+\label{eqspaceontime}
 s(t) = \iint_0^{t} u_a(\tau) d\tau\,d\tau
 \end{equation}
 \end{center}
@@ -742,8 +780,11 @@ In conclusione, per soddisfare i vincoli dinamici, è necessario restringere $u_
 \end{equation}
 \end{center}
 
+Tramite il metodo appena esposto è quindi possibile applicare con successo la tecnica del disaccoppiamento temporale a questo problema.
 
-Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
+Da notare che le due fase hanno portato ad ottenere due leggi di controllo $u_\kappa$ e $u_a$, di cui solo la seconda è parametrizzata rispetto al tempo.
+Tuttavia l'equazione \ref{eqspaceontime} può essere usata per cambiare la parametrizzazione della legge $u_\kappa : S \mapsto \kappa$ a $u_\kappa^\prime:T \mapsto \kappa$, con $u_\kappa^\prime(t) = u_\kappa\left(s(t)\right)$.
+%Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
 
 
 
