@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  3 FEB 2014 16:50
+This is pdfTeX, Version 3.1415926-2.4-1.40.13 (TeX Live 2012/Debian) (format=pdflatex 2013.5.23)  4 FEB 2014 12:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -25,17 +25,7 @@ File: bk10.clo 2007/10/19 v1.4h Standard LaTeX file (size option)
 \belowcaptionskip=\skip42
 \bibindent=\dimen102
 ) (./packages.sty
-(./caption2.sty
-Package: caption2 1995/10/09 v2.0 caption package (AS)
-
-Package: caption v2.0(BETA) <1995/10/09> (Harald Sommerfeldt)
-\realcaptionwidth=\skip43
-\captionbox=\box26
-\captionlabelsep=\dimen103
-\captionmargin=\dimen104
-\captionwidth=\dimen105
-\captionindent=\dimen106
-) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
 Package: babel 2008/07/08 v3.8m The Babel package
 
 (/usr/share/texlive/texmf-dist/tex/generic/babel/italian.ldf
@@ -44,7 +34,7 @@ Language: italian 2008/03/14 v1.2t Italian support from the babel system
 (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.def
 File: babel.def 2008/07/08 v3.8m Babel common definitions
 \babel@savecnt=\count88
-\U@D=\dimen107
+\U@D=\dimen103
 )
 
 Package babel Warning: No hyphenation patterns were loaded for
@@ -70,23 +60,23 @@ Package fancyheadings Warning: Please stop using fancyheadings!
 (fancyheadings)                with \renewcommand rather than \setlength)..
 
 (/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
-\fancy@headwidth=\skip44
-\f@ncyO@elh=\skip45
-\f@ncyO@erh=\skip46
-\f@ncyO@olh=\skip47
-\f@ncyO@orh=\skip48
-\f@ncyO@elf=\skip49
-\f@ncyO@erf=\skip50
-\f@ncyO@olf=\skip51
-\f@ncyO@orf=\skip52
+\fancy@headwidth=\skip43
+\f@ncyO@elh=\skip44
+\f@ncyO@erh=\skip45
+\f@ncyO@olh=\skip46
+\f@ncyO@orh=\skip47
+\f@ncyO@elf=\skip48
+\f@ncyO@erf=\skip49
+\f@ncyO@olf=\skip50
+\f@ncyO@orf=\skip51
 ))
 (/usr/share/texlive/texmf-dist/tex/latex/fancybox/fancybox.sty
 Package: fancybox 2010/05/15 1.4
 
 Style option: `fancybox' v1.4 <2010/05/15> (tvz)
-\@fancybox=\box27
-\shadowsize=\dimen108
-\@Sbox=\box28
+\@fancybox=\box26
+\shadowsize=\dimen104
+\@Sbox=\box27
 \do@VerbBox=\toks14
 \the@fancyput=\toks15
 \this@fancyput=\toks16
@@ -170,8 +160,8 @@ Package: ltxcmds 2011/11/09 v1.22 LaTeX kernel commands for general use (HO)
 )
 \Gread@gobject=\count89
 ))
-\Gin@req@height=\dimen109
-\Gin@req@width=\dimen110
+\Gin@req@height=\dimen105
+\Gin@req@width=\dimen106
 )
 (/usr/share/texlive/texmf-dist/tex/generic/oberdiek/ifpdf.sty
 Package: ifpdf 2011/01/30 v2.3 Provides the ifpdf switch (HO)
@@ -230,7 +220,7 @@ Package: ifxetex 2010/09/12 v0.6 Provides ifxetex conditional
 (/usr/share/texlive/texmf-dist/tex/latex/oberdiek/kvoptions.sty
 Package: kvoptions 2011/06/30 v3.11 Key value format for package options (HO)
 )
-\@linkdim=\dimen111
+\@linkdim=\dimen107
 \Hy@linkcounter=\count90
 \Hy@pagecounter=\count91
 
@@ -261,8 +251,8 @@ Package: url 2006/04/12  ver 3.3  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4653.
 \Fld@menulength=\count94
-\Field@Width=\dimen112
-\Fld@charsize=\dimen113
+\Field@Width=\dimen108
+\Fld@charsize=\dimen109
 Package hyperref Info: Hyper figures OFF on input line 5773.
 Package hyperref Info: Link nesting OFF on input line 5778.
 Package hyperref Info: Hyper index ON on input line 5781.
@@ -289,11 +279,11 @@ Package: rerunfilecheck 2011/04/15 v1.7 Rerun checks for auxiliary files (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 82.
 )
-\Hy@SectionHShift=\skip53
+\Hy@SectionHShift=\skip52
 ))
 (./frontesp.sty) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2000/07/18 v2.13 AMS math features
-\@mathmargin=\skip54
+\@mathmargin=\skip53
 
 For additional information on amsmath, use the `?' option.
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
@@ -302,11 +292,11 @@ Package: amstext 2000/06/29 v2.01
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0
 \@emptytoks=\toks19
-\ex@=\dimen114
+\ex@=\dimen110
 ))
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d
-\pmbraise@=\dimen115
+\pmbraise@=\dimen111
 )
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 1999/12/14 v2.01 operator names
@@ -321,9 +311,9 @@ LaTeX Info: Redefining \overline on input line 307.
 LaTeX Info: Redefining \ldots on input line 379.
 LaTeX Info: Redefining \dots on input line 382.
 LaTeX Info: Redefining \cdots on input line 467.
-\Mathstrutbox@=\box29
-\strutbox@=\box30
-\big@size=\dimen116
+\Mathstrutbox@=\box28
+\strutbox@=\box29
+\big@size=\dimen112
 LaTeX Font Info:    Redeclaring font encoding OML on input line 567.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 568.
 \macc@depth=\count105
@@ -336,15 +326,15 @@ LaTeX Font Info:    Redeclaring font encoding OMS on input line 568.
 \column@=\count110
 \maxfields@=\count111
 \andhelp@=\toks21
-\eqnshift@=\dimen117
-\alignsep@=\dimen118
-\tagshift@=\dimen119
-\tagwidth@=\dimen120
-\totwidth@=\dimen121
-\lineht@=\dimen122
+\eqnshift@=\dimen113
+\alignsep@=\dimen114
+\tagshift@=\dimen115
+\tagwidth@=\dimen116
+\totwidth@=\dimen117
+\lineht@=\dimen118
 \@envbody=\toks22
-\multlinegap=\skip55
-\multlinetaggap=\skip56
+\multlinegap=\skip54
+\multlinetaggap=\skip55
 \mathdisplay@stack=\toks23
 LaTeX Info: Redefining \[ on input line 2666.
 LaTeX Info: Redefining \] on input line 2667.
@@ -362,23 +352,23 @@ Package: amssymb 2009/06/22 v3.00
 Package: placeins 2005/04/18  v 2.2
 ) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
 \lst@mode=\count112
-\lst@gtempboxa=\box31
+\lst@gtempboxa=\box30
 \lst@token=\toks24
 \lst@length=\count113
-\lst@currlwidth=\dimen123
+\lst@currlwidth=\dimen119
 \lst@column=\count114
 \lst@pos=\count115
-\lst@lostspace=\dimen124
-\lst@width=\dimen125
+\lst@lostspace=\dimen120
+\lst@width=\dimen121
 \lst@newlines=\count116
 \lst@lineno=\count117
-\lst@maxwidth=\dimen126
+\lst@maxwidth=\dimen122
 
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2007/02/22 1.4 (Carsten Heinz)
 \c@lstnumber=\count118
 \lst@skipnumbers=\count119
-\lst@framebox=\box32
+\lst@framebox=\box31
 )
 (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2007/02/22 1.4 listings configuration
@@ -387,11 +377,32 @@ Package: listings 2007/02/22 1.4 (Carsten Heinz)
 
 (/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2011/09/28 v3.5.2 Customized lists
-\labelindent=\skip57
-\enit@outerparindent=\dimen127
+\labelindent=\skip56
+\enit@outerparindent=\dimen123
 \enit@toks=\toks25
-\enit@inbox=\box33
+\enit@inbox=\box32
 \enitdp@description=\count120
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2012/02/19 v3.2f Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2012/01/12 v1.4b caption3 kernel (AR)
+\captionmargin=\dimen124
+\captionmargin@=\dimen125
+\captionwidth=\dimen126
+\caption@indent=\dimen127
+\caption@parindent=\dimen128
+\caption@hangindent=\dimen129
+)
+\c@ContinuedFloat=\count121
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2012/01/12 v1.1d Sub-captions (AR)
+\c@subfigure=\count122
+\c@subtable=\count123
 )
 (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
 Package: inputenc 2008/03/30 v1.1d Input encoding file
@@ -614,8 +625,8 @@ Now handling font encoding PD1 ...
    defining Unicode char U+2122 (decimal 8482)
    defining Unicode char U+2423 (decimal 9251)
 ))
-\colveccount=\count121
-LaTeX Info: Redefining \atan2 on input line 54.
+\colveccount=\count124
+LaTeX Info: Redefining \atan2 on input line 55.
 
 
 LaTeX Warning: Unused global option(s):
@@ -624,43 +635,43 @@ LaTeX Warning: Unused global option(s):
 (./tesi.aux)
 \openout1 = `tesi.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 69.
-LaTeX Font Info:    Try loading font information for LGR+cmr on input line 69.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for LGR/cmr/m/n on input line 70.
+LaTeX Font Info:    Try loading font information for LGR+cmr on input line 70.
  (/usr/share/texlive/texmf-dist/tex/generic/babel/lgrcmr.fd
 File: lgrcmr.fd 2008/06/17 v2.3 Greek Computer Modern
 )
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 69.
-LaTeX Font Info:    ... okay on input line 69.
-LaTeX Font Info:    Try loading font information for OT1+ptm on input line 69.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 70.
+LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Try loading font information for OT1+ptm on input line 70.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
 (/usr/share/texlive/texmf-dist/tex/context/base/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count122
-\scratchdimen=\dimen128
-\scratchbox=\box34
-\nofMPsegments=\count123
-\nofMParguments=\count124
+\scratchcounter=\count125
+\scratchdimen=\dimen130
+\scratchbox=\box33
+\nofMPsegments=\count126
+\nofMParguments=\count127
 \everyMPshowfont=\toks28
-\MPscratchCnt=\count125
-\MPscratchDim=\dimen129
-\MPnumerator=\count126
-\makeMPintoPDFobject=\count127
+\MPscratchCnt=\count128
+\MPscratchDim=\dimen131
+\MPnumerator=\count129
+\makeMPintoPDFobject=\count130
 \everyMPtoPDFconversion=\toks29
 ) (/usr/share/texlive/texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
 Package: epstopdf-base 2010/02/09 v2.5 Base part for package epstopdf
@@ -677,7 +688,7 @@ G,.JBIG2,.JB2,.eps]
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\AtBeginShipoutBox=\box35
+\AtBeginShipoutBox=\box34
 
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
 Package: color 2005/11/14 v1.0j Standard LaTeX Color (DPC)
@@ -687,7 +698,7 @@ File: color.cfg 2007/01/18 v1.5 color configuration of teTeX/TeXLive
 )
 Package color Info: Driver file: pdftex.def on input line 130.
 )
-Package hyperref Info: Link coloring ON on input line 69.
+Package hyperref Info: Link coloring ON on input line 70.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2010/04/30 v2.40 Cross-referencing by name of section
@@ -695,57 +706,59 @@ Package: nameref 2010/04/30 v2.40 Cross-referencing by name of section
 (/usr/share/texlive/texmf-dist/tex/generic/oberdiek/gettitlestring.sty
 Package: gettitlestring 2010/12/03 v1.4 Cleanup title references (HO)
 )
-\c@section@level=\count128
+\c@section@level=\count131
 )
-LaTeX Info: Redefining \ref on input line 69.
-LaTeX Info: Redefining \pageref on input line 69.
-LaTeX Info: Redefining \nameref on input line 69.
+LaTeX Info: Redefining \ref on input line 70.
+LaTeX Info: Redefining \pageref on input line 70.
+LaTeX Info: Redefining \nameref on input line 70.
 
 (./tesi.out) (./tesi.out)
 \@outlinefile=\write4
 \openout4 = `tesi.out'.
 
-\c@lstlisting=\count129
+\c@lstlisting=\count132
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
  <img/unipr.png, id=123, 671.50874pt x 671.50874pt>
 File: img/unipr.png Graphic file (type png)
 
 <use img/unipr.png>
-Package pdftex.def Info: img/unipr.png used on input line 86.
+Package pdftex.def Info: img/unipr.png used on input line 87.
 (pdftex.def)             Requested size: 142.2608pt x 142.26378pt.
-LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 86
+LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 87
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptmcm.fd
 File: ot1ptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 86
+LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 87
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlptmcm.fd
 File: omlptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 86
+LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 87
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omspzccm.fd
 File: omspzccm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/pzccm.
 )
-LaTeX Font Info:    Try loading font information for OMX+psycm on input line 86
+LaTeX Font Info:    Try loading font information for OMX+psycm on input line 87
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxpsycm.fd
 File: omxpsycm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/psycm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 86.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 87.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 86.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 87.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 86.
-LaTeX Font Info:    Try loading font information for U+msa on input line 86.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 87.
+LaTeX Font Info:    Try loading font information for U+msa on input line 87.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2009/06/22 v3.00 AMS symbols A
 )
-LaTeX Font Info:    Try loading font information for U+msb on input line 86.
+LaTeX Font Info:    Try loading font information for U+msb on input line 87.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2009/06/22 v3.00 AMS symbols B
@@ -757,7 +770,7 @@ aziamenti.tex)
 
 ]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24.88> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 92.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 93.
  (./tesi.toc)
 \tf@toc=\write5
 \openout5 = `tesi.toc'.
@@ -796,13 +809,13 @@ l.41 	\item {
 
 
 ]
-<img/imgbraive.jpg, id=259, 401.5pt x 248.93pt>
+<img/imgbraive.jpg, id=264, 401.5pt x 248.93pt>
 File: img/imgbraive.jpg Graphic file (type jpg)
  <use img/imgbraive.jpg>
 Package pdftex.def Info: img/imgbraive.jpg used on input line 67.
 (pdftex.def)             Requested size: 200.7495pt x 124.46469pt.
 
-<img/imgproudtrack.png, id=260, 850.17625pt x 663.47874pt>
+<img/imgproudtrack.png, id=265, 850.17625pt x 663.47874pt>
 File: img/imgproudtrack.png Graphic file (type png)
 
 <use img/imgproudtrack.png>
@@ -813,7 +826,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
- [3 <./img/imgproudtrack.png>] <img/imgdarpagc04.jpg, id=275, 1199.48125pt x 98
+ [3 <./img/imgproudtrack.png>] <img/imgdarpagc04.jpg, id=280, 1199.48125pt x 98
 8.69376pt>
 File: img/imgdarpagc04.jpg Graphic file (type jpg)
 
@@ -821,7 +834,7 @@ File: img/imgdarpagc04.jpg Graphic file (type jpg)
 Package pdftex.def Info: img/imgdarpagc04.jpg used on input line 94.
 (pdftex.def)             Requested size: 411.93877pt x 339.54584pt.
 
-<img/imgbeerbottlepass.jpg, id=278, 1927.2pt x 1255.69125pt>
+<img/imgbeerbottlepass.jpg, id=283, 1927.2pt x 1255.69125pt>
 File: img/imgbeerbottlepass.jpg Graphic file (type jpg)
 
 <use img/imgbeerbottlepass.jpg>
@@ -832,7 +845,7 @@ Package pdftex.def Info: img/imgbeerbottlepass.jpg used on input line 104.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [4 <./img/imgdarpagc04.jpg>]
-<img/imgdarpauc.jpg, id=286, 3517.14pt x 2344.76pt>
+<img/imgdarpauc.jpg, id=291, 3517.14pt x 2344.76pt>
 File: img/imgdarpauc.jpg Graphic file (type jpg)
  <use img/imgdarpauc.jpg>
 Package pdftex.def Info: img/imgdarpauc.jpg used on input line 119.
@@ -851,28 +864,31 @@ Underfull \hbox (badness 10000) in paragraph at lines 128--128
 google / self-[]driving-[]car-[]test-[]steve-[]mahan .
  []
 
-[5 <./img/imgbeerbottlepass.jpg>] [6 <./img/imgdarpauc.jpg>]
+[5 <./img/imgbeerbottlepass.jpg>]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 134.
 
-<img/imgstanley.jpg, id=304, 201.53726pt x 134.30568pt>
+<img/imgstanley.jpg, id=305, 201.53726pt x 134.30568pt>
 File: img/imgstanley.jpg Graphic file (type jpg)
 
 <use img/imgstanley.jpg>
 Package pdftex.def Info: img/imgstanley.jpg used on input line 137.
 (pdftex.def)             Requested size: 411.93877pt x 274.52507pt.
- <img/imgrddf.png, id=306, 948.54375pt x 1016.79875pt>
-File: img/imgrddf.png Graphic file (type png)
 
-<use img/imgrddf.png>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgrddf.png, id=307, 948.54375pt x 1016.79875pt>
+File: img/imgrddf.png Graphic file (type png)
+ <use img/imgrddf.png>
 Package pdftex.def Info: img/imgrddf.png used on input line 154.
 (pdftex.def)             Requested size: 94.85992pt x 101.68582pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[7 <./img/imgstanley.jpg>] [8 <./img/imgrddf.png>]
-<img/imgstanleynudgeswerves.png, id=329, 2002.48125pt x 524.96124pt>
+[6 <./img/imgdarpauc.jpg>] [7 <./img/imgstanley.jpg>]
+<img/imgstanleynudgeswerves.png, id=324, 2002.48125pt x 524.96124pt>
 File: img/imgstanleynudgeswerves.png Graphic file (type png)
 
 <use img/imgstanleynudgeswerves.png>
@@ -880,46 +896,51 @@ Package pdftex.def Info: img/imgstanleynudgeswerves.png used on input line 209.
 
 (pdftex.def)             Requested size: 200.25986pt x 52.49919pt.
 
-<img/imgjunior.jpg, id=331, 1606.0pt x 1204.5pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[8 <./img/imgrddf.png>] [9 <./img/imgstanleynudgeswerves.png>]
+<img/imgjunior.jpg, id=341, 1606.0pt x 1204.5pt>
 File: img/imgjunior.jpg Graphic file (type jpg)
  <use img/imgjunior.jpg>
 Package pdftex.def Info: img/imgjunior.jpg used on input line 222.
 (pdftex.def)             Requested size: 411.93877pt x 308.95378pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[9 <./img/imgstanleynudgeswerves.png>] [10 <./img/imgjunior.jpg>]
-<img/imghsa.png, id=345, 252.945pt x 257.46187pt>
+[10 <./img/imgjunior.jpg>] <img/imghsa.png, id=349, 252.945pt x 257.46187pt>
 File: img/imghsa.png Graphic file (type png)
- <use img/imghsa.png>
+
+<use img/imghsa.png>
 Package pdftex.def Info: img/imghsa.png used on input line 266.
 (pdftex.def)             Requested size: 123.58289pt x 125.79205pt.
 
-<img/imgjuniorheuristics.png, id=347, 884.55469pt x 755.07094pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgjuniorheuristics.png, id=351, 884.55469pt x 755.07094pt>
 File: img/imgjuniorheuristics.png Graphic file (type png)
 
 <use img/imgjuniorheuristics.png>
 Package pdftex.def Info: img/imgjuniorheuristics.png used on input line 282.
 (pdftex.def)             Requested size: 411.93877pt x 351.64586pt.
- [11 <./img/imghsa.png>]
+ [11]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
 Overfull \hbox (0.15706pt too wide) in paragraph at lines 286--290
 \OT1/ptm/m/n/10 garan-tisce buone prestazioni sot-to al-cune con-dizioni. Come 
 mostra la figu-ra [][]11[][] l'euris-ti-ca ``non-olonoma
  []
 
-[12 <./img/imgjuniorheuristics.png>]
-<img/imgjuniorstructured.png, id=362, 805.50937pt x 329.73187pt>
+[12 <./img/imghsa.png>] [13 <./img/imgjuniorheuristics.png>]
+<img/imgjuniorstructured.png, id=375, 805.50937pt x 329.73187pt>
 File: img/imgjuniorstructured.png Graphic file (type png)
 
 <use img/imgjuniorstructured.png>
 Package pdftex.def Info: img/imgjuniorstructured.png used on input line 331.
 (pdftex.def)             Requested size: 411.93877pt x 168.6239pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[13] <img/imgboss.jpg, id=372, 1266.1704pt x 844.1136pt>
+<img/imgboss.jpg, id=377, 1266.1704pt x 844.1136pt>
 File: img/imgboss.jpg Graphic file (type jpg)
  <use img/imgboss.jpg>
 Package pdftex.def Info: img/imgboss.jpg used on input line 341.
@@ -928,56 +949,49 @@ Package pdftex.def Info: img/imgboss.jpg used on input line 341.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[14 <./img/imgjuniorstructured.png>]
-<img/imgbossspeedprofiles.png, id=381, 402.75468pt x 76.78688pt>
+[14 <./img/imgjuniorstructured.png>] [15 <./img/imgboss.jpg>]
+<img/imgbossspeedprofiles.png, id=392, 402.75468pt x 76.78688pt>
 File: img/imgbossspeedprofiles.png Graphic file (type png)
 
 <use img/imgbossspeedprofiles.png>
 Package pdftex.def Info: img/imgbossspeedprofiles.png used on input line 394.
 (pdftex.def)             Requested size: 302.06526pt x 57.59001pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<img/imgbosscurvature.png, id=382, 218.31563pt x 94.85437pt>
+<img/imgbosscurvature.png, id=393, 218.31563pt x 94.85437pt>
 File: img/imgbosscurvature.png Graphic file (type png)
 
 <use img/imgbosscurvature.png>
 Package pdftex.def Info: img/imgbosscurvature.png used on input line 402.
 (pdftex.def)             Requested size: 163.7363pt x 71.1406pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[15 <./img/imgboss.jpg>]
-<img/imgbossmaneuvers.png, id=391, 149.05687pt x 122.70844pt>
+<img/imgbossmaneuvers.png, id=395, 149.05687pt x 122.70844pt>
 File: img/imgbossmaneuvers.png Graphic file (type png)
 
 <use img/imgbossmaneuvers.png>
 Package pdftex.def Info: img/imgbossmaneuvers.png used on input line 423.
 (pdftex.def)             Requested size: 74.52824pt x 61.35406pt.
- [16 <./img/imgbossspeedprofiles.png> <./img/imgbosscurvature.png> <./img/imgbo
-ssmaneuvers.png>]) (./cap1.tex [17]
+ [16 <./img/imgbossspeedprofiles.png> <./img/imgbosscurvature.png>]) (./cap1.te
+x [17 <./img/imgbossmaneuvers.png>]
 Capitolo 1.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20.74> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
 [18
 
-] <img/imgtaxonomy.png, id=407, 928.97063pt x 279.29344pt>
+] <img/imgtaxonomy.png, id=412, 928.97063pt x 279.29344pt>
 File: img/imgtaxonomy.png Graphic file (type png)
 
 <use img/imgtaxonomy.png>
 Package pdftex.def Info: img/imgtaxonomy.png used on input line 36.
 (pdftex.def)             Requested size: 308.95407pt x 92.88733pt.
 
-<img/imgtaxonomyproud.png, id=412, 203.25937pt x 124.96687pt>
+<img/imgtaxonomyproud.png, id=417, 203.25937pt x 124.96687pt>
 File: img/imgtaxonomyproud.png Graphic file (type png)
 
 <use img/imgtaxonomyproud.png>
 Package pdftex.def Info: img/imgtaxonomyproud.png used on input line 47.
 (pdftex.def)             Requested size: 152.44414pt x 93.72491pt.
 
-<img/imgproudtrack2.png, id=414, 718.685pt x 930.47626pt>
+<img/imgproudtrack2.png, id=419, 718.685pt x 930.47626pt>
 File: img/imgproudtrack2.png Graphic file (type png)
 
 <use img/imgproudtrack2.png>
@@ -991,14 +1005,14 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [19 <./img/imgtaxonomy.png> <./img/imgtaxonomyproud.png>] [20] [21 <./img/imgpr
-oudtrack2.png>] <img/imgbraivesensors.png, id=442, 445.665pt x 338.76563pt>
+oudtrack2.png>] <img/imgbraivesensors.png, id=447, 445.665pt x 338.76563pt>
 File: img/imgbraivesensors.png Graphic file (type png)
 
 <use img/imgbraivesensors.png>
 Package pdftex.def Info: img/imgbraivesensors.png used on input line 104.
 (pdftex.def)             Requested size: 222.83195pt x 169.38239pt.
 
-<img/imgbraiveinteriors.png, id=443, 1067.48813pt x 512.66531pt>
+<img/imgbraiveinteriors.png, id=448, 1067.48813pt x 512.66531pt>
 File: img/imgbraiveinteriors.png Graphic file (type png)
 
 <use img/imgbraiveinteriors.png>
@@ -1007,21 +1021,21 @@ Package pdftex.def Info: img/imgbraiveinteriors.png used on input line 109.
  [22
 
  <./img/imgbraivesensors.png> <./img/imgbraiveinteriors.png>] <img/imgwps.png, 
-id=449, 585.68813pt x 582.67688pt>
+id=455, 585.68813pt x 582.67688pt>
 File: img/imgwps.png Graphic file (type png)
 
 <use img/imgwps.png>
 Package pdftex.def Info: img/imgwps.png used on input line 139.
 (pdftex.def)             Requested size: 205.96938pt x 204.90907pt.
  [23 <./img/imgwps.png>] [24]
-<img/imgmaneuvers.png, id=475, 1302.36563pt x 459.96844pt>
+<img/imgmaneuvers.png, id=480, 1302.36563pt x 459.96844pt>
 File: img/imgmaneuvers.png Graphic file (type png)
 
 <use img/imgmaneuvers.png>
 Package pdftex.def Info: img/imgmaneuvers.png used on input line 190.
 (pdftex.def)             Requested size: 411.93877pt x 145.4874pt.
  [25 <./img/imgmaneuvers.png>]
-<img/imgbraiveswarchitecture.png, id=485, 1412.27625pt x 505.89pt>
+<img/imgbraiveswarchitecture.png, id=490, 1412.27625pt x 505.89pt>
 File: img/imgbraiveswarchitecture.png Graphic file (type png)
 
 <use img/imgbraiveswarchitecture.png>
@@ -1030,30 +1044,26 @@ Package pdftex.def Info: img/imgbraiveswarchitecture.png used on input line 231
 (pdftex.def)             Requested size: 411.93877pt x 147.56117pt.
  [26 <./img/imgbraiveswarchitecture.png (PNG copy)>]) (./cap2.tex [27]
 Capitolo 2.
-<img/imgfsign.png, id=509, 349.305pt x 295.85532pt>
+<img/imgfsign.png, id=514, 349.305pt x 295.85532pt>
 File: img/imgfsign.png Graphic file (type png)
  <use img/imgfsign.png>
-Package pdftex.def Info: img/imgfsign.png used on input line 39.
+Package pdftex.def Info: img/imgfsign.png used on input line 40.
 (pdftex.def)             Requested size: 82.38649pt x 69.77881pt.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 40.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 40.
 
 [28
 
-] <img/imgsolidoctagon.png, id=518, 606.76688pt x 421.575pt>
+] <img/imgsolidoctagon.png, id=523, 606.76688pt x 421.575pt>
 File: img/imgsolidoctagon.png Graphic file (type png)
 
 <use img/imgsolidoctagon.png>
-Package pdftex.def Info: img/imgsolidoctagon.png used on input line 58.
+Package pdftex.def Info: img/imgsolidoctagon.png used on input line 59.
 (pdftex.def)             Requested size: 370.74237pt x 257.59135pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [29 <./img/imgfsign.png>] [30 <./img/imgsolidoctagon.png>] [31]
-<img/imgidentifications.png, id=545, 490.83376pt x 340.27126pt>
+<img/imgidentifications.png, id=550, 490.83376pt x 340.27126pt>
 File: img/imgidentifications.png Graphic file (type png)
 
 <use img/imgidentifications.png>
@@ -1064,41 +1074,64 @@ Package pdftex.def Info: img/imgidentifications.png used on input line 221.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [32] [33 <./img/imgidentifications.png>]
-<img/imgcarvehicle.png, id=567, 588.69937pt x 549.55313pt>
+<img/imgcarvehicle.png, id=572, 588.69937pt x 549.55313pt>
 File: img/imgcarvehicle.png Graphic file (type png)
 
 <use img/imgcarvehicle.png>
 Package pdftex.def Info: img/imgcarvehicle.png used on input line 271.
 (pdftex.def)             Requested size: 288.35587pt x 269.18275pt.
  [34 <./img/imgcarvehicle.png>] [35] [36] [37]
-[38] [39] [40]) (./app1.tex [41]
+[38] [39] [40] <img/imgdynob1.png, id=645, 310.15875pt x 255.20343pt>
+File: img/imgdynob1.png Graphic file (type png)
+
+<use img/imgdynob1.png>
+Package pdftex.def Info: img/imgdynob1.png used on input line 648.
+(pdftex.def)             Requested size: 92.6856pt x 76.26176pt.
+ <img/imgdynob2.png, id=646, 327.47343pt x 297.36093pt>
+File: img/imgdynob2.png Graphic file (type png)
+
+<use img/imgdynob2.png>
+Package pdftex.def Info: img/imgdynob2.png used on input line 652.
+(pdftex.def)             Requested size: 92.6856pt x 84.16342pt.
+ <img/imgdynob3.png, id=651, 351.714pt x 317.185pt>
+File: img/imgdynob3.png Graphic file (type png)
+
+<use img/imgdynob3.png>
+Package pdftex.def Info: img/imgdynob3.png used on input line 663.
+(pdftex.def)             Requested size: 164.77298pt x 148.59781pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./app1.tex [41 <./img/imgdynob1.png> <./img/imgdynob2.png>] [42 <./img/imgdy
+nob3.png>]
 Appendice A.
-) (./RINGRAZIAMENTI.tex [42
+) (./RINGRAZIAMENTI.tex [43
 
-]) [43
+]) [44
 
-] (./tesi.bbl [44
+] (./tesi.bbl [45
 
 
-] [45])
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 128.
- [46]
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 128.
+] [46])
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 129.
+ [47]
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 129.
  (./tesi.aux)
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 128.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 128.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 129.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 129.
 Package rerunfilecheck Info: File `tesi.out' has not changed.
-(rerunfilecheck)             Checksum: 95991659974ACB0B795DA1AA8E9BB1DC;1993.
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 128.
+(rerunfilecheck)             Checksum: 199755A2BB2C50FE7529E3EEF67D43FA;1999.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 129.
  ) 
 Here is how much of TeX's memory you used:
- 9317 strings out of 495059
- 132778 string characters out of 3182030
- 225326 words of memory out of 3000000
- 12024 multiletter control sequences out of 15000+200000
- 58168 words of font info for 119 fonts, out of 3000000 for 9000
+ 10233 strings out of 495059
+ 150262 string characters out of 3182030
+ 244732 words of memory out of 3000000
+ 12932 multiletter control sequences out of 15000+200000
+ 49868 words of font info for 99 fonts, out of 3000000 for 9000
  14 hyphenation exceptions out of 8191
- 36i,17n,47p,646b,461s stack positions out of 5000i,500n,10000p,200000b,50000s
+ 36i,17n,47p,646b,497s stack positions out of 5000i,500n,10000p,200000b,50000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texlive/texmf-
@@ -1111,10 +1144,10 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/zapfchan/uzcmi8a.pfb>
-Output written on tesi.pdf (51 pages, 16445448 bytes).
+Output written on tesi.pdf (52 pages, 16463188 bytes).
 PDF statistics:
- 762 PDF objects out of 1000 (max. 8388607)
- 657 compressed objects within 7 object streams
- 227 named destinations out of 1000 (max. 500000)
- 386 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 781 PDF objects out of 1000 (max. 8388607)
+ 671 compressed objects within 7 object streams
+ 231 named destinations out of 1000 (max. 500000)
+ 401 words of extra memory for PDF output out of 10000 (max. 10000000)
 

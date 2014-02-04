@@ -1,10 +1,10 @@
 \select@language {italian}
-\contentsline {chapter}{Introduzione}{1}{chapter*.4}
+\contentsline {chapter}{Introduzione}{1}{chapter*.5}
 \contentsline {section}{\numberline {0.1}Motivazione}{1}{section.0.1}
 \contentsline {section}{\numberline {0.2}PROUD 2013}{2}{section.0.2}
 \contentsline {section}{\numberline {0.3}Stato dell'arte}{3}{section.0.3}
-\contentsline {subsection}{\numberline {0.3.1}Stanley}{7}{subsection.0.3.1}
-\contentsline {subsection}{\numberline {0.3.2}Junior}{9}{subsection.0.3.2}
+\contentsline {subsection}{\numberline {0.3.1}Stanley}{6}{subsection.0.3.1}
+\contentsline {subsection}{\numberline {0.3.2}Junior}{10}{subsection.0.3.2}
 \contentsline {subsection}{\numberline {0.3.3}Boss}{14}{subsection.0.3.3}
 \contentsline {chapter}{\numberline {1}Panoramica del problema}{18}{chapter.1}
 \contentsline {section}{\numberline {1.1}Contesto d'applicazione}{18}{section.1.1}
@@ -13,11 +13,11 @@
 \contentsline {chapter}{\numberline {2}Prerequisiti Teorici}{28}{chapter.2}
 \contentsline {section}{\numberline {2.1}Definizioni importanti}{28}{section.2.1}
 \contentsline {subsection}{\numberline {2.1.1}Rappresentazione geometrica}{28}{subsection.2.1.1}
-\contentsline {subsubsection}{Rappresentazione a bitmap}{29}{section*.5}
+\contentsline {subsubsection}{Rappresentazione a bitmap}{29}{section*.33}
 \contentsline {subsection}{\numberline {2.1.2}Trasformazioni rigide}{30}{subsection.2.1.2}
-\contentsline {subsubsection}{Traslazione}{31}{section*.6}
-\contentsline {subsubsection}{Rotazione}{31}{section*.7}
-\contentsline {subsubsection}{Combinare traslazione e rotazione}{32}{section*.8}
+\contentsline {subsubsection}{Traslazione}{31}{section*.34}
+\contentsline {subsubsection}{Rotazione}{31}{section*.35}
+\contentsline {subsubsection}{Combinare traslazione e rotazione}{31}{section*.36}
 \contentsline {subsection}{\numberline {2.1.3}Lo spazio delle configurazioni}{32}{subsection.2.1.3}
 \contentsline {subsection}{\numberline {2.1.4}Ostacoli nello spazio delle configurazioni}{33}{subsection.2.1.4}
 \contentsline {section}{\numberline {2.2}Modello del sistema}{33}{section.2.2}
@@ -26,6 +26,6 @@
 \contentsline {section}{\numberline {2.3}Pianificazione con vincoli cinematici e dinamici}{38}{section.2.3}
 \contentsline {section}{\numberline {2.4}Tempo varianza}{39}{section.2.4}
 \contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento temporale}{40}{subsection.2.4.1}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{42}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{43}{appendix*.9}
-\contentsline {chapter}{Bibliografia}{44}{appendix*.9}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{43}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{44}{appendix*.41}
+\contentsline {chapter}{Bibliografia}{45}{appendix*.41}

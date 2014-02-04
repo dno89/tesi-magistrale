@@ -1,8 +1,9 @@
 \chapter{Prerequisiti Teorici}
 \label{cap:2}
 
-In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare la trattazione successiva.
-L'esposizione prosegue con la teoria relativa ad un semplice modello cinematico di un auto e la formulazione teorica del problema di pianificazione.
+In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare il problema di pianificazione.
+Successivamente viene derivato un semplice modello dell'auto, con i relativi vincoli.
+Il capitolo si conclude con la presentazione dell'approccio di soluzione e la definizinoe formale del problema.
 
 \section{Definizioni importanti}
 
@@ -13,9 +14,9 @@ Tutta la trattazione è presa da \cite{LAVALLE}, riferimento costante per maggio
 \subsection{Rappresentazione geometrica}
 
 La formulazione e la soluzione dei problemi di pianificazione presuppone la manipolazione di entità geometriche.
-Diversi approcci esistono per la rappresentazione di queste entità, e la loro scelta dipende dalle condizioni specifiche di applicazione.
-Nella maggior parte dei casi le alternative sono due: (a) rappresentazione del contorno e (b) rappresentazione piena.
-Per fare un esempio, se si volesse rappresentare il pianeta terra tramite una sfera, l'equazione della sfera corrisponderebbe ad una rappresentazione del contorno, mentre la rappresentazione solida sarebbe data dall'insieme di tutti i punti contenuti nella sfera stessa.
+Diversi approcci esistono per la rappresentazione di queste entità e la loro scelta dipende dalle condizioni specifiche di applicazione.
+Nella maggior parte dei casi le alternative sono due: (a) rappresentazione del contorno e (b) rappresentazione interna.
+Per fare un esempio, se si volesse rappresentare il pianeta terra tramite una sfera, l'equazione della sfera corrisponderebbe ad una rappresentazione del contorno, mentre la rappresentazione interna sarebbe data dall'insieme di tutti i punti contenuti nella sfera stessa.
 
 Il primo passo è la definizione di un mondo \ca{W}; nel caso in questione, siccome l'automobile è vincolata ad aderire al piano stradale, è possibile considerare il mondo come se fosse bidimensionale, quindi \ca{W} = \bb{R}\super{2}.
 A questo punto si ipotizzi che il mondo sia composto da due tipi di entità:
@@ -27,10 +28,10 @@ A questo punto si ipotizzi che il mondo sia composto da due tipi di entità:
 Entrambe queste entità necessitano di una rappresentazione e verranno considerate come sottoinsiemi chiusi di \ca{W}.
 
 Sia una regione ostacolo \ca{O} l'insieme di tutti i punti di \ca{W} che cadono sull'area di uno o più ostacoli, quindi $\cal O \subseteq W$.
-Il prossimo passo è definire una rappresentazione di \ca{O} che sia espressiva e computazionalmente facile da trattare.
+Il prossimo passo è definire una rappresentazione di \ca{O} che sia espressiva e computazionalmente facile da manipolare.
 Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso; la sua rappresentazione del contorno può essere data utilizzando gli spigoli ed i vertici del poligono stesso.
 L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_1, y_1\right), \dots, \left(x_m, y_m\right) \left| \left(x_i, y_i\right)\in \bb{R}^2 \right.\right\}$, corrispondenti agli $m$ vertici ordinati in senso antiorario.
-Una sua rappresentazione piena può essere invece data come l'intersezione di $m$ semipiani.
+Una sua rappresentazione interna può essere invece data come l'intersezione di $m$ semipiani.
 Ogni semipiano corrisponde all'insieme di tutti i punti che giacciono da una parte rispetto alle rette individuate dagli spigoli del poligono.
 Ogni spigolo è individuato da una coppia di vertici $\left(x_i, y_i\right)$ e $\left(x_{i+1}, y_{i+1}\right)$.
 Calcolando l'equazione della retta passante per i due vertici si ottiene $ax + by + c = 0$ con $a, b, c \in \bb{R}$.
@@ -46,7 +47,7 @@ Assumendo, senza perdere generalità, che $f_i(x, y) < 0$ all'interno del poligo
 	H_i = \left\{(x, y)\in \ca{W} \left| f_i(x, y) \le 0\right. \right\}
 \end{equation*}
 \end{center}
-La rappresentazione piena di un poligono convesso a $m$ lati può essere espressa come:
+La rappresentazione interna di un poligono convesso a $m$ lati può essere espressa come:
 \begin{center}
 \begin{equation*}
 	\ca{O} = H_1 \cap H_2 \cap \dots \cap H_m
@@ -56,7 +57,7 @@ A questo punto è possibile rilassare l'ipotesi che \ca{O} sia convesso, esprime
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.9\textwidth]{imgsolidoctagon}
-	\caption{Esempio di rappresentazione piena di un ottagono.\label{imgsolidoctagon}}
+	\caption{Esempio di rappresentazione interna di un ottagono.\label{imgsolidoctagon}}
 \end{figure}
 
 \'E possibile fare un ulteriore generalizzazione notando che la formulazione rimane consistente anche nel caso in cui la funzione $f_i$ non sia lineare.
@@ -78,7 +79,7 @@ In questo caso le celle possono assumere un valore numerico che indica la probab
 \subsection{Trasformazioni rigide}
 
 Il problema di pianificazione richiede tipicamente di muovere \ca{A} in \ca{W}, è quindi necessario definire quali sono le trasformazioni che è possibile applicare al robot.
-Un'altra possibile fonte di movimento, stavolta applicata alla regione ostacolo \ca{O}, è la presenza di ostacoli dinamici, anch'essi soggetti alle stesse trasformazioni.
+Un'altra possibile fonte di movimento, applicata alla regione ostacolo \ca{O}, è la presenza di ostacoli dinamici, anch'essi soggetti alle stesse trasformazioni.
 
 Considerando il robot, una {\em trasformazione rigida} è una funzione $h:\ca{A} \mapsto \ca{W}$ che mappa tutti i punti di \ca{A} in \ca{W} con due requisiti:
 \begin{enumerate}
@@ -86,7 +87,7 @@ Considerando il robot, una {\em trasformazione rigida} è una funzione $h:\ca{A}
 	\item L'orientamento di \ca{A} deve essere preservato, ovvero \ca{A} non deve essere specchiato.
 \end{enumerate}
 
-Usando questa notazione quindi $h(a)$, per qualche $a \in \ca{A}$, si riferisce al punto di \ca{W} occupato da $a$.
+Usando questa notazione $h(a)$, per qualche $a \in \ca{A}$, si riferisce al punto di \ca{W} occupato da $a$.
 Quindi:
 \begin{center}
 \begin{equation}
@@ -123,10 +124,10 @@ In questo caso $q = \left(x_t, y_t\right)$ e $h$ è definita come:
 \end{center}
 
 Usando una rappresentazione del contorno di \ca{A}, ogni punto $(x_i, y_i)$ viene sostituito da $(x_i + x_t, y_i + y_t)$.
-Utilizzando invece la rappresentazione piena, secondo l'equazione \ref{eqhH} la primitiva $h\left(H_i\right)$ diventa:
+Utilizzando invece la rappresentazione interna, secondo l'equazione \ref{eqhH} la primitiva $h\left(H_i\right)$ diventa:
 \begin{center}
 \begin{equation}
-	h_q\left(H_i\right) = \left\{(x, y)\in \bb{R} \left| f(x - x_t, y - y_t) \le 0\right.\right\}
+	h_q\left(H_i\right) = \left\{(x, y)\in \bb{R}^2 \left| f(x - x_t, y - y_t) \le 0\right.\right\}
 \end{equation}
 \end{center}
 
@@ -138,7 +139,6 @@ Il robot \ca{A} può essere ruotato in senso antiorario di un angolo $\theta \in
 	(x, y) \mapsto (x \cos\theta - y \sin\theta,\; x \sin\theta + y \cos\theta)
 \end{equation}
 \end{center}
-
 \'E possibile utilizzare la matrice di rotazione $R(\theta) \in \bb{R}^{2\times 2}$:
 \begin{center}
 \begin{equation}
@@ -159,7 +159,7 @@ x \cos\theta - y \sin\theta\\ x \sin\theta + y \cos\theta
 \end{pmatrix} \cdot \begin{pmatrix} x\\y\end{pmatrix}
 \end{equation}
 \end{center}
-Per ruotare le primitive $H_i$ di \ca{A}m, la rotazione inversa $R(-\theta)$ deve essere applicata ad ognuna.
+Per ruotare le primitive $H_i$ di \ca{A}, la rotazione inversa $R(-\theta)$ deve essere applicata ad ognuna.
 
 \subsubsection{Combinare traslazione e rotazione}
 \label{subsubsechomo}
@@ -178,7 +178,7 @@ Siccome questa operazione è piuttosto frequente, è possibile sfruttare una not
 \begin{center}
 \begin{equation}
 \begin{pmatrix}
-x \cos\theta - y \sin\theta + x_t\\ x \sin\theta + y \cos\theta + y_t
+x \cos\theta - y \sin\theta + x_t\\ x \sin\theta + y \cos\theta + y_t\\1
 \end{pmatrix} = \begin{pmatrix}
 \cos\theta & -\sin\theta & x_t\\
 \sin\theta & \cos\theta & y_t\\
@@ -227,7 +227,7 @@ Complessivamente quindi, dato che ogni parametro può essere scelto in modo indi
 
 \subsection{Ostacoli nello spazio delle configurazioni}
 
-La sezione precedente ha descritto il \ca{C}-space, in breve \ca{C}, nel caso di corpo rigido in \ca{W}=\ca{R}\super{2} in {\em assenza di ostacoli}.
+La sezione precedente ha descritto il \ca{C}-space, in breve \ca{C}, nel caso di corpo rigido in \ca{W}=\bb{R}\super{2} in {\em assenza di ostacoli}.
 Si supponga ora che il mondo contenga una regione ostacolo $\ca{O} \subset \ca{W}$ e sia definito un robot $\ca{A} \subset \ca{W}$.
 Allora è possibile definire una nuova regione ostacolo $\ca{C}_{obs} \subseteq \ca{C}$ come:
 \begin{center}
@@ -250,12 +250,12 @@ Come formalizzato nella sezione \ref{secspecifiche}, uno dei requisiti del piani
 Tuttavia, come specifica il punto \ref{itmfeas} degli stessi requisiti, il pianificatore deve anche produrre delle traiettorie fisicamente eseguibili dalla vettura.
 Questi due requisiti, apparentemente in contrasto tra loro, possono essere entrambi soddisfatti limitando, in prima approssimazione, l'attenzione alla {\em cinematica} del veicolo.
 
-I vincoli cinematici sono inerenti ai limiti fisici intrinseci del veicolo.
+I vincoli cinematici sono infatti inerenti ai limiti fisici intrinseci del veicolo.
 Un esempio di questi vincoli è la curvatura massima del veicolo: un percorso con curvatura superiore a quella massima non potrà mai essere eseguito, indipendentemente dalla dinamica della vettura.
 
 Un'altra classe di vincoli deriva dalle considerazioni sulle forze in gioco: i vincoli {\em dinamici}.
 Un esempio di vincolo dinamico è quello sulla massima accelerazione laterale sviluppabile in curva.
-Questo valore, legato rigidità in curva degli pneumatici, al coefficiente di attrito dell'asfalto e alla massa della vettura, ci dice che per il veicolo è impossibile affrontare una curva a curvatura massima ad una velocità troppo elevata.
+Questo valore, legato alla rigidità in curva degli pneumatici, al coefficiente di attrito dell'asfalto e alla massa della vettura, ci dice che per il veicolo è impossibile affrontare una curva a curvatura massima ad una velocità troppo elevata.
 In generale questi vincoli possono essere soddisfatti regolando in modo opportuno la velocità del veicolo.
 Per le scelte che verranno esposte in seguito, il metodo di pianificazione adottato permette di ignorare temporaneamente questi vincoli, considerandoli in una fase successiva.
 
@@ -274,14 +274,14 @@ Fatta questa breve introduzione sui vincoli inerenti al problema di pianificazio
 
 Un automobile è raffigurabile come un corpo rigido in \ca{W}=\bb{R}\super{2}, grazie al vincolo che le ruote devono aderire al piano stradale.
 Come visto nella sezione \ref{subseccspace}, lo spazio delle configurazioni per un tale corpo è $\ca{C} = \bb{R}^2\times\bb{S}^1$; la configurazione del veicolo viene quindi indicata con $q=(x, y, \theta)$.
-Il sistema di riferimento dell'automobile viene fissato solidale al centro del semi-asse posteriore, orientato lungo la lunghezza della macchina.
+Il sistema di riferimento dell'automobile viene fissato solidale al centro dell'asse posteriore, orientato lungo la lunghezza della macchina.
 
 In riferimento alla figura \ref{imgcarvehicle}, si introducono le seguenti quantità:
 \begin{itemize}
-	\item $x$ e $y$ rappresentano la posizione del sistema di riferimento (posto sul centro del semi-asse posteriore) rispetto al mondo \ca{W}.
+	\item $x$ e $y$ rappresentano la posizione del sistema di riferimento (posto sul centro dell'asse posteriore) rispetto al mondo \ca{W}.
 	\item $\theta$ è l'orientamento del sistema di riferimento (dell'automobile) rispetto al mondo $\ca{W}$.
 	\item $L$ è il passo della macchina, ovvero la distanza tra i due semiassi.
-	\item $\phi$ è l'angolo di sterzata delle ruote anteriori rispetto all'asse della macchina (l'angolo indicato in figura \ref{imgcarvehicle} è negativo).
+	\item $\phi$ è l'angolo di sterzata delle ruote anteriori rispetto all'asse della macchina (con la convenzione che l'angolo indicato in figura \ref{imgcarvehicle} è negativo).
 	\item $\rho$ è il raggio di curvatura corrente.
 \end{itemize}
 Si noti che il raggio di curvatura può essere trovato dall'intersezione dei due semiassi considerando l'angolo di sterzata.
@@ -360,7 +360,7 @@ Il sistema complessivo è quindi:
 \end{equation}
 \end{center}
 in cui $v$ e $\phi$ possono essere scelte in modo indipendente.
-Queste due variabili indipendenti corrispondono all'azione di controllo attuabile sull'auto.
+Queste due variabili indipendenti corrispondono alle azioni di controllo attuabili sull'auto.
 Per convenzione si è soliti indicare le variabili di controllo con la lettera $u$, quindi si impone la corrispondenza $u_v = v$ e $u_\phi = \phi$.
 Il sistema diventa:
 \begin{center}
@@ -384,11 +384,11 @@ Il sistema però non è ancora completo, bisogna infatti determinare $U$: l'insi
 Lasciando momentaneamente che qualsiasi $u_v \in \bb{R}$ sia accettabile, si consideri invece l'insieme dei possibili $u_\phi$.
 L'intervallo $[-\pi/2, \pi/2]$ è sufficiente a rappresentare tutte le possibili sterzate, in quanto tutti gli altri angoli sono equivalenti ad uno compreso in questo intervallo.
 Tuttavia gli angoli $-\pi/2$ e $\pi/2$ sono problematici.
-Il modello è stato ricavato con l'ipotesi che l'auto si muova nella direzione delle ruote anteriori; si immagini adesso di muovere una macchina con le ruote sterzate di esattamente $\pi/2$: l'auto girerebbe su se stessa, tenendo fisso il centro del semiasse posteriore.
-In pratica però questa singolarità del modello non rappresenta un problema in quanto le ruote di una tipica vettura non possono ruotare di $\pm \pi/2$ perché la ruota urterebbe il proprio semi-asse.
+Il modello è stato ricavato con l'ipotesi che l'auto si muova nella direzione delle ruote anteriori; si immagini adesso di muovere una macchina con le ruote sterzate di esattamente $\pi/2$: l'auto girerebbe su se stessa, tenendo fisso il centro del semi-asse posteriore.
+In pratica però questa singolarità del modello non rappresenta un problema in quanto le ruote di una tipica vettura non possono ruotare di $\pm \pi/2$ perché urterebbero il proprio semi-asse.
 Inoltre per ragioni meccaniche l'angolo di sterzata viene solitamente limitato ad un valore $\phi_{\max} < \pi/2$.
 Ne deriva quindi un vincolo sull'attuazione, ovvero $|\phi| < \phi_{\max}$.
-Da notare che limitare l'angolo massimo di sterzata significa anche imporre un raggio minimo di curvatura $\rho_{\min} = L / \tan\phi_{\max}$.
+Da notare che limitare l'angolo massimo di sterzata significa anche imporre un raggio minimo di curvatura $\left|\rho\right|_{\min} = L / \tan\phi_{\max}$.
 
 Si introduca il concetto di {\em curvatura del veicolo} $\kappa = 1/\rho$, ovvero il reciproco del raggio di curvatura; il raggio minimo di curvatura implica che ci sia una curvatura massima $\kappa_{\max}$, quindi $|\kappa| < \kappa_{\max}$.
 
@@ -408,6 +408,8 @@ Introducendo allora $u_\kappa = \kappa$, il sistema diventa:
 \end{array}\right.
 \end{equation}
 \end{center}
+In questa forma il veicolo è controllabile direttamente tramite la curvatura desiderata per la traiettoria.
+Questa forma è accettabile poiché esiste comunque una relazione nota tra la curvatura della traiettoria è l'angolo di sterzo delle ruote.
 
 Tornando alle considerazioni su $u_v$ è logico ipotizzare l'esistenza di una velocità limite $v_{\max}$.
 Inoltre, in riferimento al requisito funzionale \ref{itmnormdriv}, risulta che il pianificatore non deve gestire situazioni che richiedono retromarcia.
@@ -448,7 +450,7 @@ F_c = m a_c \le F_{c\max} \Leftrightarrow a_c \le a_{c\max}
 \end{equation}
 \end{center}
 dove $F_c$ è la forza centripeta, $m$ la massa del veicolo e $a_c$ l'accelerazione centripeta.
-Esiste quindi un valore massimo di accelerazione laterale, $a_{c\max}$, che il veicolo può sviluppare in curva.
+Esiste quindi un valore massimo di accelerazione laterale, $a_{c\max}$, che il veicolo può raggiungere in curva.
 Espandendo l'equazione per l'accelerazione centripeta:
 \begin{center}
 \begin{equation}
@@ -456,11 +458,11 @@ a_c = \frac{v^2}{r} = v^2 |\kappa| \le a_{c\max}
 \end{equation}
 \end{center}
 si ottiene una relazione che lega tra di loro la velocità $v$ e la curvature $\kappa$ in funzione della massima accelerazione laterale $a_{c\max}$.
-Tramite questa equazione quindi è possibile determinare una curvatura massima, data la velocità, o viceversa una velocità massima data la curvatura.
+Tramite questa equazione quindi è possibile determinare una curvatura massima data la velocità o , viceversa, una velocità massima data la curvatura.
 
 Un altro vincolo che può essere integrato è quello sui limiti di accelerazione del veicolo.
-Ovviamente esiste un accelerazione massima che il veicolo può fornire e anche una frenata massima, ovvero un accelerazione minima, che è in grado di eseguire.
-Per essere realmente eseguibile, una traiettoria deve ovviamente rispettare anche questi vincoli.
+Ovviamente esiste un accelerazione massima che il veicolo può fornire e anche una frenata massima che è in grado di eseguire, ovvero un accelerazione minima.
+Per essere realmente eseguibile, una traiettoria deve rispettare anche questi vincoli.
 L'introduzione di queste limitazioni comporta delle piccole modifiche al modello \ref{eqdubin}: è necessario sostituire la variabile di controllo $u_v$ con una nuova variabile $u_a$, ovvero l'accelerazione del veicolo.
 Per mantenere il modello consistente bisogna aumentare lo stato $q$ a ${\bf x}=(x, y, \theta, v)$, aggiungendo la velocità.
 A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere la velocità:
@@ -506,7 +508,7 @@ Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \c
 %\end{equation}
 %\end{center}
 
-Complessivamente si ottiene quindi uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
+Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
 %Questo sistema è composto da vincoli olonomi e non-olonomi, ma si può notare che i vincoli olonomi sono imposti sulle variabili aggiunte allo spazio delle fasi ($v$), quindi non influenzano il \ca{C}-space originale, che rimane completamente raggiungibile.
 
 \section{Pianificazione con vincoli cinematici e dinamici}	%TODO
@@ -516,9 +518,9 @@ Si tratta del caso più semplice e numerosi algoritmi sono stati sviluppati per 
 
 Tuttavia, quando il sistema è soggetto ad una serie di vincolidel tipo $\dot{{\bf x}}(t) = f({\bf x}(t), u(t)) $, non è possibile muoversi arbitrariamente in \ca{C} o nella sua estensione \ca{X}, quindi è necessario trovare approcci alternativi alla soluzione.
 
-Per il caso in cui lo spazio delle configurazioni \ca{C} sia completamente libero da ostacoli ($\ca{C} = \ca{C}_{free}$), sono state sviluppate delle tecniche di soluzione analitica.
-Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a lunghezza minima) al problema di pianificazione pianificazione nel caso del modello semplice di Dubins.
-Tuttavia la presenza di ostacoli rende praticamente inutilizzabile qualsiasi tecnica analitica.
+Per il caso in cui lo spazio delle configurazioni \ca{C} sia completamente libero da ostacoli ($\ca{C} = \ca{C}_{free}$), sono state sviluppate tecniche di soluzione analitica.
+Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a lunghezza minima) al problema di pianificazione nel caso del modello semplice di Dubins.
+Tuttavia la presenza di ostacoli rende praticamente inutilizzabile qualsiasi tecnica di questo tipo.
 
 L'idea di base, nel caso di un sistema vincolato in presenza di ostacoli, è quella di eseguire una ricerca nello spazio delle azioni $U$, invece che in \ca{C} (o \ca{X}).
 Trovata quindi un azione di controllo $u(t) \in U$, la traiettoria dello stato viene calcolata come:
@@ -528,8 +530,9 @@ Trovata quindi un azione di controllo $u(t) \in U$, la traiettoria dello stato v
 \end{equation}
 \end{center}
 %Data la natura continua di $U$, per poter effettuare una ricerca, è consueto indurre una discretizzazione per ottenere $U_d$, la sua versione discreta.
-Una ricerca esaustiva di U, che in generale è uno spazio continuo, richiede una qualche forma di discretizzazione o campionamento.
-Una scelta tipica, che rende anche il problema trattabile al calcolatore, è quella di discretizzare il tempo.
+In questa forma, anche restringendo l'attenzione alle funzioni di controllo continue, lo spazio dei controlli ha dimensione infinita su ciascuna componente.
+Una ricerca esaustiva di $U$ richiede quindi una qualche forma di discretizzazione o campionamento.
+Una scelta tipica, che rende anche il problema trattabile al calcolatore per via numerica, è quella di discretizzare il tempo.
 Fissato un $\Delta t$, moltiplicando entrambi i lati per questa quantità si ottiene:
 \begin{center}
 \begin{equation}
@@ -557,6 +560,10 @@ y(k+1) = y(k) + \Delta t v(k)\sin\theta(k)\\
 \end{center}
 dove i controlli sono quelli riferiti al passo attuale $k$.
 I vincoli del sistema rimangono invece invariati.
+
+Avendo discretizzato il tempo, un'azione di controllo è esprimibile come una sequenza finita di $u(k) \in U, k=1, \dots, N$.
+In questo modo lo spazio dei controlli ha dimensione finita e pari a $N \cdot M$, dove $M$ è la dimensione del vettore $u(k)$; infatti ogni dimensione può essere espressa come combinazione lineare delle basi $\left\{\delta(k-1), \delta(k-2), \dots , \delta(k-N)\right\}$, dove $\delta(k)$ è la delta di Kronecker. %dimensione dello spazio dei controlli è stata ridotta a 
+Anche formulato così, il problema presuppone una ricerca in uno spazio multidimensionale con dimensione tipicamente molto elevata (un numero ragionevole per $N$ si aggira intorno al centinaio).
 
 %Prima di fornire l'approccio alla soluzione del problema è necessario fare ulteriori considerazioni.
 
@@ -636,7 +643,37 @@ Adesso è possibile formulare un nuovo problema di pianificazione come la ricerc
 Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
 Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$ che determina lo stato del veicolo in ogni istante.
 
-La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=0.5\textwidth]{imgdynob1}
+	     \caption{\label{imgdynob1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=0.5\textwidth]{imgdynob2}
+		\caption{\label{imgdynob2}}
+	\end{subfigure}
+	\caption[Esempio grafico dell'approccio basato su disaccoppiamento temporale]{Esempio grafico dell'approccio basato su disaccoppiamento temporale:\label{imgdynob12}}
+\end{figure}
+La figura \ref{imgdynob12} fornisce un esempio visivo di questo processo per $\ca{C} = \bb{R}^2 \times T$.
+Il robot, rappresentato in giallo, pianifica un percorso $\tau: [0, 1] \mapsto \ca{C}_{free}$ con $\ca{C} = \bb{R}^2$ (linea tratteggiata in figura \ref{imgdynob1}) che ignora totalmente la presenza dell'ostacolo dinamico $\ca{O}(t)$.
+Dato $\tau$ e la traiettoria dell'ostacolo, linea continua in figura \ref{imgdynob1}, è possibile costruire la regione $\ca{Y}_{obs}$ mostrata in figura \ref{imgdynob2}.
+Le regioni in verde corrispondono a tutte le coppie $(t, s)$ per cui il robot \ca{A} e l'ostacolo $\ca{O}(t)$ collidono, ossia occupano lo stesso spazio nello stesso tempo.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgdynob3}
+	\caption{Esempio di soluzione del secondo problema di pianificazione.\label{imgdynob3}}
+\end{figure}
+Una possibile soluzione è raffigurata in figura \ref{imgdynob3}, dove il percorso in rosso corrisponde alla funzione $\sigma: T \mapsto S$.
+
+La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$ rappresenta quindi la soluzione finale del problema di pianificazione.
+Si noti però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale, ed uno bidimensionale.
+Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
+
+%Quindi, riassumendo, tramite questo approccio il problema di pianificazione viene affrontato in due fasi:
+%\begin{enumerate}
+%	\item 
+%\end{enumerate}
 
 
 
