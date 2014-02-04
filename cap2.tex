@@ -511,7 +511,8 @@ Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \c
 Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con stato ${\bf x} = (x, y, \theta, v)$.
 %Questo sistema è composto da vincoli olonomi e non-olonomi, ma si può notare che i vincoli olonomi sono imposti sulle variabili aggiunte allo spazio delle fasi ($v$), quindi non influenzano il \ca{C}-space originale, che rimane completamente raggiungibile.
 
-\section{Pianificazione con vincoli cinematici e dinamici}	%TODO
+\section{Pianificazione con vincoli cinematici e dinamici}
+\label{seckindyn}
 
 I tipici problemi di pianificazione ricercano la soluzione come traiettoria {\em nello spazio degli stati} \ca{C}.
 Si tratta del caso più semplice e numerosi algoritmi sono stati sviluppati per affrontarlo \cite{LAVALLE}.
@@ -600,6 +601,63 @@ Questo approccio prevede di disaccoppiare la soluzione di un problema tempo vari
 
 Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$, dove $\ca{O}_s$ è la componente statica e $\ca{O}_d(t)$ quella dinamica.
 
+A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$.
+Da notare che in questa fase vengono completamente ignorati gli ostacoli dinamici.
+Si supponga quindi di riuscire a trovare, in qualche modo, un percorso continuo $\tau: [0, 1] \mapsto \ca{C}_{free}$ che sia privo di collisioni con gli ostacoli della regione $\ca{O}_s$.
+
+A questo punto, indicando con $S=[0, 1]$ il dominio del percorso $\tau$, viene definito un nuovo spazio degli stati $\ca{Y} = T \times S$.
+Ogni punto di questo spazio $(t, s) \in \ca{Y}$ indica un tempo $t \in T$ e la relativa posizione sul percorso $s \in S$.
+Una regione ostacolo viene definita su \ca{Y} nel seguente modo:
+\begin{center}
+\begin{equation}
+\ca{Y}_{obs} = \left\{(t, s) \in \ca{Y} \left| \ca{A}\left(\tau(s)\right) \cap \ca{O}_d(t) \ne \emptyset\right.\right\}
+\end{equation}
+\end{center}
+Equivalentemente, $\ca{Y}_{free}$ viene definito come $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
+Adesso è possibile formulare un nuovo problema di pianificazione come la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$.
+Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
+Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma: T \mapsto \ca{C}_{free}(t)$ che determina lo stato del veicolo in ogni istante.
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=0.5\textwidth]{imgdynob1}
+	     \caption{\label{imgdynob1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=0.5\textwidth]{imgdynob2}
+		\caption{\label{imgdynob2}}
+	\end{subfigure}
+	\caption[Esempio grafico dell'approccio basato su disaccoppiamento temporale]{Esempio grafico dell'approccio basato su disaccoppiamento temporale:\label{imgdynob12}}
+\end{figure}
+La figura \ref{imgdynob12} fornisce un esempio visivo di questo processo per $\ca{C} = \bb{R}^2 \times T$.
+Il robot, rappresentato in giallo, pianifica un percorso $\tau: [0, 1] \mapsto \ca{C}_{free}$ con $\ca{C} = \bb{R}^2$ (linea tratteggiata in figura \ref{imgdynob1}) che ignora totalmente la presenza dell'ostacolo dinamico $\ca{O}(t)$.
+Dato $\tau$ e la traiettoria dell'ostacolo, linea continua in figura \ref{imgdynob1}, è possibile costruire la regione $\ca{Y}_{obs}$ mostrata in figura \ref{imgdynob2}.
+Le regioni in verde corrispondono a tutte le coppie $(t, s)$ per cui il robot \ca{A} e l'ostacolo $\ca{O}(t)$ collidono, ossia occupano lo stesso spazio nello stesso tempo.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgdynob3}
+	\caption{Esempio di soluzione del secondo problema di pianificazione.\label{imgdynob3}}
+\end{figure}
+Una possibile soluzione della seconda fase di pianificazione è raffigurata in figura \ref{imgdynob3}, dove il percorso in rosso corrisponde alla funzione $\sigma: T \mapsto S$.
+
+La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$ rappresenta quindi la soluzione finale del problema.
+Si noti però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale poi uno bidimensionale, evitando di aumentare la dimensione dello stato.
+
+\'E necessaria però una considerazione: quando si determina la tempificazione, il percorso è ormai vincolato a quello trovato nella prima fase.
+Così facendo la soluzione complessiva sarà, in generale, sub-ottima.
+Può accadere inoltre che alcuni problemi risolvibili con l'approccio integrato (ovvero l'esplicitazione della dipendenza dal tempo), non ammettano soluzione una volta fissati determinati percorsi.
+Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare alle garanzie di ottimalità e completezza.
+
+In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
+\section{Definizione formale del problema di pianificazione}
+
+\section{Approccio alla soluzione}
+
+Questo approccio prevede di disaccoppiare la soluzione di un problema tempo variante in due problemi di pianificazione distinti.
+
+Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$, dove $\ca{O}_s$ è la componente statica e $\ca{O}_d(t)$ quella dinamica.
+
 A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$ che sia libero da collisioni con ostacoli statici.
 Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$.
 Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins dell'equazione \ref{eqdubin}.
@@ -626,13 +684,15 @@ y(k+1) = y(k) + \Delta s\sin\theta(k)\\
 \end{array}\right.
 \end{equation}
 \end{center}
-Questo sistema corrisponde a quello ottenuto parametrizzando e discretizzando la curvatura del veicolo $u_k$ rispetto allo spazio percorso dall'auto.
+Questo sistema corrisponde a quello ottenuto parametrizzando e discretizzando la curvatura del veicolo $u_k$ rispetto allo spazio percorso dall'auto $s$.
 
 La parametrizzazione rispetto alla distanza percorsa, tecnicamente rispetto all'ascissa curvilinea del percorso, è una prassi diffusa nei sistemi di controllo \cite{BOSSPLANNING}.
-L'eliminazinoe della velocità dalle equazioni comporta anche un altro beneficio: la forma del percorso è indipendente dalla velocità con cui viene eseguito.
+L'introduzione di questa parametrizzazione comporta anche un altro beneficio: la forma del percorso è indipendente dalla velocità con cui viene eseguito.
 
 Definita quindi una distanza massima di pianificazione $s_{\max}$ e $S$ l'intervallo $\left[0, s_{\max}\right]$, lo scopo della prima fase di pianificazione è quello di trovare un percorso continuo $\tau: S \mapsto \ca{C}_{free}$ che sia privo di collisioni con gli ostacoli della regione $\ca{O}_s$.
-Per quanto appena esposto, il percorso verrà trovato ricercando un profilo di curvatura $\kappa(s)$ applicato tramite la legge di controllo discreta ${u}_\kappa: k \mapsto \kappa(k\Delta s)$.
+Per quanto appena esposto, il percorso verrà trovato ricercando un profilo di curvatura $\kappa(s)$.
+Ad opera del disaccoppiamento anche lo spazio dei controlli $U$ viene separato in due componenti $U=U^\kappa \times U^a$ relative a curvatura e accelerazione.
+Come già discusso nella sezione \ref{seckindyn}, il controllo è costituito da una legge discreta ${u}_\kappa: k \mapsto \kappa(k\Delta s)$, con $u_\kappa$ appartenente ad un opportuno sottospazio $U^\kappa_d$ delle funzioni di curvatura continue.
 
 A questo punto viene definito un nuovo spazio degli stati $\ca{Y} = T \times S$.
 Ogni punto di questo spazio $(t, s) \in \ca{Y}$ indica il tempo $t \in T$ e la posizione sul percorso $s \in S$.
@@ -647,38 +707,16 @@ Adesso è possibile formulare un nuovo problema di pianificazione come la ricerc
 Se questo percorso è monot\'ono in $t$, allora una posizione $s \in S$ può essere assegnata ad ogni $t \in T$.
 Questi assegnamenti si possono organizzare in una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$ che determina lo stato del veicolo in ogni istante.
 
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.45\textwidth}
-	     \includegraphics[width=0.5\textwidth]{imgdynob1}
-	     \caption{\label{imgdynob1}}
-	\end{subfigure}
-	\begin{subfigure}[b]{0.45\textwidth}
-		\includegraphics[width=0.5\textwidth]{imgdynob2}
-		\caption{\label{imgdynob2}}
-	\end{subfigure}
-	\caption[Esempio grafico dell'approccio basato su disaccoppiamento temporale]{Esempio grafico dell'approccio basato su disaccoppiamento temporale:\label{imgdynob12}}
-\end{figure}
+
 La figura \ref{imgdynob12} fornisce un esempio visivo di questo processo per $\ca{C} = \bb{R}^2 \times T$.
 Il robot, rappresentato in giallo, pianifica un percorso $\tau: [0, 1] \mapsto \ca{C}_{free}$ con $\ca{C} = \bb{R}^2$ (linea tratteggiata in figura \ref{imgdynob1}) che ignora totalmente la presenza dell'ostacolo dinamico $\ca{O}(t)$.
 Dato $\tau$ e la traiettoria dell'ostacolo, linea continua in figura \ref{imgdynob1}, è possibile costruire la regione $\ca{Y}_{obs}$ mostrata in figura \ref{imgdynob2}.
 Le regioni in verde corrispondono a tutte le coppie $(t, s)$ per cui il robot \ca{A} e l'ostacolo $\ca{O}(t)$ collidono, ossia occupano lo stesso spazio nello stesso tempo.
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.4\textwidth]{imgdynob3}
-	\caption{Esempio di soluzione del secondo problema di pianificazione.\label{imgdynob3}}
-\end{figure}
 Una possibile soluzione è raffigurata in figura \ref{imgdynob3}, dove il percorso in rosso corrisponde alla funzione $\sigma: T \mapsto S$.
 
 La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$ rappresenta quindi la soluzione finale del problema di pianificazione.
 Si noti però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale, ed uno bidimensionale.
 Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
-
-%Quindi, riassumendo, tramite questo approccio il problema di pianificazione viene affrontato in due fasi:
-%\begin{enumerate}
-%	\item 
-%\end{enumerate}
-
 
 
 
