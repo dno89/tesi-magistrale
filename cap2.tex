@@ -564,6 +564,10 @@ I vincoli del sistema rimangono invece invariati.
 Avendo discretizzato il tempo, un'azione di controllo è esprimibile come una sequenza finita di $u(k) \in U, k=1, \dots, N$.
 In questo modo lo spazio dei controlli ha dimensione finita e pari a $N \cdot M$, dove $M$ è la dimensione del vettore $u(k)$; infatti ogni dimensione può essere espressa come combinazione lineare delle basi $\left\{\delta(k-1), \delta(k-2), \dots , \delta(k-N)\right\}$, dove $\delta(k)$ è la delta di Kronecker. %dimensione dello spazio dei controlli è stata ridotta a 
 Anche formulato così, il problema presuppone una ricerca in uno spazio multidimensionale con dimensione tipicamente molto elevata (un numero ragionevole per $N$ si aggira intorno al centinaio).
+Affinché il problema sia ragionevolmente affrontabile, è necessario restringere l'attenzione ad un sottoinsieme $U_d \subset U$ di tutte le possibili azioni di controllo.
+La scelta di $U_d \subset U$ deve avvenire in modo che i campioni $u(k) \in U_d, k=1, \dots, N$ possano essere determinati con un numero di gradi di libertà $N_d \ll N$.
+Oltre a rendere la ricerca computazionalmente affrontabile, questa soluzione ha anche il vantaggio di poter imporre la continuità sull'azione di controllo tramite un opportuna scelta delle basi di $U_d$.
+In riferimento al requisitio architetturale \ref{itmrealtime}, mantenere basso il valore $N_d$ è di importanza critica: pur limitando lo spazio dei possibili controlli attuabili, una bassa dimensionalità è essenziale per un implementazione real-time.
 
 %Prima di fornire l'approccio alla soluzione del problema è necessario fare ulteriori considerazioni.
 
@@ -598,7 +602,7 @@ Come prima cosa si partizioni la regione ostacolo in due componenti: $\ca{O}(t) 
 
 A questo punto il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$ che sia libero da collisioni con ostacoli statici.
 Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$.
-Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins, equazione \ref{eqdubin}.
+Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins dell'equazione \ref{eqdubin}.
 Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, che corrisponde alla velocità della vettura.
 Il concetto di velocità presuppone però una nozione di tempo, cosa che invece si cerca di eliminare in questa fase.
 Si consideri allora la versione a tempo di discreto di questo sistema:
