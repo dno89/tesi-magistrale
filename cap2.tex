@@ -409,7 +409,7 @@ Introducendo allora $u_\kappa = \kappa$, il sistema diventa:
 \end{equation}
 \end{center}
 In questa forma il veicolo è controllabile direttamente tramite la curvatura desiderata per la traiettoria.
-Questa forma è accettabile poiché esiste comunque una relazione nota tra la curvatura della traiettoria è l'angolo di sterzo delle ruote.
+Questa forma è accettabile poiché esiste comunque una relazione nota tra la curvatura della traiettoria e l'angolo di sterzo delle ruote.
 
 Tornando alle considerazioni su $u_v$ è logico ipotizzare l'esistenza di una velocità limite $v_{\max}$.
 Inoltre, in riferimento al requisito funzionale \ref{itmnormdriv}, risulta che il pianificatore non deve gestire situazioni che richiedono retromarcia.
@@ -468,6 +468,7 @@ Per mantenere il modello consistente bisogna aumentare lo stato $q$ a ${\bf x}=(
 A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere la velocità:
 \begin{center}
 \begin{equation}
+\label{eqdynsys}
 \left\{\begin{array}{l}
 \dot{v} = u_a\\
 \dot{x} = v\cos\theta\\
@@ -524,17 +525,17 @@ Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a l
 Tuttavia la presenza di ostacoli rende praticamente inutilizzabile qualsiasi tecnica di questo tipo.
 
 L'idea di base, nel caso di un sistema vincolato in presenza di ostacoli, è quella di eseguire una ricerca nello spazio delle azioni $U$, invece che in \ca{C} (o \ca{X}).
-Trovata quindi un azione di controllo $u(t) \in U$, la traiettoria dello stato viene calcolata come:
+Trovata quindi un azione di controllo ${\bf u}(t) \in U$, la traiettoria dello stato viene calcolata come:
 \begin{center}
 \begin{equation}
-{\bf x}(t) = {\bf x}(0) + \int_{0}^{t} f({\bf x}(\tau), u(\tau))d\tau
+{\bf x}(t) = {\bf x}(0) + \int_{0}^{t} f({\bf x}(\tau), {\bf u}(\tau))d\tau
 \end{equation}
 \end{center}
 %Data la natura continua di $U$, per poter effettuare una ricerca, è consueto indurre una discretizzazione per ottenere $U_d$, la sua versione discreta.
-In questa forma, anche restringendo l'attenzione alle funzioni di controllo continue, lo spazio dei controlli ha dimensione infinita su ciascuna componente.
+In questa forma, anche restringendo l'attenzione alle funzioni di controllo continue, lo spazio $U$ ha dimensione infinita su ciascuna componente.
 Una ricerca esaustiva di $U$ richiede quindi una qualche forma di discretizzazione o campionamento.
 Una scelta tipica, che rende anche il problema trattabile al calcolatore per via numerica, è quella di discretizzare il tempo.
-Fissato un $\Delta t$, moltiplicando entrambi i lati per questa quantità si ottiene:
+Fissato un $\Delta t$, moltiplicando entrambi i lati dell'equazione \ref{eqdynsys} per questa quantità si ottiene:
 \begin{center}
 \begin{equation}
 \left\{\begin{array}{l}
@@ -562,13 +563,13 @@ y(k+1) = y(k) + \Delta t v(k)\sin\theta(k)\\
 dove i controlli sono quelli riferiti al passo attuale $k$.
 I vincoli del sistema rimangono invece invariati.
 
-Avendo discretizzato il tempo, un'azione di controllo è esprimibile come una sequenza finita di $u(k) \in U, k=1, \dots, N$.
-In questo modo lo spazio dei controlli ha dimensione finita e pari a $N \cdot M$, dove $M$ è la dimensione del vettore $u(k)$; infatti ogni dimensione può essere espressa come combinazione lineare delle basi $\left\{\delta(k-1), \delta(k-2), \dots , \delta(k-N)\right\}$, dove $\delta(k)$ è la delta di Kronecker. %dimensione dello spazio dei controlli è stata ridotta a 
+Avendo discretizzato il tempo, un'azione di controllo è esprimibile come una sequenza finita di ${\bf u}(k) \in U, k=1, \dots, N$.
+In questo modo lo spazio dei controlli ha dimensione finita e pari a $N \cdot M$, dove $M$ è la dimensione del vettore ${\bf u}(k)$; infatti ogni dimensione può essere espressa come combinazione lineare delle basi $\left\{\delta(k-1), \delta(k-2), \dots , \delta(k-N)\right\}$, dove $\delta(k)$ è la delta di Kronecker. %dimensione dello spazio dei controlli è stata ridotta a 
 Anche formulato così, il problema presuppone una ricerca in uno spazio multidimensionale con dimensione tipicamente molto elevata (un numero ragionevole per $N$ si aggira intorno al centinaio).
-Affinché il problema sia ragionevolmente affrontabile, è necessario restringere l'attenzione ad un sottoinsieme $U_d \subset U$ di tutte le possibili azioni di controllo.
-La scelta di $U_d \subset U$ deve avvenire in modo che i campioni $u(k) \in U_d, k=1, \dots, N$ possano essere determinati con un numero di gradi di libertà $N_d \ll N$.
+Affinché il problema sia praticamente affrontabile, è necessario restringere l'attenzione ad un sottoinsieme $U_d \subset U$ di tutte le possibili azioni di controllo.
+La scelta di $U_d \subset U$ deve avvenire in modo che i campioni ${\bf u}(k) \in U_d, k=1, \dots, N$ possano essere determinati con un numero di gradi di libertà $N_d \ll N$.
 Oltre a rendere la ricerca computazionalmente affrontabile, questa soluzione ha anche il vantaggio di poter imporre la continuità sull'azione di controllo tramite un opportuna scelta delle basi di $U_d$.
-In riferimento al requisitio architetturale \ref{itmrealtime}, mantenere basso il valore $N_d$ è di importanza critica: pur limitando lo spazio dei possibili controlli attuabili, una bassa dimensionalità è essenziale per un implementazione real-time.
+In riferimento al requisitio architetturale \ref{itmrealtime}, mantenere basso il valore $N_d$ è di importanza critica: pur limitando lo spazio dei possibili controlli attuabili, quindi anche l'insieme delle traiettorie eseguibili,una bassa dimensionalità è essenziale per un implementazione real-time.
 
 %Prima di fornire l'approccio alla soluzione del problema è necessario fare ulteriori considerazioni.
 
@@ -588,7 +589,7 @@ La dimensione dello spazio delle fasi diventa 5 e la soluzione deve essere ricer
 Questo va ad esacerbare il problema già gravoso dell'alta dimensionalità.
 Per il contesto d'applicazione è inoltre necessario fornire una soluzione real-time dai tempi d'esecuzione contenuti (requisito architetturale \ref{itmrealtime}): la dimensionalità raggiunta dal problema diventa proibitiva.
 
-Fortunatamente esiste un approccio alternativo al problema tempo-variante che, come si vedrà più avanti, riesce anche a ridurre la complessità relativa ai vincoli dinamici.
+Fortunatamente esiste un approccio alternativo ai problemi tempo-varianti che, come si vedrà più avanti, riesce anche a ridurre la complessità relativa ai vincoli dinamici.
 
 L'approccio è quello del {\em disaccoppiamento temporale}.
 Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sottoproblemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
@@ -643,7 +644,7 @@ Le regioni in verde corrispondono a tutte le coppie $(t, s)$ per cui il robot \c
 Una possibile soluzione della seconda fase di pianificazione è raffigurata in figura \ref{imgdynob3}, dove il percorso in rosso corrisponde alla funzione $\sigma: T \mapsto S$.
 
 La funzione $\Phi : T \mapsto \ca{C}_{free}\times T$ rappresenta quindi la soluzione finale del problema.
-Si noti però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale poi uno bidimensionale, evitando di aumentare la dimensione dello stato.
+Si però che questa soluzione è stata ottenuta risolvendo prima un problema con la dimensione originale poi uno bidimensionale, evitando di aumentare la dimensione dello stato.
 
 \'E necessaria però una considerazione: quando si determina la tempificazione, il percorso è ormai vincolato a quello trovato nella prima fase.
 Così facendo la soluzione complessiva sarà, in generale, sub-ottima.
@@ -652,57 +653,13 @@ Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare
 
 In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
 
-\section{Definizione formale del problema di pianificazione}
+\section{Applicazione del disaccoppiamento temporale}
 
-Una volta introdotti tutti i concetti necessari si può procedere con una definizione formale del problema.
-Facendo ricorso alla sezione \ref{secspecifiche} ed alle nozioni appena introdotte, è possibile formulare il problema di pianificazione in termini di un {\em ottimizzazione} di una funzione costo.
+Di seguito viene delineato l'approccio generale adottato per la pianificazione.
+Tutti i dettagli sull'effettiva realizzazione di questa tecnica vengono lasciati al capitolo successivo.
 
-In particolare, siano dati:
-\begin{enumerate}
-	\item Un mondo $\ca{W} = \bb{R}^2$.
-	\item Un robot \ca{A}, corpo rigido in \ca{W}.
-	\item Un intervallo temporale $T=[0, t_F]$.
-	\item Un \ca{C}-space $\ca{C}=\bb{R}^2 \times \bb{S}^1 \times T$ tale che $q \in \ca{C}, q = (x, y, \theta, t)$.
-	\item Una lista di ostacoli statici $\ca{O}_s = \ca{O}_{s,1} \cup \dots \cup \ca{O}_{s,N}$.
-	\item Una lista di ostacoli dinamici $\ca{O}_d(t) = \ca{O}_{d,1}(t) \cup \dots \cup \ca{O}_{d,M}(t)$.
-	Di ogni ostacolo $\ca{O}_{d, i}$ non sia noto il modello del moto, ma sia disponibile una stima della velocità corrente $v_{d, i}$.
-	\item Uno spazio delle fasi \ca{X} derivato da \ca{C}, con una funzione di proiezione $h:\ca{X}\mapsto\ca{C}$ che associa ad ogni ${\bf x} \in \ca{X}$ la relativa configurazione $q \in \ca{C}$.
-	\item Una regione di collisione $\ca{X}_{obs}$ e $\ca{X}_{free} = \ca{X} \setminus \ca{X}_{obs}$.
-	\item Un sistema di transizione dello stato a tempo discreto: ${\bf x}(k+1) = {\bf x}(k) + f({\bf x}, {\bf u}, k)$, soggetto ad una serie di vincoli $\xi_1({\bf x}, {\bf u}), \dots, \xi_P({\bf x}, {\bf u})$.
-	\item Uno stato iniziale ${\bf x}(0)$.
-	\item Una lista di {\em gate} $\left\{G_1, \dots, G_R\right\}$, $G_i = \left(x_{G_i}, y_{G_i}, \theta_{G_i}\right)$.
-	\item Una stima della posizione della corsia attualmente navigata $L$.
-\end{enumerate}
-Sia poi ${\bf u}(k) = (u_\kappa(k), u_a(k)), k = 1, \dots, K$, la legge di controllo trovata dall'algoritmo.
-Siano $\left\{{\bf x}_1, {\bf x}_2, \dots {\bf x}_K\right\}$ gli stati ottenuti applicando la legge di controllo con la funzione di transizione dello stato; si definisca $Q= \left\{q_1, \dots, q_K \mid q_i = h({\bf x}_i)\right\}$, la serie di stati del sistema.
-
-Allora la legge di controllo ${\bf u}(k)$ deve essere trovata in modo da minimizzare:
-\begin{center}
-\begin{equation}
-\begin{array}{c}
-\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) + \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right) +\right. \left.\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) + \sigma_L\left(\ca{A}(q_i), L\right) \right]+\\\sigma_\kappa\left(u_\kappa \right) + \sigma_a\left(u_a\right)
-\end{array}
-\end{equation}
-\end{center}
-In cui $\sigma$ sono opportune funzioni di costo che apportano i seguenti contributi:
-\begin{description}
-	\item [$\sigma_s$]: penalità per la vicinanza di ostacoli statici. 
-	\item [$\sigma_d$]: funzione che assume un valore infinito in caso di collisione con un ostacolo dinamico.
-	\item [$\sigma_G$]: penalità per la differenza tra la configurazione del robot e quella prevista per l'attraversamento del gate.
-	\item [$\sigma_L$]: penalità per gli stati che escono dalla corsia corrente.
-	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
-	\item [$\sigma_a$]: penalità che valuta il profilo di accelerazione per comfort, rispetto dei limiti di velocità ed altri fattori.
-\end{description}
-
-L'espressione delle varie funzioni di costo verrà esplicitata nel capitolo seguente.
-
-
-
-\section{Approccio alla soluzione}
-
-Di seguito viene presentato l'approccio adottato per la soluzione del problema di pianificazione.
-
-La tecnica utilizzata è quella del disaccoppiamento temporale.
+Lo scopo di questa sezione è mostrare com'è possibile applicare la tecnica del disaccoppiamento temporale al problema in questione.
+%La tecnica utilizzata è quella del disaccoppiamento temporale.
 
 Si partizioni la regione ostacolo nelle due componenti statica e dinamica: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$.
 A questo punto, il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$.
@@ -758,8 +715,8 @@ La nuova regione ostacolo viene definita nel seguente modo:
 E $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
 La seconda fase prevede la ricerca di un percorso continuo $g:[0, 1] \mapsto \ca{Y}_{free}$ privo di collisioni con ostacoli dinamici.
 Questo percorso viene appositamente ricercato affinché sia monot\'ono in $t$, in modo da poterlo esprimere come una funzione $\sigma:T \mapsto S$, da cui si ottiene la funzione finale $\Phi = \tau \circ \sigma$.
-Analogamente a quanto fatto nella prima fase, questo secondo problema può essere risolto tramite la ricerca di una legge di controllo ${u}_a(t) : [0, t_F] \mapsto a$ (per qualche tempo finale $t_F$) che stabilisce, per ogni istante, l'accelerazione desiderata della vettura.
-Anche in questo caso la funzione $u_a$ deve essere scelta in un sottospazio $U_d^a \subset U^a$ opportunamente scelto in modo da avere dimensione finita (e contenuta).
+Analogamente a quanto fatto nella prima fase, questo secondo problema può essere risolto tramite la ricerca di una legge di controllo ${u}_a : [0, t_F] \mapsto a$ (per qualche tempo finale $t_F$) che stabilisce, per ogni istante, l'accelerazione desiderata della vettura.
+Anche in questo caso la funzione $u_a$ deve appartenere ad un sottospazio $U_d^a \subset U^a$ opportunamente scelto in modo da avere dimensione finita (e contenuta).
 Avendo reintegrato il concetto di tempo, quindi di velocità e accelerazione, è necessario considerare nuovamente i vincoli dinamici.
 Il vincolo posto dai limiti di accelerazione e frenata è banalmente soddisfatto richiedendo che la legge di controllo sia $a_{\min} \le u_a(t) \le a_{\max}, \forall t$.
 Accantonando temporaneamente la richiesta che $0 \le v \le v_{\max}$, si concentri l'attenzione sul vincolo $v^2 |u_\kappa| \le a_{c\max}$.
@@ -787,12 +744,61 @@ In conclusione, per soddisfare i vincoli dinamici, è necessario restringere $u_
 \end{equation}
 \end{center}
 
-Tramite il metodo appena esposto è quindi possibile applicare con successo la tecnica del disaccoppiamento temporale a questo problema.
+%Tramite il metodo appena esposto è quindi possibile applicare con successo la tecnica del disaccoppiamento temporale a questo problema.
 
 Da notare che le due fase hanno portato ad ottenere due leggi di controllo $u_\kappa$ e $u_a$, di cui solo la seconda è parametrizzata rispetto al tempo.
 Tuttavia l'equazione \ref{eqspaceontime} può essere usata per cambiare la parametrizzazione della legge $u_\kappa : S \mapsto \kappa$ a $u_\kappa^\prime:T \mapsto \kappa$, con $u_\kappa^\prime(t) = u_\kappa\left(s(t)\right)$.
-%Nel caso in questione, addirittura, la dimensionalità del primo problema viene ridotta grazie ad un opportuna parametrizzazione e all'eliminazione del concetto di velocità.
 
+Si osservi che con l'utilizzo della tecnica del disaccoppiamento, e l'adozione di un opportuna parametrizzazione del sistema, anche la prima fase è stata ridotta alla ricerca di una singola legge di controllo.
+Complessivamente questo approccio limita la dimensionalità del problema, rendendolo potenzialmente trattabile.
+
+\section{Definizione formale del problema di pianificazione}
+
+Una volta introdotti tutti i concetti necessari si può procedere con una definizione formale del problema.
+Facendo ricorso alla sezione \ref{secspecifiche} ed alle nozioni di questo capitolo, è possibile formulare il problema di pianificazione in termini di {\em ottimizzazione} di una funzione costo.
+In particolare, siano dati:
+\begin{enumerate}
+	\item Un mondo $\ca{W} = \bb{R}^2$.
+	\item Un robot \ca{A}, corpo rigido in \ca{W}.
+	\item Un intervallo temporale $T=[0, t_F]$.
+	\item Un \ca{C}-space $\ca{C}=\bb{R}^2 \times \bb{S}^1 \times T$ tale che $q \in \ca{C}, q = (x, y, \theta, t)$.
+	\item Una lista di ostacoli statici $\ca{O}_s = \ca{O}_{s,1} \cup \dots \cup \ca{O}_{s,N}$.
+	\item Una lista di ostacoli dinamici $\ca{O}_d(t) = \ca{O}_{d,1}(t) \cup \dots \cup \ca{O}_{d,M}(t)$.
+	Di ogni ostacolo $\ca{O}_{d, i}$ non sia noto il modello del moto, ma sia disponibile una stima della velocità corrente $v_{d, i}$.
+	\item Uno spazio delle fasi \ca{X} derivato da \ca{C}, con una funzione di proiezione $h:\ca{X}\mapsto\ca{C}$ che associa ad ogni ${\bf x} \in \ca{X}$ la relativa configurazione $q \in \ca{C}$.
+	\item Una regione di collisione $\ca{X}_{obs}$ e $\ca{X}_{free} = \ca{X} \setminus \ca{X}_{obs}$.
+	\item Un sistema di transizione dello stato a tempo discreto: ${\bf x}(k+1) = {\bf x}(k) + f({\bf x}, {\bf u}, k)$, soggetto ad una serie di vincoli $\xi_1({\bf x}, {\bf u}), \dots, \xi_P({\bf x}, {\bf u})$.
+	\item Uno stato iniziale ${\bf x}(0)$.
+	\item Una lista di {\em gate} $\left\{G_1, \dots, G_R\right\}$, $G_i = \left(x_{G_i}, y_{G_i}, \theta_{G_i}\right)$.
+	\item Una stima della posizione della corsia attualmente navigata, $L$.
+\end{enumerate}
+Sia poi ${\bf u}(k) = (u_\kappa(k), u_a(k)), k = 1, \dots, K$, la legge di controllo trovata dall'algoritmo.
+Siano $\left\{{\bf x}_1, {\bf x}_2, \dots {\bf x}_K\right\}$ gli stati ottenuti applicando la legge di controllo alla funzione di transizione dello stato; si definisca $Q= \left\{q_1, \dots, q_K \mid q_i = h({\bf x}_i)\right\}$, la serie di stati del sistema.
+
+Allora la legge di controllo ${\bf u}(k)$ deve essere trovata in modo da minimizzare:
+\begin{center}
+\begin{equation}
+\begin{array}{c}
+\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) + \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right) +\right. \left.\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) +\right.\\\sigma_L\left(\ca{A}(q_i), L\right)+\left.\sum\limits_{j=1}^{P}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_\kappa\left(u_\kappa \right) + \sigma_a\left(u_a\right)
+\end{array}
+\end{equation}
+\end{center}
+In cui $\sigma$ sono opportune funzioni di costo che apportano i seguenti contributi:
+\begin{description}
+	\item [$\sigma_s$]: penalità per la vicinanza di ostacoli statici. 
+	\item [$\sigma_d$]: funzione che assume un valore infinito in caso di collisione con un ostacolo dinamico.
+	\item [$\sigma_G$]: penalità per la differenza tra la configurazione del robot e quella prevista per l'attraversamento del gate, quando questo viene effettivamente attraversato.
+	\item [$\sigma_L$]: penalità per gli stati che escono dalla corsia corrente.
+	\item [$\sigma_{\xi_j}$]: penalità per la violazione del vincolo $\xi_j$.
+	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
+	\item [$\sigma_a$]: penalità che valuta il profilo di accelerazione per comfort, rispetto dei limiti di velocità ed altri fattori.
+\end{description}
+
+%L'espressione delle varie funzioni di costo verrà esplicitata nel capitolo seguente.
+\'E evidente che, pur scegliendo un'espressione semplice per le funzioni di penalità, la soluzione analitica di questo problema di ottimizzazione è un compito pressoché impossibile data la dipendenza di alcuni contributi dalle particolari condizioni d'esecuzione: ostacoli, gate e corsia.
+%Lo scopo del prossimo capitolo è 
+
+Nel prossimo capitolo verrà presentato l'algoritmo sviluppato per la soluzione di questo problema.
 
 
 

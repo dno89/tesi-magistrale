@@ -26,8 +26,8 @@
 \contentsline {section}{\numberline {2.3}Pianificazione con vincoli cinematici e dinamici}{38}{section.2.3}
 \contentsline {section}{\numberline {2.4}Tempo varianza}{40}{section.2.4}
 \contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento temporale}{40}{subsection.2.4.1}
-\contentsline {section}{\numberline {2.5}Definizione formale del problema di pianificazione}{42}{section.2.5}
-\contentsline {section}{\numberline {2.6}Approccio alla soluzione}{43}{section.2.6}
+\contentsline {section}{\numberline {2.5}Applicazione del disaccoppiamento temporale}{42}{section.2.5}
+\contentsline {section}{\numberline {2.6}Definizione formale del problema di pianificazione}{44}{section.2.6}
 \contentsline {chapter}{\numberline {A}Esempio di appendice}{46}{appendix.A}
 \contentsline {chapter}{Ringraziamenti}{47}{appendix*.41}
 \contentsline {chapter}{Bibliografia}{48}{appendix*.41}
