@@ -22,11 +22,28 @@ Un insieme di stati in $\ca{C} = \bb{R}^2 \times \bb{S}^1 \times T$ è quindi un
 Senza perdere generalità, si può ipotizzare che questa traiettoria sia monot\'ona nel tempo (questa è una condizione necessaria per la sua eseguibilità fisica), e quindi descrivibile tramite una curva $\gamma:T\mapsto SE(2)$.
 Allora la curva $\gamma$ rapresenta la {\em traiettoria}, mentre il suo sostegno\cite{BELLONI} è il {\em percorso}.
 
-In riferimento alla sezione \ref{secformaldef}, il problema stato descritto in termini di ottimizzazione di una funzione costo.
-Lo spazio di ricerca dell'ottimizzazione sono i possibili percorsi, generati a partire da profili di curvatura.
-Da questa formulazione è possibile derivare un generico schema di funzionamento per l'algoritmo di pianificazione del percorso.%le componenti necessarie all'algoritmo che deve essere sviluppato.
+In riferimento alla sezione \ref{secformaldef}, il problema è stato descritto in termini di ottimizzazione di una funzione costo.
+Lo spazio di ricerca dell'ottimizzazione sono i possibili percorsi generati a partire da profili di curvatura.
+Da questa formulazione è possibile derivare un generico schema di funzionamento per l'algoritmo di pianificazione del percorso.
+Le componenti necessarie sono:
+\begin{itemize}
+	\item {\em Generatore di percorsi}: componente in grado di generare un percorso tramite la scelta di un profilo di curvatura $u_\kappa \in U^\kappa_d$.
+	\item {\em Valutatore di percorsi}: componente che, dato un percorso, è in grado di attribuirgli un costo dipendente dal valore della funzione da ottimizzare.
+	\item {\em Ottimizzatore}: modulo che realizzi una qualche strategia di ottimizzazione sfruttando i componenti precedenti.
+\end{itemize}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgpathplan}
+	\caption[Pianificazione di percorso]{Schematizzazione del funzionamento della fase di pianificazione di percorso.\label{imgpathplan}}
+\end{figure}
+La figura \ref{imgpathplan} schematizza le relazioni tra questi componenti.
+%Prima di entrare nel dettaglio dei singoli componenti è necessario 
+%Il resto di questa sezione è dedicato all'esplorazione di questi componenti e del loro funzionamento.
+Le sotto-sezioni seguenti entrano nei dettagli richiesti per determinare il funzionamento di questi moduli.
 
-In primo luogo
+\subsection{Rappresentazione del veicolo}
+
+Come già detto nella sezione \ref{subsecgeomrepr}, il robot, nel nostro caso BRAiVE, necessita di una rappresentazione geometrica.
 
 
 

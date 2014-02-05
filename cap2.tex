@@ -3,7 +3,7 @@
 
 In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare il problema di pianificazione.
 Successivamente viene derivato un semplice modello dell'auto, con i relativi vincoli.
-Il capitolo si conclude con la presentazione dell'approccio di soluzione e la definizinoe formale del problema.
+Il capitolo si conclude con la presentazione dell'approccio di soluzione e la definizione formale del problema.
 
 \section{Definizioni importanti}
 
@@ -12,7 +12,7 @@ L'esposizione è volutamente semplificata tralasciando alcuni tecnicismi irrilev
 Tutta la trattazione è presa da \cite{LAVALLE}, riferimento costante per maggiori dettagli.
 
 \subsection{Rappresentazione geometrica}
-
+\label{subsecgeomrepr}
 La formulazione e la soluzione dei problemi di pianificazione presuppone la manipolazione di entità geometriche.
 Diversi approcci esistono per la rappresentazione di queste entità e la loro scelta dipende dalle condizioni specifiche di applicazione.
 Nella maggior parte dei casi le alternative sono due: (a) rappresentazione del contorno e (b) rappresentazione interna.
@@ -124,7 +124,7 @@ In questo caso $q = \left(x_t, y_t\right)$ e $h$ è definita come:
 \end{center}
 
 Usando una rappresentazione del contorno di \ca{A}, ogni punto $(x_i, y_i)$ viene sostituito da $(x_i + x_t, y_i + y_t)$.
-Utilizzando invece la rappresentazione interna, secondo l'equazione \ref{eqhH} la primitiva $h\left(H_i\right)$ diventa:
+Utilizzando invece la rappresentazione interna, secondo l'equazione \eqref{eqhH} la primitiva $h\left(H_i\right)$ diventa:
 \begin{center}
 \begin{equation}
 	h_q\left(H_i\right) = \left\{(x, y)\in \bb{R}^2 \left| f(x - x_t, y - y_t) \le 0\right.\right\}
@@ -285,9 +285,17 @@ In riferimento alla figura \ref{imgcarvehicle}, si introducono le seguenti quant
 	\item $\theta$ è l'orientamento del sistema di riferimento (dell'automobile) rispetto al mondo $\ca{W}$.
 	\item $L$ è il passo della macchina, ovvero la distanza tra i due semiassi.
 	\item $\phi$ è l'angolo di sterzata delle ruote anteriori rispetto all'asse della macchina (con la convenzione che l'angolo indicato in figura \ref{imgcarvehicle} è negativo).
+	\item $v$ è la velocità corrente del veicolo orientata lungo l'asse della vettura.
 	\item $\rho$ è il raggio di curvatura corrente.
 \end{itemize}
-Si noti che il raggio di curvatura può essere trovato dall'intersezione dei due semiassi considerando l'angolo di sterzata.
+Si noti che il raggio di curvatura può essere trovato dall'intersezione dei due semiassi considerando l'angolo di sterzata $\phi$.
+Con una semplice relazione trigonometrica si può stabilire che:
+\begin{center}
+\begin{equation}
+\label{eqrho}
+\rho = L / \tan\phi
+\end{equation}
+\end{center}
 
 L'obbiettivo è di arrivare ad un sistema nella forma:
 \begin{center}
@@ -338,7 +346,7 @@ Ora deve essere derivata un equazione per $\dot{\theta}$.
 Si indichi con $ds$ lo spazio percorso dalla macchina nell'intervallo $\Delta t$ (l'integrale della velocità).
 Come mostrato in figura, $\rho$ è il raggio del cerchio percorso dal centro dell'asse posteriore quando l'angolo di sterzo rimane costante.
 Vale quindi che $ds = d\theta \rho$.
-Da una relazione trigonometrica si ottiene anche che $\rho = L / \tan\phi$, quindi:
+Richiamando l'equazione \eqref{eqrho} quindi:
 \begin{center}
 \begin{equation}
 d\theta = \frac{ds}{L} \tan\phi
@@ -377,9 +385,9 @@ Il sistema diventa:
 \end{equation}
 \end{center}
 
-L'equazione \ref{eqsimplecar} rappresenta il sistema di transizione dello stato per il modello semplice di automobile.
+L'equazione \eqref{eqsimplecar} rappresenta il sistema di transizione dello stato per il modello semplice di automobile.
 Si noti che, come spesso accade in robotica, il sistema è sottoposto a vincoli non-olonomi, ovvero non integrabili.
-Questo significa che il sistema in equazione \ref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$ dove $q=(x, y, \theta)$, non può essere integrato ed espresso come $f(q, u) = 0$.
+Questo significa che il sistema in equazione \eqref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$ dove $q=(x, y, \theta)$, non può essere integrato ed espresso come $f(q, u) = 0$.
 La conseguenza di tutto ciò è che i vincoli restringono solo l'inseme delle velocità che il veicolo può avere, quindi \ca{C} mantiene 3 gradi di libertà ed il sistema è completamente controllabile anche se è sotto-attuato.
 
 Il sistema però non è ancora completo, bisogna infatti determinare $U$: l'insieme dei possibili comandi nella forma $u = (u_v, u_\phi)$.
@@ -395,7 +403,7 @@ Da notare che limitare l'angolo massimo di sterzata significa anche imporre un r
 
 Si introduca il concetto di {\em curvatura del veicolo} $\kappa = 1/\rho$, ovvero il reciproco del raggio di curvatura; il raggio minimo di curvatura implica che ci sia una curvatura massima $\kappa_{\max}$, quindi $|\kappa| < \kappa_{\max}$.
 
-Riprendendo l'equazione \ref{eqf3}, introducendo la curvatura del veicolo si ottiene:
+Riprendendo l'equazione \eqref{eqf3}, introducendo la curvatura del veicolo si ottiene:
 \begin{center}
 \begin{equation}
 \dot{\theta} = \frac{v}{L} \tan\phi = \frac{v}{\rho} = v \kappa
@@ -445,7 +453,7 @@ Per questo motivo l'attenzione sarà limitata principalmente ai vincoli di sicur
 
 A livello dinamico, il principale vincolo legato alla sicurezza del veicolo è quello di affrontare le curve a velocità adeguata.
 Questa limitazione, molto evidente nell'esperienza di guida quotidiana, è legata al comportamento degli pneumatici in curva.
-Tralasciando i dettagli tecnici, esiste una quantità massima di {\em forza centripeta} che gli pneumatici possono sviluppare prima di entrare in regione di ``satuarazione'', ovvero di slittare sull'asfalto \cite{VEHICLEDYN}.
+Tralasciando i dettagli tecnici, esiste una quantità massima di {\em forza centripeta} che gli pneumatici possono sviluppare prima di entrare in regione di ``saturazione'', ovvero di slittare sull'asfalto \cite{VEHICLEDYN}.
 Tramite le equazioni del moto circolare si può scrivere che:
 \begin{center}
 \begin{equation}
@@ -466,7 +474,7 @@ Tramite questa equazione quindi è possibile determinare una curvatura massima d
 Un altro vincolo che può essere integrato è quello sui limiti di accelerazione del veicolo.
 Ovviamente esiste un accelerazione massima che il veicolo può fornire e anche una frenata massima che è in grado di eseguire, ovvero un accelerazione minima.
 Per essere realmente eseguibile, una traiettoria deve rispettare anche questi vincoli.
-L'introduzione di queste limitazioni comporta delle piccole modifiche al modello \ref{eqdubin}: è necessario sostituire la variabile di controllo $u_v$ con una nuova variabile $u_a$, ovvero l'accelerazione del veicolo.
+L'introduzione di queste limitazioni comporta delle piccole modifiche al modello \eqref{eqdubin}: è necessario sostituire la variabile di controllo $u_v$ con una nuova variabile $u_a$, ovvero l'accelerazione del veicolo.
 Per mantenere il modello consistente bisogna aumentare lo stato $q$ a ${\bf x}=(x, y, \theta, v)$, aggiungendo la velocità.
 A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere la velocità:
 \begin{center}
@@ -491,7 +499,7 @@ Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \c
 
 %Infine è possibile inserire ancora un ulteriore vincolo: la massima derivata della curvatura.
 %Questo limite è legato al fatto che l'impianto di sterzo della macchina è un sistema fisico, con una propria dinamica, e quindi non può curvare in modo arbitrariamente veloce.
-%Ne deriva un limite massimo sulla derivata della curvatua: $|\dot{\kappa}| \le \dot{\kappa}_{\max}$.
+%Ne deriva un limite massimo sulla derivata della curvatura: $|\dot{\kappa}| \le \dot{\kappa}_{\max}$.
 %Seguendo la stessa procedura, si definisce la variabile di controllo ausiliaria $u_{\kappa^\prime}$ e si inserisce uno stadio di integrazione nel modello:
 %\begin{center}
 %\begin{equation}
@@ -521,7 +529,7 @@ Complessivamente si ottiene uno spazio delle fasi \ca{X} a 4 dimensioni, con sta
 I tipici problemi di pianificazione ricercano la soluzione come traiettoria {\em nello spazio degli stati} \ca{C}.
 Si tratta del caso più semplice e numerosi algoritmi sono stati sviluppati per affrontarlo \cite{LAVALLE}.
 
-Tuttavia, quando il sistema è soggetto ad una serie di vincolidel tipo $\dot{{\bf x}}(t) = f({\bf x}(t), u(t)) $, non è possibile muoversi arbitrariamente in \ca{C} o nella sua estensione \ca{X}, quindi è necessario trovare approcci alternativi alla soluzione.
+Tuttavia, quando il sistema è soggetto ad una serie di vincoli del tipo $\dot{{\bf x}}(t) = f({\bf x}(t), u(t)) $, non è possibile muoversi arbitrariamente in \ca{C} o nella sua estensione \ca{X}, quindi è necessario trovare approcci alternativi alla soluzione.
 
 Per il caso in cui lo spazio delle configurazioni \ca{C} sia completamente libero da ostacoli ($\ca{C} = \ca{C}_{free}$), sono state sviluppate tecniche di soluzione analitica.
 Un esempio è \cite{DUBINS} che sviluppa analiticamente la soluzione ottima (a lunghezza minima) al problema di pianificazione nel caso del modello semplice di Dubins.
@@ -538,7 +546,7 @@ Trovata quindi un azione di controllo ${\bf u}(t) \in U$, la traiettoria dello s
 In questa forma, anche restringendo l'attenzione alle funzioni di controllo continue, lo spazio $U$ ha dimensione infinita su ciascuna componente.
 Una ricerca esaustiva di $U$ richiede quindi una qualche forma di discretizzazione o campionamento.
 Una scelta tipica, che rende anche il problema trattabile al calcolatore per via numerica, è quella di discretizzare il tempo.
-Fissato un $\Delta t$, moltiplicando entrambi i lati dell'equazione \ref{eqdynsys} per questa quantità si ottiene:
+Fissato un $\Delta t$, moltiplicando entrambi i lati dell'equazione \eqref{eqdynsys} per questa quantità si ottiene:
 \begin{center}
 \begin{equation}
 \left\{\begin{array}{l}
@@ -572,7 +580,7 @@ Anche formulato così, il problema presuppone una ricerca in uno spazio multidim
 Affinché il problema sia praticamente affrontabile, è necessario restringere l'attenzione ad un sottoinsieme $U_d \subset U$ di tutte le possibili azioni di controllo.
 La scelta di $U_d \subset U$ deve avvenire in modo che i campioni ${\bf u}(k) \in U_d, k=1, \dots, N$ possano essere determinati con un numero di gradi di libertà $N_d \ll N$.
 Oltre a rendere la ricerca computazionalmente affrontabile, questa soluzione ha anche il vantaggio di poter imporre la continuità sull'azione di controllo tramite un opportuna scelta delle basi di $U_d$.
-In riferimento al requisitio architetturale \ref{itmrealtime}, mantenere basso il valore $N_d$ è di importanza critica: pur limitando lo spazio dei possibili controlli attuabili, quindi anche l'insieme delle traiettorie eseguibili,una bassa dimensionalità è essenziale per un implementazione real-time.
+In riferimento al requisito architetturale \ref{itmrealtime}, mantenere basso il valore $N_d$ è di importanza critica: pur limitando lo spazio dei possibili controlli attuabili, quindi anche l'insieme delle traiettorie eseguibili,una bassa dimensionalità è essenziale per un implementazione real-time.
 
 %Prima di fornire l'approccio alla soluzione del problema è necessario fare ulteriori considerazioni.
 
@@ -595,7 +603,7 @@ Per il contesto d'applicazione è inoltre necessario fornire una soluzione real-
 Fortunatamente esiste un approccio alternativo ai problemi tempo-varianti che, come si vedrà più avanti, riesce anche a ridurre la complessità relativa ai vincoli dinamici.
 
 L'approccio è quello del {\em disaccoppiamento temporale}.
-Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sottoproblemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
+Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sotto problemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
 
 Nella seguente sezione questo approccio viene formalizzato.
 
@@ -668,7 +676,7 @@ Lo scopo di questa sezione è mostrare com'è possibile applicare la tecnica del
 Si partizioni la regione ostacolo nelle due componenti statica e dinamica: $\ca{O}(t) = \ca{O}_{s} \cup \ca{O}_d(t)$.
 A questo punto, il primo problema consiste nel trovare un percorso in $\ca{C}_{free} = \ca{C} \setminus \ca{O}_s$.
 Da notare che questa fase è del tutto inconsapevole dell'esistenza di un tempo $t$ e di una regione ostacolo dinamica $\ca{O}_d(t)$.
-Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins dell'equazione \ref{eqdubin}.
+Si ignorino momentaneamente anche i vincoli dinamici, tornando al modello di Dubins dell'equazione \eqref{eqdubin}.
 Esaminando le equazioni si vede che compare l'azione di controllo $u_v$, corrispondente alla velocità della vettura.
 Il concetto di velocità presuppone però una nozione di tempo, cosa che invece si cerca di eliminare in questa fase.
 Si consideri allora la versione a tempo di discreto di questo sistema:
@@ -751,7 +759,7 @@ In conclusione, per soddisfare i vincoli dinamici, è necessario restringere $u_
 %Tramite il metodo appena esposto è quindi possibile applicare con successo la tecnica del disaccoppiamento temporale a questo problema.
 
 Da notare che le due fase hanno portato ad ottenere due leggi di controllo $u_\kappa$ e $u_a$, di cui solo la seconda è parametrizzata rispetto al tempo.
-Tuttavia l'equazione \ref{eqspaceontime} può essere usata per cambiare la parametrizzazione della legge $u_\kappa : S \mapsto \kappa$ a $u_\kappa^\prime:T \mapsto \kappa$, con $u_\kappa^\prime(t) = u_\kappa\left(s(t)\right)$.
+Tuttavia l'equazione \eqref{eqspaceontime} può essere usata per cambiare la parametrizzazione della legge $u_\kappa : S \mapsto \kappa$ a $u_\kappa^\prime:T \mapsto \kappa$, con $u_\kappa^\prime(t) = u_\kappa\left(s(t)\right)$.
 
 Si osservi che con l'utilizzo della tecnica del disaccoppiamento, e l'adozione di un opportuna parametrizzazione del sistema, anche la prima fase è stata ridotta alla ricerca di una singola legge di controllo.
 Complessivamente questo approccio limita la dimensionalità del problema, rendendolo potenzialmente trattabile.
