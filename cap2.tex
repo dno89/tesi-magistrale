@@ -1,5 +1,5 @@
 \chapter{Prerequisiti Teorici}
-\label{cap:2}
+\label{cap2}
 
 In questo capitolo verrà fornita una breve introduzione su alcuni concetti di base necessari a formalizzare il problema di pianificazione.
 Successivamente viene derivato un semplice modello dell'auto, con i relativi vincoli.
@@ -223,6 +223,9 @@ Questa distinzione può sembrare una sottigliezza, ma nell'ambito della pianific
 \end{figure}
 
 Complessivamente quindi, dato che ogni parametro può essere scelto in modo indipendente, si ottiene \ca{C}-space = $\bb{R}\times\bb{R}\times\bb{S}^1 = \bb{R}^2\times\bb{S}^1$. \footnote{In realtà quello che si ottiene è una {\em varietà geometrica}, ovvero uno spazio topologico che gode ci certe proprietà interessanti. Tuttavia la trattazione rigorosa è stata evitata in quanto, negli sviluppi seguenti, queste proprietà particolari non verranno sfruttate. Il lettore interessato è invitato a trovare tutti i dettagli sull'affascinante mondo delle varietà geometriche in \cite{LAVALLE}}
+
+Il \ca{C}-space così ottenuto viene detto $SE(2)$, ovvero {\em gruppo Speciale Euclideo} di dimensione 2.
+Questo è il {\em gruppo}, nell'accezione matematica, formato dalle matrici di trasformazione omogenea introdotte nella sezione \ref{subsubsechomo}.
 %TODO aggiungo un'immagine che spieghi SE(2) con una scatole in cui l'altezza è wrapping
 
 \subsection{Ostacoli nello spazio delle configurazioni}
@@ -654,6 +657,7 @@ Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare
 In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
 
 \section{Applicazione del disaccoppiamento temporale}
+\label{secdisaccoppiamento}
 
 Di seguito viene delineato l'approccio generale adottato per la pianificazione.
 Tutti i dettagli sull'effettiva realizzazione di questa tecnica vengono lasciati al capitolo successivo.
@@ -753,7 +757,7 @@ Si osservi che con l'utilizzo della tecnica del disaccoppiamento, e l'adozione d
 Complessivamente questo approccio limita la dimensionalità del problema, rendendolo potenzialmente trattabile.
 
 \section{Definizione formale del problema di pianificazione}
-
+\label{secformaldef}
 Una volta introdotti tutti i concetti necessari si può procedere con una definizione formale del problema.
 Facendo ricorso alla sezione \ref{secspecifiche} ed alle nozioni di questo capitolo, è possibile formulare il problema di pianificazione in termini di {\em ottimizzazione} di una funzione costo.
 In particolare, siano dati:
@@ -799,52 +803,4 @@ In cui $\sigma$ sono opportune funzioni di costo che apportano i seguenti contri
 %Lo scopo del prossimo capitolo è 
 
 Nel prossimo capitolo verrà presentato l'algoritmo sviluppato per la soluzione di questo problema.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

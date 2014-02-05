@@ -1,0 +1,69 @@
+\chapter{Algoritmo sviluppato}
+\label{cap3}
+
+In questo capitolo verrà presentato l'algoritmo sviluppato per la soluzione del problema di pianificazione esposto nella sezione \ref{secformaldef}.
+Come anticipato in \ref{secdisaccoppiamento} l'approccio adottato è quello del disaccoppiamento temporale.
+Questa tecnica prevede la soluzione di due sotto-problemi distinti, di conseguenza l'algoritmo sviluppato è strutturato in due fasi logiche:
+\begin{enumerate}
+	\item Pianificazione del percorso. 
+	\item Pianificazione di accelerazione.
+\end{enumerate}
+Queste due fasi hanno caratteristiche differenti e verranno affrontate in due diverse sezioni di questo capitolo.
+Infine sono affrontati alcuni problemi che riguardano l'algoritmo nel suo complesso, considerato come risultato dell'integrazione delle due fasi.
+%, quindi anche la presentazione dell'al
+
+\section{Pianificazione di percorso}
+
+La prima fase prevista dall'approccio di disaccoppiamento temporale è quella di pianificazione di un percorso.
+In questo contesto, un {\em percorso} è inteso come un insieme di stati $q \in SE(2)$ senza nessuna concezione della {\em velocità} con cui questi stati visitati.
+Il concetto di percorso è quindi totalmente svincolato dall'esistenza di un tempo.
+Al contrario per {\em traiettoria} si intenderà un percorso a cui viene associata una velocità di percorrenza.
+Un insieme di stati in $\ca{C} = \bb{R}^2 \times \bb{S}^1 \times T$ è quindi una traiettoria data la dipendenza esplicita dal tempo.
+Senza perdere generalità, si può ipotizzare che questa traiettoria sia monot\'ona nel tempo (questa è una condizione necessaria per la sua eseguibilità fisica), e quindi descrivibile tramite una curva $\gamma:T\mapsto SE(2)$.
+Allora la curva $\gamma$ rapresenta la {\em traiettoria}, mentre il suo sostegno\cite{BELLONI} è il {\em percorso}.
+
+In riferimento alla sezione \ref{secformaldef}, il problema stato descritto in termini di ottimizzazione di una funzione costo.
+Lo spazio di ricerca dell'ottimizzazione sono i possibili percorsi, generati a partire da profili di curvatura.
+Da questa formulazione è possibile derivare un generico schema di funzionamento per l'algoritmo di pianificazione del percorso.%le componenti necessarie all'algoritmo che deve essere sviluppato.
+
+In primo luogo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
