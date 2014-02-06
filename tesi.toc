@@ -31,6 +31,7 @@
 \contentsline {chapter}{\numberline {3}Algoritmo sviluppato}{46}{chapter.3}
 \contentsline {section}{\numberline {3.1}Pianificazione di percorso}{46}{section.3.1}
 \contentsline {subsection}{\numberline {3.1.1}Rappresentazione del veicolo}{47}{subsection.3.1.1}
+\contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare}{49}{subsection.3.1.2}
 \contentsline {chapter}{\numberline {A}Esempio di appendice}{50}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{51}{appendix*.44}
-\contentsline {chapter}{Bibliografia}{52}{appendix*.44}
+\contentsline {chapter}{Ringraziamenti}{51}{appendix*.45}
+\contentsline {chapter}{Bibliografia}{52}{appendix*.45}

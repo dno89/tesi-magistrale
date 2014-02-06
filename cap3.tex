@@ -41,6 +41,7 @@ La figura \ref{imgpathplan} schematizza le relazioni tra questi componenti.
 %Il resto di questa sezione è dedicato all'esplorazione di questi componenti e del loro funzionamento.
 Le sotto-sezioni seguenti entrano nei dettagli richiesti per determinare il funzionamento di questi moduli.
 
+\FloatBarrier
 \subsection{Rappresentazione del veicolo}
 
 Come già detto nella sezione \ref{subsecgeomrepr} durante il processo di pianificazione, il robot, nel nostro caso BRAiVE, deve subire delle manipolazioni geometriche.
@@ -48,7 +49,7 @@ A questo proposito è necessario disporre di una rappresentazione adeguata, scel
 
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.9\textwidth]{imgbraivebound}
+	\includegraphics[width=0.8\textwidth]{imgbraivebound}
 	\caption{Proiezione della vettura sul piano stradale e la sua approssimazione con un rettangolo.\label{imgbraivebound}}
 \end{figure}
 Considerata la proiezione della macchina sul piano stradale, il contorno della vettura può essere approssimato con buona precisione da un rettangolo (figura \ref{imgbraivebound}).
@@ -58,15 +59,50 @@ La porzioni in cui l'approssimazione introduce il massimo errore è in corrispon
 Si fissi un sistema di riferimento solidale alla macchina nel seguente modo: l'origina posta sul centro del semi asse posteriore, l'asse X vero il cofano dell'auto e l'asse Y determinato con la regola della mano destra (figura \ref{imgbraiverefsys}).
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.9\textwidth]{imgbraiverefsys}
+	\includegraphics[width=0.8\textwidth]{imgbraiverefsys}
 	\caption{Sistema di riferimento solidale al veicolo.\label{imgbraiverefsys}}
 \end{figure}
 Allora è possibile dare una rappresentazinoe del contorno di questo bounding-box tramite i vertici.
-La figura \ref mostra le coordinate dei vertici.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgbraivebbpoints}
+	\caption{Vertici del bounding-box del veicolo.\label{imgbraivebbpoints}}
+\end{figure}
+La figura \ref{imgbraivebbpoints} mostra le coordinate dei vertici.
 Si notiche da questa rappresentazione è possibile derivare anche la rappresentazione interna.
 
+\FloatBarrier
+\subsection{Funzione da minimizzare}
 
+Avendo spezzato la pianificazione in due sotto problemi, anche la funzione da minimizzare deve essere partizionata.
+In particolare in questa fase, in cui non esiste il concetto di tempo, della funzione originale $\Psi$ bisogna considerare solo le porzioni relative agli stati $q \in \ca{C} = SE(2)$ ed al profilo di curvatura $u_\kappa$.
 
+Si può quindi definire una nuova funzione $\Psi_1$:
+\begin{center}
+\begin{equation}
+\begin{array}{c}
+\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) +\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) +\right.\\\sigma_L\left(\ca{A}(q_i), L\right)+\left.\sigma_{\xi_c}\left({\bf u}\right)\right]+\sigma_\kappa\left(u_\kappa \right)
+\end{array}
+\end{equation}
+\end{center}
+in cui sono rimasti i seguenti contributi:
+\begin{description}
+	\item [$\sigma_s$]: penalità per la vicinanza di ostacoli statici. 
+	\item [$\sigma_G$]: penalità per la differenza tra la configurazione del robot e quella prevista per l'attraversamento del gate, quando questo viene effettivamente attraversato.
+	\item [$\sigma_L$]: penalità per gli stati che escono dalla corsia corrente.
+	\item [$\sigma_{\xi_c}$]: penalità per la violazione del vincolo cinematico $\xi_c$.
+	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
+\end{description}
+L'unico vincolo da considerare è quello cinamicto $\xi_c$:
+\begin{center}
+\begin{equation}
+|u_\kappa| \le \kappa_{\max}
+\end{equation}
+\end{center}
+
+\subsection{Valutazione di percorso}
+
+A questo punto è possibile addentrarsi nella progettazione del modulo {\em Valutatore di percorsi}.
 
 
 
