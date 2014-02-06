@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99d (TeX Live 2013/Debian)
+Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+The top-level auxiliary file: tesi.aux
+The style file: abbrv.bst
+Database file #1: public.bib
+Warning--empty publisher in NUMENG
+Warning--empty year in NUMENG
+You've used 31 entries,
+            2594 wiz_defined-function locations,
+            788 strings with 11355 characters,
+and the built_in function-call counts, 13084 in all, are:
+= -- 1111
+> -- 962
+< -- 5
++ -- 395
+- -- 360
+* -- 1085
+:= -- 2265
+add.period$ -- 101
+call.type$ -- 31
+change.case$ -- 280
+chr.to.int$ -- 0
+cite$ -- 33
+duplicate$ -- 396
+empty$ -- 835
+format.name$ -- 360
+if$ -- 2591
+int.to.chr$ -- 0
+int.to.str$ -- 31
+missing$ -- 30
+newline$ -- 161
+num.names$ -- 62
+pop$ -- 292
+preamble$ -- 1
+purify$ -- 242
+quote$ -- 0
+skip$ -- 267
+stack$ -- 0
+substring$ -- 507
+swap$ -- 112
+text.length$ -- 5
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 112
+warning$ -- 2
+while$ -- 84
+width$ -- 33
+write$ -- 333
+(There were 2 warnings)

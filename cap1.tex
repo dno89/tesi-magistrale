@@ -260,7 +260,11 @@ A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche
 		Ne consegue che il tempo massimo d'esecuzione deve essere inferiore a 140 ms. \label{itmrealtime}
 \end{enumerate}
 
-In relazione al requisito architetturale \ref{itmrealtime}, il valore %TODO
+Per quanto riguarda il requisito architetturale \ref{itmrealtime}, il periodo di 140ms è stato scelto per diverse ragioni.
+In primo luogo questo valore è un multiplo intero del periodo con cui il sistema ``X-by-wire'' accetta i comandi di input: 7ms.
+Inoltre questo periodo è delimitato dal basso anche dal tempo di latenza del sistema di percezione: non ha senso ripianificare in assenza di nuovi dati sensoriali.
+Infine la durata deve essere ragionevole per riuscire a completare un ciclo di pianificazione: operazione che, come si avrà modo di intuire nei prossimi capitoli, ha intense richieste computazionali.
+%Inoltre il periodo deve essere scelto in modo da consentire il completamento di un 
 
 %\'E da notare che non tutte le situazioni di guida sono gestite dal pianificatore.
 Le scelte che sono state fatte hanno portato alla decisione di non gestire tutte le possibili situazioni di guida.

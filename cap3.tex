@@ -3,9 +3,9 @@
 
 In questo capitolo verrà presentato l'algoritmo sviluppato per la soluzione del problema di pianificazione esposto nella sezione \ref{secformaldef}.
 Come anticipato in \ref{secdisaccoppiamento} l'approccio adottato è quello del disaccoppiamento temporale.
-Questa tecnica prevede la soluzione di due sotto-problemi distinti, di conseguenza l'algoritmo sviluppato è strutturato in due fasi logiche:
+Questa tecnica prevede la soluzione di due sotto-problemi distinti; di conseguenza l'algoritmo sviluppato è strutturato in due fasi logiche:
 \begin{enumerate}
-	\item Pianificazione del percorso. 
+	\item Pianificazione di percorso. 
 	\item Pianificazione di accelerazione.
 \end{enumerate}
 Queste due fasi hanno caratteristiche differenti e verranno affrontate in due diverse sezioni di questo capitolo.
@@ -14,8 +14,8 @@ Infine sono affrontati alcuni problemi che riguardano l'algoritmo nel suo comple
 
 \section{Pianificazione di percorso}
 
-La prima fase prevista dall'approccio di disaccoppiamento temporale è quella di pianificazione di un percorso.
-In questo contesto, un {\em percorso} è inteso come un insieme di stati $q \in SE(2)$ senza nessuna concezione della {\em velocità} con cui questi stati visitati.
+La prima fase prevista dall'approccio del disaccoppiamento temporale è quella di pianificazione di un percorso.
+In questo contesto, un {\em percorso} è inteso come un insieme di stati $q \in SE(2)$ senza nessuna concezione della {\em velocità} con cui questi stati sono visitati.
 Il concetto di percorso è quindi totalmente svincolato dall'esistenza di un tempo.
 Al contrario per {\em traiettoria} si intenderà un percorso a cui viene associata una velocità di percorrenza.
 Un insieme di stati in $\ca{C} = \bb{R}^2 \times \bb{S}^1 \times T$ è quindi una traiettoria data la dipendenza esplicita dal tempo.
@@ -43,8 +43,27 @@ Le sotto-sezioni seguenti entrano nei dettagli richiesti per determinare il funz
 
 \subsection{Rappresentazione del veicolo}
 
-Come già detto nella sezione \ref{subsecgeomrepr}, il robot, nel nostro caso BRAiVE, necessita di una rappresentazione geometrica.
+Come già detto nella sezione \ref{subsecgeomrepr} durante il processo di pianificazione, il robot, nel nostro caso BRAiVE, deve subire delle manipolazioni geometriche.
+A questo proposito è necessario disporre di una rappresentazione adeguata, scelta tra quelle presentate in \ref{subsecgeomrepr}.
 
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.9\textwidth]{imgbraivebound}
+	\caption{Proiezione della vettura sul piano stradale e la sua approssimazione con un rettangolo.\label{imgbraivebound}}
+\end{figure}
+Considerata la proiezione della macchina sul piano stradale, il contorno della vettura può essere approssimato con buona precisione da un rettangolo (figura \ref{imgbraivebound}).
+La vettura risulta {\em inscritta} nel bounding-box così ottenuto; si può quindi concludere che se il bounding-box è privo di collisioni, anche il robot lo sarà.
+La porzioni in cui l'approssimazione introduce il massimo errore è in corrispondenza degli spigoli frontali e posteriori; tuttavia questo non è fonte di preoccupazione in quanto l'unico effettò sarà quello di mantenere una {\em clearance} (ovvero una distanza dagli ostacoli) maggiore.
+
+Si fissi un sistema di riferimento solidale alla macchina nel seguente modo: l'origina posta sul centro del semi asse posteriore, l'asse X vero il cofano dell'auto e l'asse Y determinato con la regola della mano destra (figura \ref{imgbraiverefsys}).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.9\textwidth]{imgbraiverefsys}
+	\caption{Sistema di riferimento solidale al veicolo.\label{imgbraiverefsys}}
+\end{figure}
+Allora è possibile dare una rappresentazinoe del contorno di questo bounding-box tramite i vertici.
+La figura \ref mostra le coordinate dei vertici.
+Si notiche da questa rappresentazione è possibile derivare anche la rappresentazione interna.
 
 
 
