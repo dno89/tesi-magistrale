@@ -105,14 +105,40 @@ L'unico vincolo da considerare è quello cinamicto $\xi_c$:
 A questo punto è possibile addentrarsi nella progettazione del modulo {\em Valutatore di percorsi}.
 
 Lo scopo di questo componente è quello di assegnare un valore scalare, $\zeta \in \bb{R}^+\cup \{0\}$, ad ogni percorso $p$, in modo che questo valore rappresenti un costo (quindi una penalità) associata alla sua esecuzione.
-Affinché questo valore possa essere usato per la minimizzazione, è necessario che $\zeta$ dipenda dal valore assunto da $\Psi_1$ su $p$.
+Affinché questo valore possa essere usato per la minimizzazione, $\zeta$ deve dipendere dal valore assunto da $\Psi_1$ su $p$.
 
 \'E necessario trovare una strategia per determinare la funzione $\Psi$ in modo semplice e computazionalmente efficiente.
-L'efficienza della valutazione è di importanza fondamentale per un'implementazione veloce in quanto, questa fase costituisce, assieme alla generazione del percorso, l'operazione principale effettuata durante l'ottimizzazione.
+L'efficienza della valutazione è di importanza fondamentale per un'implementazione veloce in quanto questa fase costituisce, assieme alla generazione del percorso, l'operazione principale effettuata durante l'ottimizzazione.
 
 Per semplificare questo processo si faccia la seguente assunzione: i percorsi generati non violano il vincolo $\xi_c$ legato alla massima curvatura $\kappa_{\max}$.
 Questa ipotesi semplificativa alleggerisce la valutazione del costo di un percorso e ne migliora l'efficienza.
-L'assunzione è giustificabile in quanto la garanzia di non violazione di $\xi_c$ può essere fatta, in modo molto semplice ed efficiente, restringendo la ricerca a $\overline{U}_d^\kappa$, equazione \eqref{equdkline}, durante la fase di generazione dei percorsi.
+L'assunzione è giustificabile in quanto la garanzia di non violazione di $\xi_c$ può essere fatta, in modo molto semplice ed efficiente, restringendo la ricerca a $\overline{U}_d^\kappa$ durante la fase di generazione dei percorsi, equazione \eqref{equdkline}.
+
+Si analizzino i rimanenti termini.
+
+La funzione $\sigma_s$ tiene conto della distanza di $\ca{A}(q_k)$ da $\ca{O}_i$ $\forall k, i$.
+Una realizzazione analitica richiede di definire la distanza tra i due insiemi.
+In riferimento a \cite{LAVALLE}, la distanza tra due insiemi chiusi $A$ e $B$ può essere definita come:
+\begin{center}
+\begin{equation}
+\rho(A, B) = \min\limits_{a\in A}\left\{\min\limits_{b\in B}\left\{||a - b||\right\}\right\}
+\end{equation}
+\end{center}
+Questo problema può essere risolto in un algoritmo di complessità $O(n+m)$, dove $n$ e $m$ sono il numero di vertici dei due insiemi \cite{SETDIST}.
+Il problema è che questa operazione deve essere ripetuta $K N$ volte, dove $K$ è il numero di stati e $N$ il numero di ostacoli; mentre $K$ è un valore noto, sul valore di $N$ non si ha alcun controllo.
+Tipicamente il valore di $K$ è anche piuttosto elevato, quindi il tempo d'esecuzione cresce rapidamente con $N$.
+Dal punto di vista di un esecuzione real-time, però, l'aspetto più critico è che il tempo d'esecuzione, dipendendo da $N$, non è predicibile.
+Complessivamente quindi una realizzazione analitica pone delle criticità rilevanti.
+
+Le funzioni $\sigma_G$ e $\sigma_L$ attribuiscono una penalità in funzione, rispettivamente, dell'attraversamento dei gate e della posizione rispetto alla corsia.
+Come già anticipato, i gate sono dei {\em checkpoint} definiti da: posizione, orientamento, larghezza e velocità consigliata.
+La corsia, d'altra parte, rappresenta la porzione di strada in cui l'auto sta correntemente guidando.
+Ragionando sulla geometria della corsia, ci sono diverse opzioni per rappresentarla.
+La prima, e più intuitiva, è quella di descriverla tramite le linee che la delimitano.
+Un alternativa può essere quella di rappresentare il {\em centro corsia}, associando ad esso un'informazione sulla sua larghezza.
+A questo punto si può notare la somiglianza tra la seconda rappresentazione e quella prevista per i gate.
+Questa somiglianza porta alla seguente osservazione: nel caso in cui la lista di gate venga scelta sufficientemente fitta, ovvero la distanza tra i gate sia sufficientemente bassa, e la loro larghezza determinata opportunamente, l'informazione sulla corsia diventa ridondante.
+
 
 
 

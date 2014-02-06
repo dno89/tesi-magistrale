@@ -182,6 +182,12 @@ S.~Thrun, M.~Montemerlo, H.~Dahlkamp, D.~Stavens, A.~Aron, J.~Diebel, P.~Fong,
 \newblock {\em Journal of Field Robotics\/}, 2006.
 \newblock accepted for publication.
 
+\bibitem{SETDIST}
+G.~T. Toussaint e B.~K. Bhattacharya.
+\newblock Optimal algorithms for computing the minimum distance between two
+  finite planar sets.
+\newblock In {\em Pattern Recognition Letters\/}, pp. 79--82. 1981.
+
 \bibitem{BOSSENTRY}
 C.~Urmson, J.~Anhalt, H.~Bae, J.~A.~D. Bagnell, C.~R. {Baker }, R.~E. Bittner,
   T.~Brown, M.~N. Clark, M.~Darms, D.~Demitrish, J.~M. Dolan, D.~Duggins,
