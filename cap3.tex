@@ -104,6 +104,16 @@ L'unico vincolo da considerare è quello cinamicto $\xi_c$:
 
 A questo punto è possibile addentrarsi nella progettazione del modulo {\em Valutatore di percorsi}.
 
+Lo scopo di questo componente è quello di assegnare un valore scalare, $\zeta \in \bb{R}^+\cup \{0\}$, ad ogni percorso $p$, in modo che questo valore rappresenti un costo (quindi una penalità) associata alla sua esecuzione.
+Affinché questo valore possa essere usato per la minimizzazione, è necessario che $\zeta$ dipenda dal valore assunto da $\Psi_1$ su $p$.
+
+\'E necessario trovare una strategia per determinare la funzione $\Psi$ in modo semplice e computazionalmente efficiente.
+L'efficienza della valutazione è di importanza fondamentale per un'implementazione veloce in quanto, questa fase costituisce, assieme alla generazione del percorso, l'operazione principale effettuata durante l'ottimizzazione.
+
+Per semplificare questo processo si faccia la seguente assunzione: i percorsi generati non violano il vincolo $\xi_c$ legato alla massima curvatura $\kappa_{\max}$.
+Questa ipotesi semplificativa alleggerisce la valutazione del costo di un percorso e ne migliora l'efficienza.
+L'assunzione è giustificabile in quanto la garanzia di non violazione di $\xi_c$ può essere fatta, in modo molto semplice ed efficiente, restringendo la ricerca a $\overline{U}_d^\kappa$, equazione \eqref{equdkline}, durante la fase di generazione dei percorsi.
+
 
 
 
