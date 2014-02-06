@@ -116,7 +116,19 @@ L'assunzione è giustificabile in quanto la garanzia di non violazione di $\xi_c
 
 Si analizzino i rimanenti termini.
 
-La funzione $\sigma_s$ tiene conto della distanza di $\ca{A}(q_k)$ da $\ca{O}_i$ $\forall k, i$.
+La funzione $\sigma_\kappa$ ha il compito di favorire traiettorie le traiettorie dolci e minimizzare le oscillazioni.
+Questo può essere fatto semplicemente attribuendo un peso proporzionale al valore assoluto della curvatura su tutti i punti.
+Quindi l'espressione per $\sigma_\kappa$ può essere:
+\begin{center}
+\begin{equation}
+\sigma_\kappa(u_\kappa) = \eta_\kappa \sum\limits_{k = 0}^{K}|u_\kappa(k)|
+\end{equation}
+\end{center}
+dove $\eta_\kappa$ è una costante numerica.
+Questa costante deve essere scelta in modo da evitare che il requisito di avere una traiettoria dolce, forzi il veicolo a passare troppo vicino agli ostacoli.
+Quindi il suo valore deve essere determinato in base ai valori numerici delle altre componenti di $\Psi_1$.
+
+Il termine $\sigma_s$ tiene conto della distanza di $\ca{A}(q_k)$ da $\ca{O}_i$ $\forall k, i$.
 Una realizzazione analitica richiede di definire la distanza tra i due insiemi.
 In riferimento a \cite{LAVALLE}, la distanza tra due insiemi chiusi $A$ e $B$ può essere definita come:
 \begin{center}
@@ -138,6 +150,62 @@ La prima, e più intuitiva, è quella di descriverla tramite le linee che la del
 Un alternativa può essere quella di rappresentare il {\em centro corsia}, associando ad esso un'informazione sulla sua larghezza.
 A questo punto si può notare la somiglianza tra la seconda rappresentazione e quella prevista per i gate.
 Questa somiglianza porta alla seguente osservazione: nel caso in cui la lista di gate venga scelta sufficientemente fitta, ovvero la distanza tra i gate sia sufficientemente bassa, e la loro larghezza determinata opportunamente, l'informazione sulla corsia diventa ridondante.
+Posizionando i gate lungo il centro della corsia da navigare e scegliendo la loro larghezza pari a quella della corsia stessa, è possibile definire un corridoio congiungendo opportunamente gli estremi dei gate.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgroad}
+	\caption{Approssimazione della corsia con i gate.\label{imgroad}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.25\textwidth]{imgroadgates}
+	\caption{Corridoio definito dalla lista di gate.\label{imgroadgates}}
+\end{figure}
+La figura \ref{imgroad} mostra una esempio di disposizione di gate lungo la corsia.
+Da questa lista può essere definito un corridoio, figura \ref{imgroadgates}, che approssima la corsia.
+La precisione dell'approssimazione è arbitraria in quanto è sempre possibile migliorarla aumentando il numero di gate.
+Facendo quindi l'ipotesi di scegliere in modo opportuno i gate, è possibile scartare la funzione $\sigma_L$ e integrare il suo contributo in $\sigma_G$.
+
+Tuttavia non è stato ancora affrontato il problema di come valutare praticamente le funzioni $\sigma_G$ e $\sigma_s$.
+
+Esiste una soluzione che permette di risolvere, in modo efficiente, il problema della valutazione di $\sigma_G$ e $\sigma_s$ contemporaneamente: la {\em mappa di potenziale}.
+Per {\em mappa di potenziale} si intende un'immagine a toni di grigio, quella che nella sezione \ref{subsubsecbitmap} è stata chiamata griglia di occupazione, in cui ogni elemento, corrispondente ad una cella nel mondo, assume un valore scalare.
+Questa mappa viene quindi ottenuta discretizzando un'area circostante il veicolo in una griglia di caselle aventi dimensione fissata; ad ogni casella viene poi assegnato un valore di {\em potenziale}.
+Il nome deriva dall'analogia con i campi di potenziale utilizzati in fisica: un alto valore indica una casella con un alto costo di attraversamento quindi, durante il processo di ottimizzazione, l'alto potenziale ha l'effetto di respingere le traiettorie che convergeranno sulle zone a basso potenziale.
+
+Intuitivamente è possibile codificare le informazioni su ostacoli e gate nella seguente maniera.
+Le caselle occupate da ostacoli avranno un potenziale molto elevato, che andrà via via sfumando allontanandosi da queste; in questo modo si ottiene l'effetto di respingere le traiettorie dagli ostacoli.
+
+I gate, per contro, forniscono la componente attrattiva del potenziale.
+Prendendo come riferimento il corridoio costruito congiungendo gli estremi dei gate, si può definire un potenziale attrattivo con valore minimo al centro del corridoio e che salga dolcemente avvicinandosi ai bordi.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.2\textwidth}
+	     \includegraphics[width=\textwidth]{imggatepot}
+	     \caption{\label{imggatepot}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.4\textwidth}
+		\includegraphics[width=\textwidth]{imgobpot}
+		\caption{\label{imgobpot}}
+	\end{subfigure}
+	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
+\end{figure}
+La figura \ref{imggatepot} mostra un possibile esempio di potenziale interno ai gate con la convenzione che le zone scure corrispondono a potenziale basso e quelle chiare a potenziale alto.
+In figura \ref{imgobpot} si vede invece il potenziale generato da un ostacolo ellittico seguendo la stessa convenzione.
+
+Accumulando il potenziale lungo tutto il percorso si ottiene il valore combinato di $\sigma_s$ e $\sigma_G$ per tutti gli stati.
+
+Nelle prossime sezioni verranno esposti i dettagli relativi all'utilizzo della mappa di potenziale.
+
+\FloatBarrier
+\subsubsection{Creazione della mappa}
+%TODO: due mappe distinte, distance transformation
+
+\FloatBarrier
+\subsubsection{Accumulazione del potenziale}
+%TODO: campionamento del bordo del veicolo.
+%TODO: bound sul passo di accumulazione per non perdere collisioni.
+%TODO: real-time
 
 
 

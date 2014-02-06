@@ -33,6 +33,8 @@
 \contentsline {subsection}{\numberline {3.1.1}Rappresentazione del veicolo}{47}{subsection.3.1.1}
 \contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare}{49}{subsection.3.1.2}
 \contentsline {subsection}{\numberline {3.1.3}Valutazione di percorso}{50}{subsection.3.1.3}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{51}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{52}{appendix*.45}
-\contentsline {chapter}{Bibliografia}{53}{appendix*.45}
+\contentsline {subsubsection}{Creazione della mappa}{53}{section*.48}
+\contentsline {subsubsection}{Accumulazione del potenziale}{53}{section*.49}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{54}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{55}{appendix*.50}
+\contentsline {chapter}{Bibliografia}{56}{appendix*.50}
