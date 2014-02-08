@@ -200,6 +200,30 @@ Nelle prossime sezioni verranno esposti i dettagli relativi all'utilizzo della m
 \FloatBarrier
 \subsubsection{Creazione della mappa}
 %TODO: due mappe distinte, distance transformation
+In questa sezione si affronterà il problema della costruzione efficiente della mappa di potenziale.
+Riassumendo, questa mappa deve contenere i contributi repulsivi degli ostacoli e quelli attrattivi dei gate.
+Si desidera inoltre che il potenziale sia elevato sugli ostacoli e diminuisca gradualmente, con una funzione arbitraria, allontanandosi dai loro bordi.
+La stessa cosa deve essere vera per il potenziale attrattivo dei gate.
+Quest'ultimo requisito, apparentemente innocuo, è la maggiore fonte di complessità relativa alla costruzione della mappa.
+Per ottenere un potenziale ``sfumato'' è infatti necessario determinare in qualche modo la distanza di ogni punto della mappa dalla regione ostacolo e dai gate.
+
+La soluzione di questo problema avviene tramite la creazione di due mappe distinte, una per gli ostacoli ed una per i gate, che verranno successivamente fuse.
+Si consideri la mappa di potenziale relativa agli ostacoli.
+Per ottenere la mappa finale, vengono effettuati i seguenti passaggi:
+\begin{enumerate}
+	\item Creazione di una mappa binaria contenente gli ostacoli.
+	\item Applicazione della {\em Distance Transformation} (DT).
+	\item Trasformazione tramite {\em Look-up table} (LUT).
+\end{enumerate}
+
+Il primo passo è quello di creare una mappa binaria in cui ogni casella può essere o non essere occupata da ostacoli, quindi propriamente la {\em bitmap} della sezione \ref{subsubsecbitmap}.
+Si parta quindi da un immagine di $m\times n$ pixel uniformemente inizializzata a `0'.
+Ogni pixel corrisponde ad una casella di dimensione nota nel mondo.
+Gli ostacoli, espressi come lista di punti $\left\{(x_i, y_i) \in \ca{W}\right\}$, devono essere {\em disegnati} sulla mappa in modo tale che le caselle corrispondenti alla loro posizione nel mondo risultino occupate (valore `1').
+Questa operazione è ricorrente nella computer grafica ed esistono diverse tecniche per effetturala in modo estremamente efficiente.
+
+
+
 
 \FloatBarrier
 \subsubsection{Accumulazione del potenziale}
