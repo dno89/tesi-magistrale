@@ -1,5 +1,11 @@
 \begin{thebibliography}{10}
 
+\bibitem{RTR}
+T.~Akenine-M\"{o}ller, E.~Haines e N.~Hoffman.
+\newblock {\em Real-Time Rendering 3rd Edition\/}.
+\newblock A. K. Peters, Ltd., Natick, MA, USA, 2008.
+\newblock ISBN 987-1-56881-424-7.
+
 \bibitem{BELLONI}
 M.~Belloni e L.~Lorenzi.
 \newblock {\em Calcolo differenziale ed integrale per funzioni di pi{\`u}
@@ -20,6 +26,13 @@ M.~Bertozzi, L.~Bombini, A.~Broggi, M.~Buzzoni, E.~Cardarelli, S.~Cattani,
 J.~Bloomenthal e J.~Rokne.
 \newblock Homogeneous coordinates.
 \newblock Department of Computer Science, The University of Calgary.
+
+\bibitem{TOPOLOGY}
+N.~Bourbaki, H.~Eggleston e S.~Madan.
+\newblock {\em Topological vector spaces\/}.
+\newblock No. v. 1 in {\'E}l{\'e}ments de math{\'e}matique. Springer-Verlag,
+  1987.
+\newblock ISBN 9783540136279.
 
 \bibitem{BRAIVE}
 A.~Broggi, M.~Buzzoni, S.~Debattisti, P.~Grisleri, M.~C. Laghi, P.~Medici e
@@ -127,6 +140,11 @@ M.~Likhachev, D.~{Ferguson }, G.~Gordon, A.~T. Stentz e S.~Thrun.
 \newblock Anytime dynamic a*: An anytime, replanning algorithm.
 \newblock In {\em Proceedings of the International Conference on Automated
   Planning and Scheduling (ICAPS)\/}. June~2005.
+
+\bibitem{DISTTRANS}
+A.~Meijster, J.~B. T.~M. Roerdink e W.~H. Hesselink.
+\newblock A general algorithm for computing distance transforms in linear time,
+  2000.
 
 \bibitem{FRENET}
 S.~Michael.

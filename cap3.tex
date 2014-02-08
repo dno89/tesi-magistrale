@@ -220,8 +220,70 @@ Il primo passo è quello di creare una mappa binaria in cui ogni casella può es
 Si parta quindi da un immagine di $m\times n$ pixel uniformemente inizializzata a `0'.
 Ogni pixel corrisponde ad una casella di dimensione nota nel mondo.
 Gli ostacoli, espressi come lista di punti $\left\{(x_i, y_i) \in \ca{W}\right\}$, devono essere {\em disegnati} sulla mappa in modo tale che le caselle corrispondenti alla loro posizione nel mondo risultino occupate (valore `1').
-Questa operazione è ricorrente nella computer grafica ed esistono diverse tecniche per effetturala in modo estremamente efficiente.
+Questa operazione è assimilabile al {\em rendering} di un poligono ed è estremamente ricorrente nella computer grafica; esistono diverse tecniche per effetturala in modo estremamente efficiente \cite{RTR}.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=0.5\textwidth]{imgobingrid}
+	     \caption{\label{imgobingrid}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=0.5\textwidth]{imgobrendered}
+		\caption{\label{imgobrendered}}
+	\end{subfigure}
+	\caption{Esempio di rendering di un poligono sulla mappa.\label{imgobrendering}}
+\end{figure}
+L'immagine \ref{imgobrendering} mostra un possibile esempio di {\em rendering} di un poligono sulla mappa (figura \ref{imgobingrid}) e la relativa {\em bitmap} (figura \ref{imgobrendered}).
 
+Ottenuta la {\em bitmap} di occupazione viene applicata la {\em Distance Transformation} (DT).
+Fissata una regione di contorno $\ca{B} = \left\{(u_{b_1}, v_{b_1}), \dots, (u_{b_l}, v_{b_l})\right\}$, formata da tutte le caselle occupate, la DT attribuisce un valore a tutte le rimanenti celle pari alla minima distanza tra la cella e la regione \ca{B}.
+\'E possibile implementare la DT in modo efficiente tramite un algoritmo che ha complessità lineare nel numero di pixel dell'immagine , $\ca{O}(nm)$, come proposto in \cite{DISTTRANS}.
+Per ragioni di efficienza computazionale, la DT viene eseguita adottando come metrica la ``distanza Manhattan''.
+Usando questa metrica la distanza tra due punti $p_1=(x_1, y_1)$ e $p_2=(x_2, y_2)$ è definita come $L_1(p_1, p_2) = \left|x_1-x_2\right| + \left|y_1-y_2\right|$, risparmiando alcune operazioni rispetto alla distanza Euclidea, che è definita come $L_2(p_1, p_2)=\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$ \cite{TOPOLOGY}.
+Il risultato finale è quindi un'immagine a valori interi in cui ogni pixel, non occupato da ostacoli, assume un valore pari alla sua distanza dall'ostacolo più vicino.
+La figura \ref{imgobdt} mostra questo risultato nel caso d'esempio.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgobdt}
+	\caption{Risultato della {\em Distance Transformation} con metrica Manhattan.\label{imgobdt}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgmultiobdt}
+	\caption{Risultato della {\em Distance Transformation} nel caso di ostacoli multiplo.\label{imgmultiobdt}}
+\end{figure}
+L'immagine \ref{imgmultiobdt} presenta invece il risultato nel caso di regioni ostacolo multiple.
+
+L'immagine così ottenuta non può essere utilizzata direttamente, ma deve subire un ultima trasformazione.
+Si supponga di avere una funzione $\gamma_\ca{O}$ che descriva l'andamento del potenziale in funzione della distanza dagli ostacoli.
+Una possibile scelta potrebbe essere quella di utilizzare una Gaussiana a media nulla.
+Campionando questa funzione in corrispondenza di valori interi (1, 2, etc.), è possibile sostituire il valore ottenuto dalla DT con il corrispondente campione della funzione.
+Associando al valore di $\gamma_\ca{O}$ un colore nella scala di grigio è possibile visualizzare il risultato in figura \ref{imgfinalmap}.
+La convenzione seguita è sempre quella di associare il bianco al potenziale più alto ed il nero a quello più basso (in contrasto con le immagini precedenti in cui in nero venivano indicati gli ostacoli).
+%\begin{figure}[h]
+%	\centering
+%	\begin{subfigure}[b]{0.50\textwidth}
+%	     \includegraphics[width=0.5\textwidth]{imgsampledgaussian}
+%	     \caption{\label{imgsampledgaussian}}
+%	\end{subfigure}
+%	\begin{subfigure}[b]{0.45\textwidth}
+%		\includegraphics[width=0.5\textwidth]{imgfinalmap}
+%		\caption{\label{imgfinalmap}}
+%	\end{subfigure}
+%	\caption{La funzione $\gamma_\ca{O}$ campionata (a) e la mappa di potenziale risultante (b).\label{}}
+%\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgfinalmap}
+	\caption{La mappa di potenziale risultante dalla trasformazione tramite LUT.\label{imgfinalmap}}
+\end{figure}
+Questa operazione di sostituzione può essere eseguita tramite una {\em Look-up table} (LUT), ovvero una tabella, costruita offline, che mappa ogni valore della DT con il relativo campione di $\gamma_\ca{O}$.
+
+L'immagine così ottenuta è il prodotto finale, ovvero la mappa di potenziale vera e propria associata agli ostacoli statici.
+
+La mappa relativa ai gate può essere ottenuta esattamente nello stesso modo con qualche piccolo accorgimento.
+
+%L'ultimo passaggio per la costruzione è la trasformazione tramite una {\em Look-up table}.
 
 
 

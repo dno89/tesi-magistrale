@@ -34,7 +34,7 @@
 \contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare}{49}{subsection.3.1.2}
 \contentsline {subsection}{\numberline {3.1.3}Valutazione di percorso}{50}{subsection.3.1.3}
 \contentsline {subsubsection}{Creazione della mappa}{53}{section*.48}
-\contentsline {subsubsection}{Accumulazione del potenziale}{53}{section*.49}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{54}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{55}{appendix*.50}
-\contentsline {chapter}{Bibliografia}{56}{appendix*.50}
+\contentsline {subsubsection}{Accumulazione del potenziale}{55}{section*.53}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{56}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{57}{appendix*.54}
+\contentsline {chapter}{Bibliografia}{58}{appendix*.54}

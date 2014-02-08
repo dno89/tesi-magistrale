@@ -38,4 +38,8 @@
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Approssimazione della corsia con i gate.\relax }}{51}{figure.caption.45}
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Corridoio definito dalla lista di gate.\relax }}{52}{figure.caption.46}
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.\relax }}{53}{figure.caption.47}
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Esempio di rendering di un poligono sulla mappa.\relax }}{54}{figure.caption.49}
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Risultato della {\em Distance Transformation} con metrica Manhattan.\relax }}{54}{figure.caption.50}
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Risultato della {\em Distance Transformation} nel caso di ostacoli multiplo.\relax }}{55}{figure.caption.51}
+\contentsline {figure}{\numberline {3.11}{\ignorespaces La mappa di potenziale risultante dalla trasformazione tramite LUT.\relax }}{55}{figure.caption.52}
 \addvspace {10\p@ }
