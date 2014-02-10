@@ -199,6 +199,7 @@ Nelle prossime sezioni verranno esposti i dettagli relativi all'utilizzo della m
 
 \FloatBarrier
 \subsubsection{Creazione della mappa}
+\label{subsubsec:creazionemappa}
 %TODO: due mappe distinte, distance transformation
 In questa sezione si affronterà il problema della costruzione efficiente della mappa di potenziale.
 Riassumendo, questa mappa deve contenere i contributi repulsivi degli ostacoli e quelli attrattivi dei gate.
@@ -221,6 +222,7 @@ Si parte quindi da un immagine di $m\times n$ pixel uniformemente inizializzata 
 Ogni pixel corrisponde ad una casella di dimensione nota nel mondo.
 Gli ostacoli, espressi come lista di punti $\left\{(x_i, y_i) \in \ca{W}\right\}$, devono essere {\em disegnati} sulla mappa in modo tale che le caselle corrispondenti alla loro posizione nel mondo risultino occupate (valore `1').
 Questa operazione è assimilabile al {\em rendering} di un poligono ed è estremamente ricorrente nella computer grafica; esistono diverse tecniche per effettuare il {\em rendering} di poligoni in modo estremamente efficiente \cite{RTR}.
+Per evitare che, a causa della natura discreta della mappa, ostacoli troppo piccoli vadano persi è opportuno imporre il vincolo che ogni ostacolo occupi {\em almeno} un pixel di questa {\em bitmap}.
 \begin{figure}[h]
 	\centering
 	\begin{subfigure}[b]{0.45\textwidth}
@@ -316,6 +318,42 @@ La figura \ref{imgvehiclepoints} mostra la scelta di questi punti.
 \end{figure}
 %La scelta ricade sui punti di bordo perchè, ovviamente, nel caso di collisione questa si rileva prima sul bordo del veicolo.
 I punti vengono scelti sul bordo perchè, in caso di collisione, questa possa essere subito rilevata.
+Dato il movimento in {\em avanti} del robot, l'aspetto più critico di questa configurazione è la campionatura della parte frontale del veicolo.
+Il numero limitato di punti frontali, scelta obbligata per ottenere un esecuzione ragionevolmente veloce, potrebbe causare dei problemi nel caso in cui si incontri un piccolo ostacolo frontale e questo cada esattamente tra un punto e l'altro.
+Per assicurarsi che, anche in questo caso, la collisione venga rilevata è necessario scegliere opportunamente la funzione determina la {\em clearance} degli ostacoli
+%ovvero lo spazio circostante l'ostacolo che viene comunque considerato facente parte dell'ostacolo stesso. 
+(la funzione utilizzata per inizializzare la LUT nell'ultima fase di creazione della mappa).
+Al fine della valutazione del potenziale, quindi, il veicolo viene approssimato da questi punti $\left\{p_{v, 1}, \dots, p_{v, 7} \right\}$, chiamati {\em punti veicolo}.
+
+Un ultima considerazione deve essere fatta per quanto riguarda la natura discreta del percorso da valutare.
+Siccome il veicolo si muove in uno spazio continuo e non solo sugli stati discreti $q_1, \dots, q_K$, è necessario garantire che {\em tutto} il percorso sia privo di collisioni.
+Si vuole quindi evitare che lo spostamento del modello da $q_i$ a $q_{i+1}$ faccia sì che uno dei punti di campionamento ``salti'' sopra ad un ostacolo senza rilevarlo.
+Gli stati sono posti ad una distanza costante $\Delta s$, ma è possibile ottenere un approssimazione del percorso continuo $q(s)$ tramite interpolazione tra un campione e l'altro.
+La garanzia che tutto il percorso sia privo di collisioni non può essere data controllando tutti gli infiniti stati che compongono il percorso continuo, ma si possono fare alcune considerazioni per rendere il problema trattabile.
+In particolare, l'osservazione importante è la seguente: esiste una dimensione minima per gli ostacoli imposta sia dalla dimensione della cella (come già detto nella sezione \ref{subsubsec:creazionemappa} ogni ostacolo occupa almeno un pixel), sia dalla {\em clearance} adottata.
+L'esistenza di questo limite inferiore sulla dimensione ci permette di garantire che gli ostacoli non possano essere ``saltati'' se, tra uno stato controllato e l'altro, ogni punto veicolo non si muove per più di questa dimensione minima.
+
+Indicato con $\Delta s^\prime$ lo spostamento tra un campione e l'altro, è necessario calcolare lo spostamento massimo dei punti veicolo.
+Considerando che, tra uno stato e l'altro, il veicolo si muove a curvatura (circa) costante, lo spostamento avviene su un arco di circonferenza.
+Quindi, oltre allo spostamento lineare $\Delta s^\prime$, ogni punto $p_{v, i}$ si muove di una quantità pari a $r_i \Delta \theta$, dove $r_i$ è la distanza del punto dal centro di rotazione (che coincide col centro del sistema di riferimento) e $\Delta \theta$ è la variazione dell'orientamento del veicolo.
+Considerando il caso peggiore, lo spostamento maggiore avviene sul punto a distanza maggiore $r_{\max}$, quando il veicolo effettua il maggiore cambiamento di orientamento: si muove con curvatura pari alla curvatura massima $\kappa_{\max}$.
+In questo caso la variazione d'orientamento è pari a $\Delta \theta_{\max} = \kappa_{\max} \Delta s^\prime$.
+Indicando con $d^{\ca{O}}_{\min}$ la dimensione minima di un ostacolo, la condizione complessiva diventa:
+\begin{center}
+\begin{equation}
+\Delta s^\prime + r_{\max} \Delta s^\prime \kappa_{\max} < d^{\ca{O}}_{\min}
+\end{equation}
+\end{center}
+in cui si è sfruttato il fatto che lo spostamento totale dovuto a due spostamenti $x$ e $y$ è $\le |x|+|y|$.
+Complessivamente quindi il requisito per garantire che l'intero percorso sia privo di collisioni è di prendere il passo di campionamento $\Delta s^\prime$ in modo tale che:
+\begin{center}
+\begin{equation}
+\Delta s^\prime \le \frac{d^{\ca{O}}_{\min}}{1 + r_{\max} \kappa_{\max} }
+\end{equation}
+\end{center}
+
+%TODO: problema dei 3 punti allineati
+%TODO: dimensioni fisiche della mappa
 
 
 
