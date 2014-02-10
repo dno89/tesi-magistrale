@@ -423,7 +423,7 @@ Per definire in modo preciso $U_d^\kappa$ è necessario determinare anche il num
 Fissare il numero di nodi equivale a fissare la dimensione $n$ dello spazio $U_d^\kappa$, la quale influenza notevolmente la complessità della ricerca.
 Da numerose osservazioni pratiche, si è potuto concludere che fissare $n=4$ permette di ottenere il miglior compromesso tra tempo d'esecuzione e controllo sulla spline.
 Deve essere notato, però, che gli effettivi gradi di libertà del problema di ricerca sono solamente 3: il valore del primo punto di controllo è fissato a priori dalla curvatura iniziale del veicolo $\kappa_0$.
-Questo vincolo è necessario per garantire la continuità della curvatura rispetto alla manovra corrente del veicolo.
+Questo vincolo è necessario per garantire la continuità della curvatura rispetto alla manovra corrente.
 
 Per determinare, invece, la posizione dei nodi è necessario fare alcune considerazioni aggiuntive.
 Bisogna infatti considerare la {\em non} invarianza dei profili di curvatura, rispetto alla traslazione spaziale.
@@ -459,9 +459,19 @@ Infatti anche utilizzando come punti di controllo i valori di curvatura del prof
 
 Questo problema è difficilmente risolvibile, se non introducendo ulteriori gradi di libertà e inserendo anche la posizione dei nodi tra i parametri da determinare.
 Tuttavia, come è già stato detto, limitare il più possibile la dimensione del problema è di importanza fondamentale per la sua trattabilità computazionale.
-Date queste considerazioni è possibile accettare la seguente soluzione approssimata: si definiscono tante possibili disposizioni per i nodi della spline.
-Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura che è possibile generare e, con una scelta opportuna dei vari vettori di nodi, 
+Date queste considerazioni è possibile accettare la seguente soluzione approssimata: si definiscono tanti spazi $U^\kappa_{d, i}$ ognuno caratterizzato da una differente disposizione dei nodi della spline.
+Lo spazio finale $U_d^\kappa$ viene determinato come 
+\begin{center}
+\begin{equation}
+U^\kappa_d = \bigcup\limits_i U^\kappa_{d, i}
+\end{equation}
+\end{center}
+Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura che è possibile generare e, con una scelta opportuna dei vari vettori di nodi, il problema della traslazione spaziale dei profili di curvatura è {\em approssimativamente} risolto.
+Va notato però che i vari $U^\kappa_{d, i}$ sono spazi differenti, quindi è necessario condurre la ricerca in ognuno separatamente.
+Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi non comporta un aumento esponenziale della complessità (a differenza dell'aumento del numero di gradi di libertà) quindi questa aggiunta è accettabile. %introdurre $P$ vettori di noti differenti comporta 
 
+%TODO tanti problemi, una sola soluzione: (1) la distanza di pianificazione dipende dalla velocità corrente, (2) anche volendo ignorare i vincoli dinamici non sarebbe safe curvare a manetta agli 80Km/h --> classi di curvatura
+%TODO parlo delle classi di curvatura, cosa determinano.
 
 
 
