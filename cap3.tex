@@ -325,6 +325,28 @@ Per assicurarsi che, anche in questo caso, la collisione venga rilevata è neces
 (la funzione utilizzata per inizializzare la LUT nell'ultima fase di creazione della mappa).
 Al fine della valutazione del potenziale, quindi, il veicolo viene approssimato da questi punti $\left\{p_{v, 1}, \dots, p_{v, 7} \right\}$, chiamati {\em punti veicolo}.
 
+Utilizzando i punti veicolo, per ogni stato si hanno 7 valori differenti di potenziale.
+Rimane il problema di come effettivamente utilizzare questi valori.
+L'approccio più naturale è quello di sommarli per ottenere un unico valore da associare allo stato.
+Questa tecnica nasconde però un grosso problema dovuto alla disposizione dei punti veicolo.
+Avendo infatti 3 punti allineati lungo ciascuna fiancata e solamente un punto al centro del veicolo, tipicamente questo approccio tende a disporre il veicolo in modo che una delle due fiancate sia allineata lungo il centro del gate, in modo da accumulare il minor potenziale possibile.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{img3pointsproblem}
+	\caption{Allineamento della fiancata del veicolo sul centro del gate.\label{img3pointsproblem}}
+\end{figure}
+La figura \ref{img3pointsproblem} mostra graficamente questo problema.
+Ovviamente il verificarsi di questa condizione dipende anche dalla forma della funzione che determina il potenziale, ma durante la sperimentazione questo problema si è osservato con quasi tutte le funzioni previste.
+Un modo per ovviare a questo inconveniente è associare, ad ogni stato, il massimo tra i potenziali campionati sui punti veicolo.
+Così facendo, la minimizzazione del potenziale massimo porta il veicolo a disporsi perfettamente al centro del gate.
+
+Un altro potenziale problema è legato alla valutazione di traiettorie che collidono per pochi stati con ostacoli.
+Si supponga di avere un percorso composto da un numero elevato di stati ($K \gg 1$), si vuole evitare che un percorso allineato col centro dei gate, ma che collide per un singolo stato con un ostacolo, venga preferito ad un altro che evita l'ostacolo, ma per fare ciò devi disallinearsi dal centro dei gate e accumuli quindi un potenziale maggiore.
+Questo problema si presenta perchè è stato scelto di fissare il potenziale sugli ostacoli ad un valore finito.
+Per penalizzare adeguatamente le traiettorie che impattano un ostacolo, è possibile {\em sommare} un potenziale pari a quello dell'ostacolo a tutti gli stati dopo l'avvenuta collisione.
+In questo modo le traiettorie in collisione verranno selezionate solo se non sono disponibili alternative senza collisioni.
+Inoltre, in caso di collisione inevitabile, verrà selezionata la traiettoria che massimizza lo spazio prima dell'impatto, il ché risulta in maggiore tempo per frenare l'auto.
+
 Un ultima considerazione deve essere fatta per quanto riguarda la natura discreta del percorso da valutare.
 Siccome il veicolo si muove in uno spazio continuo e non solo sugli stati discreti $q_1, \dots, q_K$, è necessario garantire che {\em tutto} il percorso sia privo di collisioni.
 Si vuole quindi evitare che lo spostamento del modello da $q_i$ a $q_{i+1}$ faccia sì che uno dei punti di campionamento ``salti'' sopra ad un ostacolo senza rilevarlo.
@@ -352,7 +374,6 @@ Complessivamente quindi il requisito per garantire che l'intero percorso sia pri
 \end{equation}
 \end{center}
 
-%TODO: problema dei 3 punti allineati
 %TODO: dimensioni fisiche della mappa
 
 
