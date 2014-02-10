@@ -205,7 +205,7 @@ Riassumendo, questa mappa deve contenere i contributi repulsivi degli ostacoli e
 Si desidera inoltre che il potenziale sia elevato sugli ostacoli e diminuisca gradualmente, con una funzione arbitraria, allontanandosi dai loro bordi.
 La stessa cosa deve essere vera per il potenziale attrattivo dei gate.
 Quest'ultimo requisito, apparentemente innocuo, è la maggiore fonte di complessità relativa alla costruzione della mappa.
-Per ottenere un potenziale ``sfumato'' è infatti necessario determinare in qualche modo la distanza di ogni punto della mappa dalla regione ostacolo e dai gate.
+Per ottenere un potenziale ``sfumato'' è infatti necessario determinare, in qualche modo, la distanza di ogni punto della mappa dalla regione ostacolo e dai gate.
 
 La soluzione di questo problema avviene tramite la creazione di due mappe distinte, una per gli ostacoli ed una per i gate, che verranno successivamente fuse.
 Si consideri la mappa di potenziale relativa agli ostacoli.
@@ -216,11 +216,11 @@ Per ottenere la mappa finale, vengono effettuati i seguenti passaggi:
 	\item Trasformazione tramite {\em Look-up table} (LUT).
 \end{enumerate}
 
-Il primo passo è quello di creare una mappa binaria in cui ogni casella può essere o non essere occupata da ostacoli, quindi propriamente la {\em bitmap} della sezione \ref{subsubsecbitmap}.
-Si parta quindi da un immagine di $m\times n$ pixel uniformemente inizializzata a `0'.
+Il primo passo è quello di creare una mappa binaria in cui ogni casella può essere o non essere occupata da ostacoli, quindi su ottiene propriamente la {\em bitmap} della sezione \ref{subsubsecbitmap}.
+Si parte quindi da un immagine di $m\times n$ pixel uniformemente inizializzata a `0'.
 Ogni pixel corrisponde ad una casella di dimensione nota nel mondo.
 Gli ostacoli, espressi come lista di punti $\left\{(x_i, y_i) \in \ca{W}\right\}$, devono essere {\em disegnati} sulla mappa in modo tale che le caselle corrispondenti alla loro posizione nel mondo risultino occupate (valore `1').
-Questa operazione è assimilabile al {\em rendering} di un poligono ed è estremamente ricorrente nella computer grafica; esistono diverse tecniche per effetturala in modo estremamente efficiente \cite{RTR}.
+Questa operazione è assimilabile al {\em rendering} di un poligono ed è estremamente ricorrente nella computer grafica; esistono diverse tecniche per effettuare il {\em rendering} di poligoni in modo estremamente efficiente \cite{RTR}.
 \begin{figure}[h]
 	\centering
 	\begin{subfigure}[b]{0.45\textwidth}
@@ -235,7 +235,7 @@ Questa operazione è assimilabile al {\em rendering} di un poligono ed è estrem
 \end{figure}
 L'immagine \ref{imgobrendering} mostra un possibile esempio di {\em rendering} di un poligono sulla mappa (figura \ref{imgobingrid}) e la relativa {\em bitmap} (figura \ref{imgobrendered}).
 
-Ottenuta la {\em bitmap} di occupazione viene applicata la {\em Distance Transformation} (DT).
+Ottenuta la {\em bitmap} viene applicata la {\em Distance Transformation} (DT).
 Fissata una regione di contorno $\ca{B} = \left\{(u_{b_1}, v_{b_1}), \dots, (u_{b_l}, v_{b_l})\right\}$, formata da tutte le caselle occupate, la DT attribuisce un valore a tutte le rimanenti celle pari alla minima distanza tra la cella e la regione \ca{B}.
 \'E possibile implementare la DT in modo efficiente tramite un algoritmo che ha complessità lineare nel numero di pixel dell'immagine , $\ca{O}(nm)$, come proposto in \cite{DISTTRANS}.
 Per ragioni di efficienza computazionale, la DT viene eseguita adottando come metrica la ``distanza Manhattan''.
@@ -281,7 +281,14 @@ Questa operazione di sostituzione può essere eseguita tramite una {\em Look-up 
 
 L'immagine così ottenuta è il prodotto finale, ovvero la mappa di potenziale vera e propria associata agli ostacoli statici.
 
-La mappa relativa ai gate può essere ottenuta esattamente nello stesso modo con qualche piccolo accorgimento.
+Adottando qualche accorgimento, la mappa relativa ai gate può essere ottenuta con la stessa procedura. %esattamente nello stesso modo con qualche piccolo accorgimento.
+In primo luogo, se il potenziale repulsivo associato agli ostacoli è positivo, la controparte attrattiva deve essere negativa.
+Inoltre si desidera che la DT calcoli la distanza di un punto rispetto al bordo del corridoio definito dai gate.
+Per realizzare questo comportamento è necessario inizializzare la mappa come se ogni casella fosse occupata da ostacoli e, successivamente, disegnare il corridoio dei gate come spazio libero.
+Infine, utilizzando un funzione di trasformazione sempre più negativa all'aumentare della distanza, si ottiene la mappa finale relativa ai gate.
+
+Date queste due mappe, la fusione può essere effettuata tramite una semplice somma piexl a pixel.
+L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max} > 0$ e minimo $p_{\min} < 0$ in modo tale che $p_{\max} > -p_{\min}$ e dalla loro somma risulti ancora una componente repulsiva.
 
 %L'ultimo passaggio per la costruzione è la trasformazione tramite una {\em Look-up table}.
 
@@ -292,6 +299,23 @@ La mappa relativa ai gate può essere ottenuta esattamente nello stesso modo con
 %TODO: campionamento del bordo del veicolo.
 %TODO: bound sul passo di accumulazione per non perdere collisioni.
 %TODO: real-time
+
+Ottenuta la mappa, rimane da affrontare il problema di come utilizzarla.
+Data una serie di stati $q_1, \dots, q_K$ si vuole che il veicolo accumuli il potenziale lungo tutto il percorso.
+
+Dovendo tener conto delle effettive dimensioni dell'auto, non è sufficiente accumulare il potenziale sotto il centro del sistema di riferimento, ma bisogna considerare l'intero bounding-box definito per il veicolo.
+
+La soluzione corretta sarebbe quella di accumulare, per ogni stato, il potenziale di tutte le caselle che ricandono all'interno del veicolo; tuttavia un tale approccio sarebbe estremamente inefficiente dal punto di vista computazionale in quando richiederebbe una quantità troppo elevata di accessi in memoria.
+
+Un approssimazione sub-ottima, ma efficiente, è quella di {\em campionare} il potenziale sul bordo del veicolo: si scelgono alcuni punti sul bounding-box e, per ogni stato, si valuta il potenziale solo in quei precisi punti.
+La figura \ref{imgvehiclepoints} mostra la scelta di questi punti.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgvehiclepoints}
+	\caption{Punti utilizzati per campionare il potenziale.\label{imgvehiclepoints}}
+\end{figure}
+%La scelta ricade sui punti di bordo perchè, ovviamente, nel caso di collisione questa si rileva prima sul bordo del veicolo.
+I punti vengono scelti sul bordo perchè, in caso di collisione, questa possa essere subito rilevata.
 
 
 
