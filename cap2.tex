@@ -665,7 +665,7 @@ Il prezzo quindi da pagare per limitare la complessità, è quello di rinunciare
 
 In generale questa non è fonte di preoccupazione in quanto solo gli algoritmi combinatori \cite{LAVALLE} possono fare queste garanzie teoriche, ma, come verrà evidenziato più avanti, vi sono alcuni casi in cui questa limitazione avrà risvolti pratici che sarà necessario considerare.
 
-\section{Applicazione del disaccoppiamento temporale}
+\section{Applicazione del disaccoppiamento percorso-velocità}
 \label{secdisaccoppiamento}
 
 Di seguito viene delineato l'approccio generale adottato per la pianificazione.
@@ -694,6 +694,7 @@ La componente $\Delta t u_v$ corrisponde allo spostamento $\Delta s$ compiuto da
 \'E possibile dunque eliminare la nozione di tempo, e di velocità, introducendo il termine $\Delta s$:
 \begin{center}
 \begin{equation}
+\label{eq:systemonspace}
 \left\{\begin{array}{l}
 x(k+1) = x(k) + \Delta s\cos\theta(k)\\
 y(k+1) = y(k) + \Delta s\sin\theta(k)\\

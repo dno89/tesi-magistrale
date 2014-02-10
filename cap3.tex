@@ -2,7 +2,7 @@
 \label{cap3}
 
 In questo capitolo verrà presentato l'algoritmo sviluppato per la soluzione del problema di pianificazione esposto nella sezione \ref{secformaldef}.
-Come anticipato in \ref{secdisaccoppiamento} l'approccio adottato è quello del disaccoppiamento temporale.
+Come anticipato in \ref{secdisaccoppiamento} l'approccio adottato è quello del disaccoppiamento percorso-velocità.
 Questa tecnica prevede la soluzione di due sotto-problemi distinti; di conseguenza l'algoritmo sviluppato è strutturato in due fasi logiche:
 \begin{enumerate}
 	\item Pianificazione di percorso. 
@@ -101,7 +101,7 @@ L'unico vincolo da considerare è quello cinamicto $\xi_c$:
 \end{center}
 
 \subsection{Valutazione di percorso}
-
+\label{subsec:valutazineperc}
 A questo punto è possibile addentrarsi nella progettazione del modulo {\em Valutatore di percorsi}.
 
 Lo scopo di questo componente è quello di assegnare un valore scalare, $\zeta \in \bb{R}^+\cup \{0\}$, ad ogni percorso $p$, in modo che questo valore rappresenti un costo (quindi una penalità) associata alla sua esecuzione.
@@ -292,15 +292,17 @@ Infine, utilizzando un funzione di trasformazione sempre più negativa all'aumen
 Date queste due mappe, la fusione può essere effettuata tramite una semplice somma piexl a pixel.
 L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max} > 0$ e minimo $p_{\min} < 0$ in modo tale che $p_{\max} > -p_{\min}$ e dalla loro somma risulti ancora una componente repulsiva.
 
+Per quanto riguarda le dimensioni della mappa, è stato scelto di rappresentare una regione di $80m \times 80m$ intorno al veicolo, posizionata in modo tale che la maggior parte di quest'area si trovi di fronte.
+Ogni cella della mappa rappresenta invece un quadrato di $12.5cm \times 12.5cm$, risultando quindi in una mappa di $640 \times 640$ pixel.
+La mappa è stata dimensionata in base alle capacità percettive del sistema ed alle necessità di pianificazione per il moto ad elevate velocità.
+La dimensione delle celle è stata scelta cercando un compromesso tra precisione e trattabilità computazionale del problema.
+
 %L'ultimo passaggio per la costruzione è la trasformazione tramite una {\em Look-up table}.
 
 
 
 \FloatBarrier
 \subsubsection{Accumulazione del potenziale}
-%TODO: campionamento del bordo del veicolo.
-%TODO: bound sul passo di accumulazione per non perdere collisioni.
-%TODO: real-time
 
 Ottenuta la mappa, rimane da affrontare il problema di come utilizzarla.
 Data una serie di stati $q_1, \dots, q_K$ si vuole che il veicolo accumuli il potenziale lungo tutto il percorso.
@@ -341,7 +343,7 @@ Un modo per ovviare a questo inconveniente è associare, ad ogni stato, il massi
 Così facendo, la minimizzazione del potenziale massimo porta il veicolo a disporsi perfettamente al centro del gate.
 
 Un altro potenziale problema è legato alla valutazione di traiettorie che collidono per pochi stati con ostacoli.
-Si supponga di avere un percorso composto da un numero elevato di stati ($K \gg 1$), si vuole evitare che un percorso allineato col centro dei gate, ma che collide per un singolo stato con un ostacolo, venga preferito ad un altro che evita l'ostacolo, ma per fare ciò devi disallinearsi dal centro dei gate e accumuli quindi un potenziale maggiore.
+Si supponga di avere un percorso composto da un numero elevato di stati ($K \gg 1$), si vuole evitare che un percorso allineato col centro dei gate, ma che collide per un singolo stato con un ostacolo, venga preferito ad un altro che evita l'ostacolo, ma per fare ciò deve disallinearsi dal centro dei gate e accumula quindi un potenziale maggiore.
 Questo problema si presenta perchè è stato scelto di fissare il potenziale sugli ostacoli ad un valore finito.
 Per penalizzare adeguatamente le traiettorie che impattano un ostacolo, è possibile {\em sommare} un potenziale pari a quello dell'ostacolo a tutti gli stati dopo l'avvenuta collisione.
 In questo modo le traiettorie in collisione verranno selezionate solo se non sono disponibili alternative senza collisioni.
@@ -374,7 +376,26 @@ Complessivamente quindi il requisito per garantire che l'intero percorso sia pri
 \end{equation}
 \end{center}
 
-%TODO: dimensioni fisiche della mappa
+Complessivamente l'adozione della mappa di potenziale risulta anche computazionalmente efficiente.
+Riprendendo la sezione \ref{subsec:valutazineperc}, la valutazione delle funzioni $\sigma_G$ e $\sigma_d$ avviene a tempo costante.
+A differenza di un'espressione analitica della funzione $\sigma_d$, che richiede di confrontare la distanza di ogni ostacolo dal veicolo per ogni stato di ogni percorso valutato (in cui quindi il calcolo con complessità dipendente dal numero di ostacoli viene ripetuto nella porzione più interna del ciclo di operazioni), l'utilizzo della mappa di potenziale permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
+Sebbene l'applicazione della DT sia onerosa, questa viene effettuata una volta soltante e, sopratutto, ha un tempo d'esecuzione {\em costante}.
+E bisogna notere che, una volta creata, la mappa può essere utilizzata per valutare tutte le traiettorie.
+L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente ottimizzata ha una durata trascurabile rispetto alle altre fasi.
+Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo approccio risulta ideale per un implementazione real-time.
+
+\FloatBarrier
+\subsection{Generazione Curvatura}
+
+Questa sezione tratta il componente {\em Generatore Percorsi}, altro componente fondamentale per la fase di pianificazione del percorso.
+
+Il compito di questo modulo è, dato un insieme di parametri (ancora da stabilire), restituire il percorso seguito dall'auto.
+In riferimento al sistema \eqref{eq:systemonspace}, il percorso dell'auto è determinato dalla funzione $u_\kappa$ e dallo stato iniziale.
+Ipotizzando però di pianificare rispetto allo stato corrente del veicolo, lo stato iniziale può essere scelto come riferimento, quindi $x(0) = 0$, $y(0) = 0$ e $\theta(0) = 0$.
+In queste condizioni risulta che il percorso del veicolo è determinato solamente dalla funzione $u_\kappa$.
+
+Come già esposto nella sezione \ref{secdisaccoppiamento}, deve essere scelto un sottoinsieme $U^\kappa_d \subset U^\kappa$ delle funzioni continue di curvatura che abbia dimensione finita.
+Inoltre, per quanto detto nella sezione \ref{subsec:valutazineperc}, questo componente deve anche verificare che $u_\kappa$ appartenga allo spazio $\overline{U}^\kappa_d$ definito in \eqref{equdkline}.
 
 
 
