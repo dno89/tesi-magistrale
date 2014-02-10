@@ -395,8 +395,72 @@ Ipotizzando però di pianificare rispetto allo stato corrente del veicolo, lo st
 In queste condizioni risulta che il percorso del veicolo è determinato solamente dalla funzione $u_\kappa$.
 
 Come già esposto nella sezione \ref{secdisaccoppiamento}, deve essere scelto un sottoinsieme $U^\kappa_d \subset U^\kappa$ delle funzioni continue di curvatura che abbia dimensione finita.
-Inoltre, per quanto detto nella sezione \ref{subsec:valutazineperc}, questo componente deve anche verificare che $u_\kappa$ appartenga allo spazio $\overline{U}^\kappa_d$ definito in \eqref{equdkline}.
+Inoltre, per quanto detto nella sezione \ref{subsec:valutazineperc}, questo componente deve anche verificare che $u_\kappa$ appartenga allo spazio $\overline{U}^\kappa_d$, definito in \eqref{equdkline}.
 
+%\subsubsection{Definizione sottospazio $U_d^\kappa$}
+
+Nella sezione \ref{seckindyn} si è visto che la pianificazione in presenza di vincoli cinematici/dinamici richiede di eseguire una ricerca nello spazio dei controlli, in contrasto con i tipici problemi di pianificazione che ricercano direttamente nello spazio degli stati.
+\'E anche stato notato che la ricarca in $U^\kappa$, presuppone che ogni elemento di questo spazio sia esprimibile con un numero {\em finito} e {\em limitato} di parametri.
+Questo concetto corrisponde ad una generalizzazione di quello di spazio vettoriale con dimensione finita, in cui ogni elemento è esprimibile con un determinato numero di parametri: le coordinate rispetto ad una base dello spazio.
+
+Per assicurare che la curvatura $u_\kappa$ sia continua e {\em smooth}, è possibile scegliere $U_d^\kappa$ come lo spazio delle {\em spline} di secondo grado su un dato vettore di nodi \cite{SPLINE}.
+
+Dato un vettore di $n$ nodi $\left\{s_1, \dots, s_n\right\}$ e $n$ punti di controllo $\left\{\kappa_1, \dots,\kappa_n\right\}$, la relativa spline quadratica è una funzione $f$ di classe $C^1$, definita a tratti su ciascun intervallo $[s_i, s_{i+1}]$ tramite un polinomio di secondo grado.
+I coefficienti dei vari polinomi sono scelti in modo che la spline:
+\begin{enumerate}
+	\item Assuma il valore dei punti di controllo in corrispondenza dei nodi.
+	\item Abbia continuità della derivata prima in corrispondenza dei nodi.
+\end{enumerate}
+Imposti questi vincoli, al sistema rimane un ulteriore grado di libertà che può essere utilizzato per imporre che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
+
+La figura \ref mostra un esempio di nodi, punti di controllo e relativa spline.
+Il percorso della vettura è poi ottenuto per integrazione, con il sistema \eqref{eq:systemonspace}, ed è mostrato in figura \ref.
+
+Per assicurarsi che $u_\kappa \in \overline{U}_d^\kappa$ è sufficiente controllare che la condizione $\kappa \le \kappa_{\max}$ valga per ogni campione di curvatura.
+
+Per definire in modo preciso $U_d^\kappa$ è necessario determinare anche il numero e la posizione dei nodi.
+
+Fissare il numero di nodi equivale a fissare la dimensione $n$ dello spazio $U_d^\kappa$, la quale influenza notevolmente la complessità della ricerca.
+Da numerose osservazioni pratiche, si è potuto concludere che fissare $n=4$ permette di ottenere il miglior compromesso tra tempo d'esecuzione e controllo sulla spline.
+Deve essere notato, però, che gli effettivi gradi di libertà del problema di ricerca sono solamente 3: il valore del primo punto di controllo è fissato a priori dalla curvatura iniziale del veicolo $\kappa_0$.
+Questo vincolo è necessario per garantire la continuità della curvatura rispetto alla manovra corrente del veicolo.
+
+Per determinare, invece, la posizione dei nodi è necessario fare alcune considerazioni aggiuntive.
+Bisogna infatti considerare la {\em non} invarianza dei profili di curvatura, rispetto alla traslazione spaziale.
+Una raffigurazione grafica aiuta a spiegare questo concetto.
+Si faccia riferimento alla figura \ref{imgspacevar1}: la macchina deve affrontare una curva e trova il percorso ottimo indicato con la linea tratteggiata verde.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+	     \includegraphics[width=\textwidth]{imgspacevar1}
+	     \caption{\label{imgspacevar1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgspacevar2}
+		\caption{\label{imgspacevar2}}
+	\end{subfigure}
+%	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
+\end{figure}
+Questo percorso è descritto dalla curvatura, mostrata sempre tratteggiata in verde, in figura \ref{imgspacevar2}.
+Si supponga che la macchina si muova in avanti di una certa distanza $d$ lungo questo percorso ottimo, figura \ref{imgspacevar3}.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+	     \includegraphics[width=\textwidth]{imgspacevar3}
+	     \caption{\label{imgspacevar3}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgspacevar4}
+		\caption{\label{imgspacevar4}}
+	\end{subfigure}
+\end{figure}
+Il problema è che, in queste condizioni, non è possibile ripetere il profilo di curvatura precedente, traslato di $d$.
+Infatti anche utilizzando come punti di controllo i valori di curvatura del profilo traslato si ottiene il profilo indicato in nero in figura \ref{imgspacevar4}, non quello originale.
+
+Questo problema è difficilmente risolvibile, se non introducendo ulteriori gradi di libertà e inserendo anche la posizione dei nodi tra i parametri da determinare.
+Tuttavia, come è già stato detto, limitare il più possibile la dimensione del problema è di importanza fondamentale per la sua trattabilità computazionale.
+Date queste considerazioni è possibile accettare la seguente soluzione approssimata: si definiscono tante possibili disposizioni per i nodi della spline.
+Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura che è possibile generare e, con una scelta opportuna dei vari vettori di nodi, 
 
 
 

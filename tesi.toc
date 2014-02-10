@@ -1,23 +1,21 @@
 \select@language {italian}
 \contentsline {chapter}{Introduzione}{1}{chapter*.5}
-\contentsline {section}{\numberline {0.1}Motivazione}{1}{section.0.1}
-\contentsline {section}{\numberline {0.2}PROUD 2013}{2}{section.0.2}
-\contentsline {section}{\numberline {0.3}Stato dell'arte}{3}{section.0.3}
-\contentsline {subsection}{\numberline {0.3.1}Stanley}{6}{subsection.0.3.1}
-\contentsline {subsection}{\numberline {0.3.2}Junior}{10}{subsection.0.3.2}
-\contentsline {subsection}{\numberline {0.3.3}Boss}{14}{subsection.0.3.3}
-\contentsline {chapter}{\numberline {1}Panoramica del problema}{18}{chapter.1}
-\contentsline {section}{\numberline {1.1}Contesto d'applicazione}{18}{section.1.1}
-\contentsline {section}{\numberline {1.2}BRAiVE}{22}{section.1.2}
-\contentsline {section}{\numberline {1.3}Specifiche formali del problema}{26}{section.1.3}
+\contentsline {chapter}{\numberline {1}Panoramica del problema}{4}{chapter.1}
+\contentsline {section}{\numberline {1.1}Stato dell'arte}{4}{section.1.1}
+\contentsline {subsection}{\numberline {1.1.1}Stanley}{7}{subsection.1.1.1}
+\contentsline {subsection}{\numberline {1.1.2}Junior}{11}{subsection.1.1.2}
+\contentsline {subsection}{\numberline {1.1.3}Boss}{15}{subsection.1.1.3}
+\contentsline {section}{\numberline {1.2}Contesto d'applicazione}{18}{section.1.2}
+\contentsline {section}{\numberline {1.3}BRAiVE}{22}{section.1.3}
+\contentsline {section}{\numberline {1.4}Specifiche formali del problema}{26}{section.1.4}
 \contentsline {chapter}{\numberline {2}Prerequisiti Teorici}{28}{chapter.2}
 \contentsline {section}{\numberline {2.1}Definizioni importanti}{28}{section.2.1}
 \contentsline {subsection}{\numberline {2.1.1}Rappresentazione geometrica}{28}{subsection.2.1.1}
-\contentsline {subsubsection}{Rappresentazione a bitmap}{29}{section*.33}
+\contentsline {subsubsection}{Rappresentazione a bitmap}{29}{section*.35}
 \contentsline {subsection}{\numberline {2.1.2}Trasformazioni rigide}{30}{subsection.2.1.2}
-\contentsline {subsubsection}{Traslazione}{31}{section*.34}
-\contentsline {subsubsection}{Rotazione}{31}{section*.35}
-\contentsline {subsubsection}{Combinare traslazione e rotazione}{32}{section*.36}
+\contentsline {subsubsection}{Traslazione}{31}{section*.36}
+\contentsline {subsubsection}{Rotazione}{31}{section*.37}
+\contentsline {subsubsection}{Combinare traslazione e rotazione}{32}{section*.38}
 \contentsline {subsection}{\numberline {2.1.3}Lo spazio delle configurazioni}{32}{subsection.2.1.3}
 \contentsline {subsection}{\numberline {2.1.4}Ostacoli nello spazio delle configurazioni}{33}{subsection.2.1.4}
 \contentsline {section}{\numberline {2.2}Modello del sistema}{34}{section.2.2}
@@ -33,9 +31,9 @@
 \contentsline {subsection}{\numberline {3.1.1}Rappresentazione del veicolo}{47}{subsection.3.1.1}
 \contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare}{49}{subsection.3.1.2}
 \contentsline {subsection}{\numberline {3.1.3}Valutazione di percorso}{50}{subsection.3.1.3}
-\contentsline {subsubsection}{Creazione della mappa}{53}{section*.48}
-\contentsline {subsubsection}{Accumulazione del potenziale}{55}{section*.53}
+\contentsline {subsubsection}{Creazione della mappa}{53}{section*.50}
+\contentsline {subsubsection}{Accumulazione del potenziale}{55}{section*.55}
 \contentsline {subsection}{\numberline {3.1.4}Generazione Curvatura}{58}{subsection.3.1.4}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{60}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{61}{appendix*.56}
-\contentsline {chapter}{Bibliografia}{62}{appendix*.56}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{61}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{62}{appendix*.60}
+\contentsline {chapter}{Bibliografia}{63}{appendix*.60}
