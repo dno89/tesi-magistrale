@@ -18,6 +18,32 @@
   <defs
      id="defs6134">
     <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Mend"
+       style="overflow:visible;">
+      <path
+         id="path6681"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Mstart"
+       style="overflow:visible">
+      <path
+         id="path6678"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt"
+         transform="scale(0.4) translate(10,0)" />
+    </marker>
+    <marker
        inkscape:stockid="Arrow1Lstart"
        orient="auto"
        refY="0.0"
@@ -57,6 +83,34 @@
          style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt"
          transform="matrix(0.8,0,0,0.8,10,0)" />
     </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lstart-4"
+       style="overflow:visible">
+      <path
+         inkscape:connector-curvature="0"
+         id="path6672-5"
+         d="M 0,0 5,-5 -12.5,0 5,5 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt"
+         transform="matrix(0.8,0,0,0.8,10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lend-8"
+       style="overflow:visible">
+      <path
+         inkscape:connector-curvature="0"
+         id="path6675-6"
+         d="M 0,0 5,-5 -12.5,0 5,5 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
   </defs>
   <sodipodi:namedview
      id="base"
@@ -65,9 +119,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.98994949"
-     inkscape:cx="16.82016"
-     inkscape:cy="616.03078"
+     inkscape:zoom="2.8"
+     inkscape:cx="65.67034"
+     inkscape:cy="225.35911"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -93,70 +147,45 @@
      inkscape:groupmode="layer"
      id="layer1">
     <path
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#02ff00;stroke-width:0.78431582;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:3.13726322, 6.27452644;stroke-dashoffset:0;marker-start:none"
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
        d="m 146.36427,102.94162 0,342.35419"
        id="path6140-1-8"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.85671186;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#Arrow1Lend)"
        d="m 25.642642,298.07647 401.722648,0"
        id="path6140"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.7887693;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow1Lstart)"
        d="m 64.741084,104.48864 0,337.14082"
        id="path6140-1"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
-       sodipodi:type="arc"
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="path7317"
-       sodipodi:cx="146.97719"
-       sodipodi:cy="300.30362"
-       sodipodi:rx="4.5456862"
-       sodipodi:ry="4.5456862"
-       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(-0.12626907,-2.3991123)" />
-    <path
-       sodipodi:type="arc"
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="path7317-5"
-       sodipodi:cx="146.97719"
-       sodipodi:cy="300.30362"
-       sodipodi:rx="4.5456862"
-       sodipodi:ry="4.5456862"
-       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(100.00511,-2.525389)" />
-    <path
-       sodipodi:type="arc"
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="path7317-3"
-       sodipodi:cx="146.97719"
-       sodipodi:cy="300.30362"
-       sodipodi:rx="4.5456862"
-       sodipodi:ry="4.5456862"
-       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(197.98991,-2.5253885)" />
-    <path
-       sodipodi:type="arc"
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
-       id="path7317-1"
-       sodipodi:cx="146.97719"
-       sodipodi:cy="300.30362"
-       sodipodi:rx="4.5456862"
-       sodipodi:ry="4.5456862"
-       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(-81.822349,-2.5253885)" />
-    <path
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#02ff00;stroke-width:0.78431582;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:3.13726322, 6.27452644;stroke-dashoffset:0;marker-start:none"
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
        d="m 246.47831,104.80378 0,342.3542"
        id="path6140-1-8-0"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
-       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#02ff00;stroke-width:0.78431582;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:3.13726322, 6.27452644;stroke-dashoffset:0;marker-start:none"
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
        d="m 344.56988,104.80378 0,342.3542"
        id="path6140-1-8-9"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        sodipodi:type="arc"
        style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
@@ -166,7 +195,10 @@
        sodipodi:rx="4.5456862"
        sodipodi:ry="4.5456862"
        d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(-81.676219,-28.601172)" />
+       transform="translate(-81.676219,-28.601172)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        sodipodi:type="arc"
        style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
@@ -176,7 +208,10 @@
        sodipodi:rx="4.5456862"
        sodipodi:ry="4.5456862"
        d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(-0.84448336,-28.727512)" />
+       transform="translate(-0.84448336,-28.727512)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        sodipodi:type="arc"
        style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
@@ -186,7 +221,10 @@
        sodipodi:rx="4.5456862"
        sodipodi:ry="4.5456862"
        d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(98.737098,-70.415)" />
+       transform="translate(98.737098,-70.415)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
        sodipodi:type="arc"
        style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
@@ -196,11 +234,148 @@
        sodipodi:rx="4.5456862"
        sodipodi:ry="4.5456862"
        d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
-       transform="translate(198.31869,-7.2220476)" />
+       transform="translate(198.31869,-7.2220476)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <path
-       style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       style="fill:none;stroke:#08ff00;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3, 9;stroke-dashoffset:0"
        d="m 63.63961,271.51427 c 53.53809,1.01015 81.82236,-1.01016 81.82236,-1.01016 31.31473,0 100.0051,-39.39595 100.0051,-39.39595 0,0 2.0203,0 0,0 28.28427,-20.20305 101.01525,60.60916 101.01525,60.60916"
        id="path7781"
-       inkscape:connector-curvature="0" />
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar2.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
+       d="m 156.236,571.14732 0,342.35417"
+       id="path6140-1-8-6"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.85671186;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#Arrow1Lend)"
+       d="m 35.514377,766.28218 401.722643,0"
+       id="path6140-5"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.7887693;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow1Lstart)"
+       d="m 74.612816,572.69434 0,337.14085"
+       id="path6140-1-0"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
+       d="m 256.35004,573.00948 0,342.35421"
+       id="path6140-1-8-0-4"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:#00ff0e;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.78431582000000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:3.13726321999999991, 6.27452643999999982;stroke-dashoffset:0;marker-start:none;opacity:0.5"
+       d="m 354.44161,573.00948 0,342.35421"
+       id="path6140-1-8-9-3"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       sodipodi:type="arc"
+       style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="path7317-9-5"
+       sodipodi:cx="146.97719"
+       sodipodi:cy="300.30362"
+       sodipodi:rx="4.5456862"
+       sodipodi:ry="4.5456862"
+       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
+       transform="translate(-71.804493,439.60454)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       sodipodi:type="arc"
+       style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="path7317-9-6-2"
+       sodipodi:cx="146.97719"
+       sodipodi:cy="300.30362"
+       sodipodi:rx="4.5456862"
+       sodipodi:ry="4.5456862"
+       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
+       transform="translate(9.5323228,414.22438)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       sodipodi:type="arc"
+       style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="path7317-9-0-5"
+       sodipodi:cx="146.97719"
+       sodipodi:cy="300.30362"
+       sodipodi:rx="4.5456862"
+       sodipodi:ry="4.5456862"
+       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
+       transform="translate(108.10375,433.14604)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       sodipodi:type="arc"
+       style="fill:#ff000b;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="path7317-9-61-3"
+       sodipodi:cx="146.97719"
+       sodipodi:cy="300.30362"
+       sodipodi:rx="4.5456862"
+       sodipodi:ry="4.5456862"
+       d="m 151.52287,300.30362 a 4.5456862,4.5456862 0 1 1 -9.09137,0 4.5456862,4.5456862 0 1 1 9.09137,0 z"
+       transform="translate(208.19042,460.98366)"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="opacity:1;fill:none;stroke:#10ff00;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.5999999;stroke-opacity:1;stroke-dasharray:3,9;stroke-dashoffset:0"
+       d="m 0.7803589,741.23521 c 53.5380881,1.01015 81.8223611,-1.01016 81.8223611,-1.01016 31.31473,0 100.0051,-39.39595 100.0051,-39.39595 0,0 2.0203,0 0,0 28.28427,-20.20305 101.01525,60.60916 101.01525,60.60916"
+       id="path7781-9"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="opacity:1;fill:none;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       d="m 74.285714,742.00504 c 53.928576,5 80.714286,-29.28572 82.499996,-28.57143 40.35715,-27.5 98.21429,19.64286 98.21429,19.64286 22.85714,22.5 100,28.92857 100,28.92857"
+       id="path7852"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:6.59999990000000025;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow1Mstart);marker-end:url(#Arrow1Mend)"
+       d="m 70,725.93361 -70,0"
+       id="path7854"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="28.571428"
+       y="713.79077"
+       id="text8246"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgspacevar4.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097"><tspan
+         sodipodi:role="line"
+         id="tspan8248"
+         x="28.571428"
+         y="713.79077"
+         style="font-size:16px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;font-family:Sans;-inkscape-font-specification:Sans">d</tspan></text>
   </g>
 </svg>
