@@ -554,6 +554,121 @@ Questa scelta è favorita anche dal fatto che, per tali algoritmi, un modo poco 
 
 Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non fa uso del gradiente \cite{NELDERMEAD}.
 
+Il funzionamento di questo algoritmo si basa sull'utilizzo del {\em simplesso}. Un simplesso $n$-dimensionale pu\`o essere visto come una generalizzazione, in uno spazio ad $n$ dimensioni, di quello che il triangolo \`e in due dimensioni ed il tetraedro in tre.
+Pi\`u precisamente si tratta dell'inviluppo convesso di $n+1$ punti che non tutti coplanari.
+Dato un valore iniziale per le variabili $\widehat{\mathbf{x}} = \left(\widehat{x}_1, \widehat{x}_2, \ldots , \widehat{x}_m\right)^\top$ l'algoritmo genera i seguenti $m+1$ vertici:
+\begin{math}
+v_1 = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_m\right)^\top, 
+% \end{equation*}
+% \begin{equation*}
+v_2 = \left(\widehat{x}_1 + \delta, \widehat{x}_2, .. , \widehat{x}_m\right)^\top, 
+% \end{equation*}
+% \begin{equation*}
+v_3 = \left(\widehat{x}_1, \widehat{x}_2 + \delta, .. , \widehat{x}_m\right)^\top, 
+% \end{equation*}
+% \begin{equation*}
+...
+% \end{equation*}
+% \begin{equation*}
+v_{m+1} = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_m + \delta \right)^\top
+% \end{equation*}
+\end{math}
+per un opportuno passo $\delta$.
+La funzione da minimizzare è valutata su tutti i vertici e viene individuato il vertice $\mathbf{W}$ su cui assume il valore più grande.
+A questo punto si applicano diverse trasformazioni geometriche quali riflessioni, espansioni o contrazioni per sostituire il vertice $\mathbf{W}$ con un nuovo vertice in cui la funzione assume un valore minore.
+Il procedimento viene ripetuto iterativamente fino a quando si riscontra una condizione di arresto, per esempio quando il simplesso \`e sufficientemente contratto attorno al punto di minimo.
+
+Come per tutti gli algoritmi di minimizzazione, le prestazioni del minimizzatore di Nelder-Mead sono fortemente influenzate dalla qualità della soluzione iniziale.
+Serve quindi un modo per fornire all'algoritmo una ragionevole stima di percorso, che verrà poi adeguatamente raffinata.
+
+Una possibile soluzione è quella di generare e valutare un certo numero di percorsi e utilizzare, come stima iniziale per il minimizzatore, quello a costo minimo.
+Questi percorsi possono essere ottenuti campionando in modo sistematico il valore dei punti di controllo per la curvatura.
+Ripetendo questa operazione per i diversi vettori di nodi previsti dalla classe di curvatura corrente, si può anche determinare quale sia la disposizione di nodi più promettente.
+Ovviamente anche questa è una soluzione sub-ottima, ma permette di risolvere in modo efficiente il problema del valore iniziale per la curvatura e la determinazione del vettore di nodi da utilizzare.
+
+\subsubsection{Precalcolo percorsi}
+
+Analizzando nel dettaglio la fase di calcolo della soluzione iniziale, si osserva che i percorsi generati dipendono solamente dalla classe corrente e dalla curvatura iniziale del veicolo.
+
+Si presenta quindi un'opportunità per velocizzare questa fase: precalcolare offline i percorsi.
+In particolare, definendo un'opportuna discretizzazione della curvatura iniziale $\kappa_0$ in tanti possibili valori $\left\{\kappa_0^1, \dots, \kappa_0^n\right\}$, è possibile precalcolare un insieme di percorsi per ogni classe e per ogni valore di curvatura iniziale.
+
+Così facendo si ottiene una {\em cache} di percorsi precalcolati, organizzati come una {\em Look-up table}: specificando la classe e la curvatura iniziale si accede a tutto l'insieme di percorsi precalcolati per questa combinazione di valori.
+
+Per velocizzare l'accesso alla tabella, è opportuno definire delle funzioni che mappino un qualsiasi valore di curvatura iniziale $\kappa_0$ in un valore $\overline{\kappa}_0 \in \left\{\kappa_0^1, \dots, \kappa_0^n\right\}$ in tempo costante, evitando cioè di fare una ricerca sequenziale per determinare in quale intervallo cade $\kappa_0$.
+Inoltre, gli stessi possibili valori di curvatura iniziale devono essere scelti attentamente.
+Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto contenuti inoltre, osservando la relazione tra raggio di curvatura e curvatura in figura \ref{imgrk}, la variazione del raggio di curvatura $\rho$ è massima per piccoli valori di $\kappa$.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgrk}
+	\caption{Relazione tra la curvatura ed il raggio di curvatura.\label{imgrk}}
+\end{figure}
+Per queste ragioni è necessario concentrare la maggior parte dei campioni di curvatura iniziale nei pressi di $\kappa = 0$.
+
+Prendendo anche in considerazione un aspetto legato all'implementazione, si ricerca una funzione invertibile $\Gamma : \bb{N} \mapsto \bb{R}$, che associ un valore di curvatura ad un indice intero che rappresenta il campione di curvatura iniziale.
+La funzione inversa $\Gamma^{-1}$ permette invece di ottenere l'indice del campione a partire da un valore continuo di curvatura.
+Inoltre questa funzione deve essere fortemente non-lineare, in modo da concentrare i campioni intorno all'origine.
+
+Sia $n$ il numero di campioni, si supponga che $n$ sia dispari e che:
+\begin{itemize}
+	\item il campione di indice zero corrisponda a curvatura nulla.
+	\item i primi $(n-1)/2$ campioni dopo lo 0 siano positivi.
+	\item i rimanenti $(n-1)/2$ campioni siano negativi.
+\end{itemize}}
+Per concentrare i campioni intorno a 0 è possibile utilizzare una funzione che abbia una zona quasi piatta ed un altra verticale.
+Una scelta possibile è quella di utilizzare la funzione $\tan$, di cui si può sfruttare anche la disparità per rappresentare i campioni negativi.
+
+Si concentri l'attenzione sui campioni positivi.
+Ponendo $\kappa_0 = 0$ con indice 0, si assume che l'indice $i$ sia $0 < i \le (n-1)/2$ nel caso di campioni positivi.
+Si definisce allora $\Gamma_+$ come:
+\begin{center}
+\begin{equation}
+\kappa = \beta \tan\left(i \alpha\right)
+\end{equation}
+\end{center}
+in cui $\alpha$ e $\beta$ sono dei parametri da determinare.
+Il coefficiente $\alpha$ viene scelto in modo che, in corrispondenza di $i=(n-1)/2$ la funzione $\tan$ sia a distanza $m$ dall'asintoto per $i \alpha=\pi/2$ (figura \ref{imgasynt1}).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgasynt1}
+	\caption{Determinazione $\alpha$.\label{imgasynt1}}
+\end{figure}
+La condizione diventa:
+\begin{center}
+\begin{equation}
+\alpha \frac{n-1}{2} + m = \frac{\pi}{2}
+\end{equation}
+\end{center}
+da cui:
+\begin{center}
+\begin{equation}
+\alpha = \frac{\pi-2m}{n-1}
+\end{equation}
+\end{center}
+Il parametro aggiuntivo $m$ permette di controllare la disposizione dei campioni in quanto sposta la zona di interesse della funzione a cavallo della variazione di pendenza.
+Il coefficiente $\beta$ viene invece utilizzato per scalare la funzione in modo che i campioni siano nell'intervallo corretto.
+Dovendo campionare tutte le possibili curvature inziali per il veicolo, la funzione $\Gamma_+$ deve restituire campioni nell'intervallo $[0,\;^V\kappa_{\max}]$.
+Si richiede quindi che il massimo della funzione, nel punto $\alpha (n-1)/2$, valga $\;^V\kappa_{\max}$:
+\begin{center}
+\begin{equation}
+\beta \tan\left(\alpha \frac{n-1}{2}\right) = \;^V\kappa_{\max}
+\end{equation}
+\end{center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
