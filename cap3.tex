@@ -96,7 +96,7 @@ in cui sono rimasti i seguenti contributi:
 L'unico vincolo da considerare è quello cinamicto $\xi_c$:
 \begin{center}
 \begin{equation}
-|u_\kappa| \le \kappa_{\max}
+|u_\kappa| \le ^V\kappa_{\max}
 \end{equation}
 \end{center}
 
@@ -110,7 +110,7 @@ Affinché questo valore possa essere usato per la minimizzazione, $\zeta$ deve d
 \'E necessario trovare una strategia per determinare la funzione $\Psi$ in modo semplice e computazionalmente efficiente.
 L'efficienza della valutazione è di importanza fondamentale per un'implementazione veloce in quanto questa fase costituisce, assieme alla generazione del percorso, l'operazione principale effettuata durante l'ottimizzazione.
 
-Per semplificare questo processo si faccia la seguente assunzione: i percorsi generati non violano il vincolo $\xi_c$ legato alla massima curvatura $\kappa_{\max}$.
+Per semplificare questo processo si faccia la seguente assunzione: i percorsi generati non violano il vincolo $\xi_c$ legato alla massima curvatura $^V\kappa_{\max}$.
 Questa ipotesi semplificativa alleggerisce la valutazione del costo di un percorso e ne migliora l'efficienza.
 L'assunzione è giustificabile in quanto la garanzia di non violazione di $\xi_c$ può essere fatta, in modo molto semplice ed efficiente, restringendo la ricerca a $\overline{U}_d^\kappa$ durante la fase di generazione dei percorsi, equazione \eqref{equdkline}.
 
@@ -341,6 +341,7 @@ La figura \ref{img3pointsproblem} mostra graficamente questo problema.
 Ovviamente il verificarsi di questa condizione dipende anche dalla forma della funzione che determina il potenziale, ma durante la sperimentazione questo problema si è osservato con quasi tutte le funzioni previste.
 Un modo per ovviare a questo inconveniente è associare, ad ogni stato, il massimo tra i potenziali campionati sui punti veicolo.
 Così facendo, la minimizzazione del potenziale massimo porta il veicolo a disporsi perfettamente al centro del gate.
+%TODO: qua posso mettere anche due parole sul fatto che questa tecnica porta il veicolo ad allinearsi con la direzione del gate.
 
 Un altro potenziale problema è legato alla valutazione di traiettorie che collidono per pochi stati con ostacoli.
 Si supponga di avere un percorso composto da un numero elevato di stati ($K \gg 1$), si vuole evitare che un percorso allineato col centro dei gate, ma che collide per un singolo stato con un ostacolo, venga preferito ad un altro che evita l'ostacolo, ma per fare ciò deve disallinearsi dal centro dei gate e accumula quindi un potenziale maggiore.
@@ -360,19 +361,19 @@ L'esistenza di questo limite inferiore sulla dimensione ci permette di garantire
 Indicato con $\Delta s^\prime$ lo spostamento tra un campione e l'altro, è necessario calcolare lo spostamento massimo dei punti veicolo.
 Considerando che, tra uno stato e l'altro, il veicolo si muove a curvatura (circa) costante, lo spostamento avviene su un arco di circonferenza.
 Quindi, oltre allo spostamento lineare $\Delta s^\prime$, ogni punto $p_{v, i}$ si muove di una quantità pari a $r_i \Delta \theta$, dove $r_i$ è la distanza del punto dal centro di rotazione (che coincide col centro del sistema di riferimento) e $\Delta \theta$ è la variazione dell'orientamento del veicolo.
-Considerando il caso peggiore, lo spostamento maggiore avviene sul punto a distanza maggiore $r_{\max}$, quando il veicolo effettua il maggiore cambiamento di orientamento: si muove con curvatura pari alla curvatura massima $\kappa_{\max}$.
-In questo caso la variazione d'orientamento è pari a $\Delta \theta_{\max} = \kappa_{\max} \Delta s^\prime$.
+Considerando il caso peggiore, lo spostamento maggiore avviene sul punto a distanza maggiore $r_{\max}$, quando il veicolo effettua il maggiore cambiamento di orientamento: si muove con curvatura pari alla curvatura massima $^V\kappa_{\max}$.
+In questo caso la variazione d'orientamento è pari a $\Delta \theta_{\max} =\;^V\kappa_{\max} \Delta s^\prime$.
 Indicando con $d^{\ca{O}}_{\min}$ la dimensione minima di un ostacolo, la condizione complessiva diventa:
 \begin{center}
 \begin{equation}
-\Delta s^\prime + r_{\max} \Delta s^\prime \kappa_{\max} < d^{\ca{O}}_{\min}
+\Delta s^\prime + r_{\max} \Delta s^\prime \; ^V\kappa_{\max} < d^{\ca{O}}_{\min}
 \end{equation}
 \end{center}
 in cui si è sfruttato il fatto che lo spostamento totale dovuto a due spostamenti $x$ e $y$ è $\le |x|+|y|$.
 Complessivamente quindi il requisito per garantire che l'intero percorso sia privo di collisioni è di prendere il passo di campionamento $\Delta s^\prime$ in modo tale che:
 \begin{center}
 \begin{equation}
-\Delta s^\prime \le \frac{d^{\ca{O}}_{\min}}{1 + r_{\max} \kappa_{\max} }
+\Delta s^\prime \le \frac{d^{\ca{O}}_{\min}}{1 + r_{\max} \;^V\kappa_{\max} }
 \end{equation}
 \end{center}
 
@@ -384,10 +385,12 @@ E bisogna notere che, una volta creata, la mappa può essere utilizzata per valu
 L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente ottimizzata ha una durata trascurabile rispetto alle altre fasi.
 Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo approccio risulta ideale per un implementazione real-time.
 
+Il componente appena esposto permette quindi, dato un percorso e il profilo di curvatura che l'ha generato, di determinare il valore della funzione $\Psi_1$ per poter effettuare il processo di minimizzazione.
+
 \FloatBarrier
 \subsection{Generazione Curvatura}
 
-Questa sezione tratta il componente {\em Generatore Percorsi}, fondamentale per la fase di pianificazione del percorso.
+Questa sezione tratta il componente {\em Generatore Percorsi}, fondamentale per la prima fase di pianificazione.
 
 Il compito di questo modulo è, dato un insieme di parametri (ancora da stabilire), restituire il percorso seguito dall'auto.
 In riferimento al sistema \eqref{eq:systemonspace}, il percorso dell'auto è determinato dalla funzione $u_\kappa$ e dallo stato iniziale.
@@ -417,7 +420,7 @@ Imposti questi vincoli, al sistema rimane un ulteriore grado di libertà che pu�
 La figura \ref mostra un esempio di nodi, punti di controllo e relativa spline.
 Il percorso della vettura è poi ottenuto per integrazione, con il sistema \eqref{eq:systemonspace}, ed è mostrato in figura \ref.
 
-Per assicurarsi che $u_\kappa \in \overline{U}_d^\kappa$ è sufficiente controllare che la condizione $\kappa \le \kappa_{\max}$ valga per ogni campione di curvatura.
+Per assicurarsi che $u_\kappa \in \overline{U}_d^\kappa$ è sufficiente controllare che la condizione $\kappa \le \;^V\kappa_{\max}$ valga per ogni campione di curvatura.
 
 Per definire in modo preciso $U_d^\kappa$ è necessario determinare anche il numero e la posizione dei nodi.
 
@@ -471,9 +474,6 @@ Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura ch
 Va notato però che i vari $U^\kappa_{d, i}$ sono spazi differenti, quindi è necessario condurre la ricerca in ognuno separatamente.
 Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi non comporta un aumento esponenziale della complessità (a differenza dell'aumento del numero di gradi di libertà) quindi questa aggiunta è accettabile. %introdurre $P$ vettori di noti differenti comporta 
 
-%TODO tanti problemi, una sola soluzione: (1) la distanza di pianificazione dipende dalla velocità corrente, (2) anche volendo ignorare i vincoli dinamici non sarebbe safe curvare a manetta agli 80Km/h --> classi di curvatura.
-%TODO parlo delle classi di curvatura, cosa determinano.
-
 Rimangono da trattare ancora alcuni problemi che, come si vedrà, avranno una soluzione comune.
 
 La prima questione aprta è la necessità di fissare la distanza di pianificazione, ovvero il numero di campioni di $u_\kappa$.
@@ -483,7 +483,76 @@ Variando la lunghezza del profilo di curvatura, cambia necessariamente anche la 
 In particolare, per lunghe distanze di pianificazione, i nodi devono essere più spaziati tra loro; questo corrisponde ad una perdida di manovrabilità locale della funzione di curvatura.
 Questo effetto secondario, però, non rappresenta un problema perchè conforme con la dinamica del veicolo: procedendo ad alte velocità si vogliono evitare brusche manovre e repentini cambiamenti di direzione.
 Questa considerazione porta direttamente al secondo problema, esprimibile con la seguente domanda: è davvero possibile ignorare completamente i vincoli dinamici dell'auto in questa fase?
+Nella sezione \ref{secdisaccoppiamento}, è stato esposto questo approccio in cui i vincoli dinamici vengono considerati solo nella seconda fase: quella di selezione della velocità.
+Questo era giustificato dal fatto che la velocità viene {\em appositamente} scelta per assicurare la non-violazione di questi vincoli.
+Tuttavia, come viene evidenziato anche dai vincoli dinamici stessi, il sistema non può cambiare istantaneamente velocità.
+Si supponga quindi di viaggiare ad una velocità di 20m/s; partendo da una velocità così elevata è sconsigliabile imporre una curvatura pari a $^V\kappa_{\max}$, anche in previsione di frenare.
+Il problema, ancora una volta, è che per l'approccio adottato, in questa fase si è ancora totalmente ignoranti della futura velocità dell'auto.
+In questo caso, però, stabilire la curvatura massima in funzione della velocità iniziale è una scelta troppo limitante.
 
+Serve quindi un meccanismo che permetta di imporre dei limiti ragionevoli alla curvatura, aderendo però ancora all'approccio del disaccoppiamento percorso-velocità.
+
+La soluzione pensata per questo problema è quella di introdurre delle ``classi di percorso''.
+Queste classi raggruppano i percorsi, a seconda della velocità iniziale, in diversi scaglioni.
+Ogni classe definisce poi alcuni attributi per tutti i percorsi che vi appartengono, in particolare vengono stabilite le seguenti proprietà:
+\begin{enumerate}
+	\item Intervallo di velocità per quella classe $(v_{\min}, v_{max}]$.
+	\item Distanza di pianificazione $d$.
+	\item Curvatura massima $\kappa_{\max}$.
+	\item Diversi vettori di nodi che determinano i vari spazi $U^\kappa_{d, i}$.
+\end{enumerate}
+Le velocità massima e minima non rappresentano dei limiti per la pianificazione di accelerazione, ma vengono semplicemente utilizzate tramite la velocità iniziale per determinare la classe d'appartenenza.
+La distanza di pianificazione viene scelta in modo concorde alla massima velocità della classe; avendo fissato la risoluzione spaziale dei campioni $\Delta s$, questo valore determina il numero di campioni nel profilo $u_\kappa$.
+La curvatura massima della classe $\kappa_{\max}$ viene determinata utilizzando il valore $a_{c\max}$ e la massima velocità della classe precedente (ordinate in modo crescente con la velocità iniziale); in questo modo ci si assicura che il veicolo non esegua manovre pericolose, lasciando al contempo una manovrabilità tale da permettere all'auto di pianificare una frenata che permetta di cambiare la classe di percorsi pianificati.
+Infine ogni classe definisce diversi vettori di nodi per le spline, determinando effettivamente diversi spazi $U^\kappa_{d, i}$ per ogni classe.
+
+Sono state introdotte 4 classi, identificate tramite le lettere A, B, C e D in ordine crescente di velocità iniziale.
+La tabella seguente riassume le caratteristiche di ciascuna classe utilizzando $a_{c\max} = 2 m/s^2$:
+\begin{table}[h]
+\centering
+\begin{tabular}{|l||c|c|c|c|}
+    \hline
+    Classe	& $v_{\min}\;[m/s]$ 	&	$v_{\max}\;[m/s]$	&	$d\;[m]$	&	$\kappa_{\max}\;[m^{-1}]$	\\\hline
+    A		&	0					&	5					&	20			&	0.2							\\\hline
+    B		&	5					&	10					&	40			&	0.08						\\\hline
+    C		&	10					&	15					&	50			&	0.02						\\\hline
+    D		&	15					&	20					&	60			&	0.009						\\\hline
+\end{tabular}
+\caption{Riassunto caratteristiche delle classi di percorso.\label{tabclasses}}
+\end{table}
+
+Per la curvatura massima della classe A (che non ha una  ``classe precedente'') è stato utilizzato il valore di $^V\kappa_{\max}$ che per BRAiVE vale 0.2.
+Complessivamente quindi il meccanismo delle classi di percorso fornisce una soluzione approssimata al problema dell'imposizione dei vincoli dinamici nella fase di pianificazione del percorso.
+
+Riassumento, tramite il componente appena esposto è possibile, fissata la velocità (quindi la classe) e la curvatura iniziali, determinare il percorso dell'auto in funzione di 3 parametri (punti di controllo della spline) e del vettori di nodi.
+
+\FloatBarrier
+\subsection{Ottimizzatore}
+
+A questo punto sono stati introdotti tutti i moduli che vengono utilizzati durante il processo di ottimizzazione vero e proprio.
+In particolare il componente {\em Generatore percorsi} permette di ottenere un percorso in funzione delle condizioni iniziali, della gliglia di nodi e di un vettore di 3 parametri.
+Il componente {\em Valutatore percorsi} permette invece di attribuire un costo ad ogni percorso, pari al valore della funzione $\Psi_1$.
+
+Avendo a disposizione queste due funzionalità è possibile realizzare una strategia di ottimizzazione coerente.
+%Con un analisi del problema, risulta evidente che serve un algoritmo di ottimizzazione {\em multidimensionale}
+Per selezionare opportunamente l'algoritmo di ottimizzazione è necessario condurre un analisi del problema per evidenziarne le caratteristiche.
+In riferimento a quanto esposto fino ad ora, è possibile stabilire che il problema presenta le seguenti caratteristiche:
+\begin{enumerate}
+	\item {\em Multidimensionale}: l'ottimizzazione avviene in uno spazio di 3 parametri (una volta fissato il vettore dei nodi, problema che verrà affrontato in seguito), quindi è evidente che deve essere impiegato un algoritmo multidimensionale.
+	\item {\em Vincolato}: la ricerca si deve svolgere in uno spazio vincolato.
+	In particolare il valore dei punti di controllo deve essere tale da forzare ogni campione di curvatura ad essere  $\le \kappa_{\max}$, in cui il valore massimo è definito dalla classe corrente.
+	\'E necessario quindi svolgere la ricerca in un dominio $D \subset \bb{R}^3$. 
+	\item {\em Singolo-obbiettivo}: la funzione da ottimizzare è $\Psi_1:D\subset \bb{R}^3 \mapsto \bb{R}$. I diversi contributi vengono combinati in un singolo valore, quindi è necessario ottimizzare un solo obbiettivo.
+	\item {\em Non-lineare}: della funzione $\Psi_1$ non è nota l'espressione analitica, ma viene valutata tramite una tecnica {\em black-box}.
+	\'E tuttavia evidente che non si tratti di una funzione lineare.
+\end{enumerate}
+
+Inoltre, non essendo nota l'espressione analitica di $\Psi_1$, il calcolo dello Jacobiano deve essere effettuato per via numerica.
+La sua determinazione, tuttavia, è soggetta ad un forte rumore poichè, a seconda dei nodi, una piccola modifica nel profilo di curvatura può causare uno spostamento notevole del percorso corrispondente.
+Per questa ragione è preferibile utilizzare un algoritmo di ottimizzazione che non faccia uso del gradiente della funzione da ottimizzare.
+Questa scelta è favorita anche dal fatto che, per tali algoritmi, un modo poco elegante, ma efficace, per imporre i vincoli di ricerca è porre a $+\infty$ il valore della funzione fuori dal dominio previsto; questo approccio non può invece funzionare con un algoritmo che fa uso del gradiente.
+
+Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non fa uso del gradiente \cite{NELDERMEAD}.
 
 
 

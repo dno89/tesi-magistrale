@@ -402,7 +402,7 @@ Inoltre per ragioni meccaniche l'angolo di sterzata viene solitamente limitato a
 Ne deriva quindi un vincolo sull'attuazione, ovvero $|\phi| < \phi_{\max}$.
 Da notare che limitare l'angolo massimo di sterzata significa anche imporre un raggio minimo di curvatura $\left|\rho\right|_{\min} = L / \tan\phi_{\max}$.
 
-Si introduca il concetto di {\em curvatura del veicolo} $\kappa = 1/\rho$, ovvero il reciproco del raggio di curvatura; il raggio minimo di curvatura implica che ci sia una curvatura massima $\kappa_{\max}$, quindi $|\kappa| < \kappa_{\max}$.
+Si introduca il concetto di {\em curvatura del veicolo} $\kappa = 1/\rho$, ovvero il reciproco del raggio di curvatura; il raggio minimo di curvatura implica che ci sia una curvatura massima $^V\kappa_{\max}$, quindi $|\kappa| < ^V\kappa_{\max}$.
 
 Riprendendo l'equazione \eqref{eqf3}, introducendo la curvatura del veicolo si ottiene:
 \begin{center}
@@ -436,17 +436,18 @@ Il sistema complessivo è descritto da:
 \dot{\theta} = u_v u_\kappa
 \end{array}\right. \wedge
 \left\{\begin{array}{l}
-|u_\kappa| \le \kappa_{\max}\\
+|u_\kappa| \le ^V\kappa_{\max}\\
 0 \le u_v \le v_{\max}
 \end{array}\right.
 \end{equation}
 \end{center}
 
 Il modello così ottenuto è conosciuto come modello semplice di Dubins \cite{DUBINS}.
-La condizione affinché una traiettoria sia fisicamente realizzabile tramite questo modello è che il percorso sia continuo e differenziabile, di curvatura al più $\kappa_{\max}$ \cite{COWALGI}.
+La condizione affinché una traiettoria sia fisicamente realizzabile tramite questo modello è che il percorso sia continuo e differenziabile, di curvatura al più $^V\kappa_{\max}$ \cite{COWALGI}.
 Quindi, com'era naturale aspettarsi, la condizione di eseguibilità fisica corrisponde ad una continuità delle azioni $u_v$ e $u_\kappa$. %FIXME???
 
 \subsection{Vincoli dinamici}
+\label{subsec:vincolidinamici}
 
 Sebbene i vincoli cinematici forniscano una buona base per stabilire la realizzabilità di un percorso, l'esigenza di guidare l'auto a velocità elevate (requisito funzionale \ref{itmhighspeed}) pone la necessità di considerare parzialmente anche la dinamica del veicolo. %, per ragioni di sicurezza è necessario considerare anche
 Tuttavia la derivazione del modello dinamico completo dell'automobile è volutamente evitata: violerebbe il requisito architetturale \ref{itmarchind}.
@@ -488,7 +489,7 @@ A questo punto bisogna introdurre anche uno stadio di integrazione per ottenere 
 \dot{\theta} = v u_\kappa
 \end{array}\right. \wedge
 \left\{\begin{array}{l}
-|u_\kappa| \le \kappa_{\max}\\
+|u_\kappa| \le ^V\kappa_{\max}\\
 0 \le v \le v_{\max}\\
 v^2 |u_\kappa| \le a_{c\max}\\
 a_{\min} \le u_a \le a_{\max}
@@ -513,7 +514,7 @@ Lo spazio così ottenuto viene chiamato {\em spazio delle fasi}, indicato con \c
 %\dot{\theta} = v \kappa
 %\end{array}\right. \wedge
 %\left\{\begin{array}{l}
-%|\kappa| \le \kappa_{\max}\\
+%|\kappa| \le ^V\kappa_{\max}\\
 %0 \le v \le v_{\max}\\
 %a_{\min} \le u_a \le a_{\max}\\
 %| u_{\kappa^\prime}| \le \dot{\kappa}_{\max}
@@ -711,11 +712,11 @@ Si definisce quindi una distanza massima di pianificazione $s_{\max}$ e l'interv
 Il percorso continuo $\tau: S \mapsto \ca{C}_{free}$, privo di collisioni con gli ostacoli statici, verrà trovato ricercando un profilo di curvatura $\tilde{u}_\kappa(s) : S \mapsto \kappa$, che associa una curvatura alla distanza percorsa dall'auto.
 Ad opera del disaccoppiamento anche lo spazio dei controlli $U$ viene separato in due componenti $U=U^\kappa \times U^a$ relative a curvatura e accelerazione.
 Come già discusso nella sezione \ref{seckindyn}, il controllo è in realtà costituito da una legge discreta ${u}_\kappa(j): j \mapsto \kappa$ (definita con la corrispondenza $u_\kappa(j) = \tilde{u}_\kappa(j\Delta s)$), con $u_\kappa$ appartenente ad un opportuno sottospazio $U^\kappa_d$ delle funzioni di curvatura continue.
-Per imporre il vincolo cinematico $\left|u_\kappa\right| \le \kappa_{\max}$ è sufficiente restringere $u_\kappa$ ad un sottospazio $\overline{U}_d$ tale che:
+Per imporre il vincolo cinematico $\left|u_\kappa\right| \le ^V\kappa_{\max}$ è sufficiente restringere $u_\kappa$ ad un sottospazio $\overline{U}_d$ tale che:
 \begin{center}
 \begin{equation}
 \label{equdkline}
-\overline{U}_d^\kappa = \left\{u_\kappa \in U_d \mid \left|u_\kappa(j)\right| \le \kappa_{\max}, \forall j\right\}
+\overline{U}_d^\kappa = \left\{u_\kappa \in U_d \mid \left|u_\kappa(j)\right| \le ^V\kappa_{\max}, \forall j\right\}
 \end{equation}
 \end{center}
 

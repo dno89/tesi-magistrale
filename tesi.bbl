@@ -166,6 +166,11 @@ M.~Morari, C.~Garcia e D.~M. Prett.
 \newblock {Model predictive control: Theory and practice—A survey}.
 \newblock {\em Automatica\/}, vol.~25(3):pp.~335--348, 1989.
 
+\bibitem{NELDERMEAD}
+J.~A. Nelder e R.~Mead.
+\newblock A simplex method for function minimization.
+\newblock {\em Computer Journal\/}, vol.~7:pp.~308--313, 1965.
+
 \bibitem{ERSO_ASR08}
 E.~R.~S. Observatory.
 \newblock Annual statistical report, 2008.

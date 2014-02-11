@@ -23,7 +23,7 @@
 \contentsline {subsection}{\numberline {2.2.2}Vincoli dinamici}{38}{subsection.2.2.2}
 \contentsline {section}{\numberline {2.3}Pianificazione con vincoli cinematici e dinamici}{39}{section.2.3}
 \contentsline {section}{\numberline {2.4}Tempo varianza}{40}{section.2.4}
-\contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento temporale}{40}{subsection.2.4.1}
+\contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento percorso-velocit\IeC {\`a}}{40}{subsection.2.4.1}
 \contentsline {section}{\numberline {2.5}Applicazione del disaccoppiamento percorso-velocit\IeC {\`a}}{42}{section.2.5}
 \contentsline {section}{\numberline {2.6}Definizione formale del problema di pianificazione}{44}{section.2.6}
 \contentsline {chapter}{\numberline {3}Algoritmo sviluppato}{46}{chapter.3}
@@ -34,6 +34,7 @@
 \contentsline {subsubsection}{Creazione della mappa}{53}{section*.50}
 \contentsline {subsubsection}{Accumulazione del potenziale}{55}{section*.55}
 \contentsline {subsection}{\numberline {3.1.4}Generazione Curvatura}{58}{subsection.3.1.4}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{62}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{63}{appendix*.60}
-\contentsline {chapter}{Bibliografia}{64}{appendix*.60}
+\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{62}{subsection.3.1.5}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{64}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{65}{appendix*.61}
+\contentsline {chapter}{Bibliografia}{66}{appendix*.61}
