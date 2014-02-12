@@ -524,7 +524,7 @@ La tabella seguente riassume le caratteristiche di ciascuna classe utilizzando $
 Per la curvatura massima della classe A (che non ha una  ``classe precedente'') è stato utilizzato il valore di $^V\kappa_{\max}$ che per BRAiVE vale 0.2.
 Complessivamente quindi il meccanismo delle classi di percorso fornisce una soluzione approssimata al problema dell'imposizione dei vincoli dinamici nella fase di pianificazione del percorso.
 
-Riassumento, tramite il componente appena esposto è possibile, fissata la velocità (quindi la classe) e la curvatura iniziali, determinare il percorso dell'auto in funzione di 3 parametri (punti di controllo della spline) e del vettori di nodi.
+Riassumento, tramite il componente appena esposto è possibile, fissata la velocità (quindi la classe) e la curvatura iniziali, determinare il percorso dell'auto in funzione di un vettore di 3 parametri ${\bf \eta} = (\eta_1, \eta_2, \eta_3)$ (i punti di controllo della spline) e del vettori di nodi.
 
 \FloatBarrier
 \subsection{Ottimizzatore}
@@ -548,29 +548,29 @@ In riferimento a quanto esposto fino ad ora, è possibile stabilire che il probl
 \end{enumerate}
 
 Inoltre, non essendo nota l'espressione analitica di $\Psi_1$, il calcolo dello Jacobiano deve essere effettuato per via numerica.
-La sua determinazione, tuttavia, è soggetta ad un forte rumore poichè, a seconda dei nodi, una piccola modifica nel profilo di curvatura può causare uno spostamento notevole del percorso corrispondente.
-Per questa ragione è preferibile utilizzare un algoritmo di ottimizzazione che non faccia uso del gradiente della funzione da ottimizzare.
+La sua determinazione, tuttavia, è soggetta ad un forte rumore poichè, a seconda della disposizione dei nodi, una piccola modifica nel profilo di curvatura può causare uno spostamento notevole del percorso corrispondente.
+Per questa ragione è preferibile utilizzare un algoritmo di ottimizzazione che non faccia uso del gradiente.
 Questa scelta è favorita anche dal fatto che, per tali algoritmi, un modo poco elegante, ma efficace, per imporre i vincoli di ricerca è porre a $+\infty$ il valore della funzione fuori dal dominio previsto; questo approccio non può invece funzionare con un algoritmo che fa uso del gradiente.
 
-Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non fa uso del gradiente \cite{NELDERMEAD}.
+Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non richiede la conoscenza del gradiente \cite{NELDERMEAD}.
 
 Il funzionamento di questo algoritmo si basa sull'utilizzo del {\em simplesso}. Un simplesso $n$-dimensionale pu\`o essere visto come una generalizzazione, in uno spazio ad $n$ dimensioni, di quello che il triangolo \`e in due dimensioni ed il tetraedro in tre.
 Pi\`u precisamente si tratta dell'inviluppo convesso di $n+1$ punti che non tutti coplanari.
-Dato un valore iniziale per le variabili $\widehat{\mathbf{x}} = \left(\widehat{x}_1, \widehat{x}_2, \ldots , \widehat{x}_m\right)^\top$ l'algoritmo genera i seguenti $m+1$ vertici:
+Dato un valore iniziale per le variabili $\widehat{\mathbf{x}} = \left(\widehat{x}_1, \widehat{x}_2, \ldots , \widehat{x}_n\right)^\top$ l'algoritmo genera i seguenti $n+1$ vertici:
 \begin{math}
-v_1 = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_m\right)^\top, 
+v_1 = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_n\right)^\top, 
 % \end{equation*}
 % \begin{equation*}
-v_2 = \left(\widehat{x}_1 + \delta, \widehat{x}_2, .. , \widehat{x}_m\right)^\top, 
+v_2 = \left(\widehat{x}_1 + \delta, \widehat{x}_2, .. , \widehat{x}_n\right)^\top, 
 % \end{equation*}
 % \begin{equation*}
-v_3 = \left(\widehat{x}_1, \widehat{x}_2 + \delta, .. , \widehat{x}_m\right)^\top, 
+v_3 = \left(\widehat{x}_1, \widehat{x}_2 + \delta, .. , \widehat{x}_n\right)^\top, 
 % \end{equation*}
 % \begin{equation*}
 ...
 % \end{equation*}
 % \begin{equation*}
-v_{m+1} = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_m + \delta \right)^\top
+v_{n+1} = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_n + \delta \right)^\top
 % \end{equation*}
 \end{math}
 per un opportuno passo $\delta$.
@@ -584,20 +584,35 @@ Serve quindi un modo per fornire all'algoritmo una ragionevole stima di percorso
 Una possibile soluzione è quella di generare e valutare un certo numero di percorsi e utilizzare, come stima iniziale per il minimizzatore, quello a costo minimo.
 Questi percorsi possono essere ottenuti campionando in modo sistematico il valore dei punti di controllo per la curvatura.
 Ripetendo questa operazione per i diversi vettori di nodi previsti dalla classe di curvatura corrente, si può anche determinare quale sia la disposizione di nodi più promettente.
-Ovviamente anche questa è una soluzione sub-ottima, ma permette di risolvere in modo efficiente il problema del valore iniziale per la curvatura e la determinazione del vettore di nodi da utilizzare.
+Ovviamente anche questa è una soluzione sub-ottima, ma permette di risolvere in modo efficiente il problema del valore iniziale per i parametri $\eta$ e della determinazione del vettore di nodi da utilizzare.
+
+\'E importante notare che questo insieme di percorsi iniziali deve coprire, in modo abbastanza grezzo, tutte le manovre eseguibili dal veicolo.
+Infatti lo scopo è soltanto quello di ottenere una stima iniziale da cui portare avanti il processo di ottimizzazione.
+
+Riassumendo l'algoritmo di ottimizzazione prevede i seguenti passi:
+\begin{enumerate}
+	\item Valutazione di un insieme opportuno di percorsi iniziali.
+	Viene individuato il percorso a costo minimo $p_i$ con il relativo vettore di parametri $\eta_i = (\eta_{i_1}, \eta_{i_2}, \eta_{i_3})$.
+	La griglia di nodi usata per generarlo determina lo spazio $\overline{U_{d, i}^\kappa}$ in cui verrà ricercato il profilo $u_\kappa$.
+	\item Partendo dalla soluzione iniziale $\eta_i$ viene effettuato il processo di minimizzazione tramite l'algoritmo di Nelder-Mead.
+	Il minimizzatore viene eseguito fino a riscontrare una condizione d'arresto, ma non oltre un numero massimo di iterazioni.
+\end{enumerate}
+L'output finale di questa fase è quindi il percorso ottimo $p^*$ ed il profilo di curvatura $u_\kappa^*$ che l'ha generato.
+
+La seguente sezione affronta il problema della generazione efficiente delle soluzioni iniziali.
 
 \subsubsection{Precalcolo percorsi}
 
 Analizzando nel dettaglio la fase di calcolo della soluzione iniziale, si osserva che i percorsi generati dipendono solamente dalla classe corrente e dalla curvatura iniziale del veicolo.
 
 Si presenta quindi un'opportunità per velocizzare questa fase: precalcolare offline i percorsi.
-In particolare, definendo un'opportuna discretizzazione della curvatura iniziale $\kappa_0$ in tanti possibili valori $\left\{\kappa_0^1, \dots, \kappa_0^n\right\}$, è possibile precalcolare un insieme di percorsi per ogni classe e per ogni valore di curvatura iniziale.
+In particolare, definendo un'opportuna discretizzazione della curvatura iniziale $\kappa_0$ in tanti possibili valori $\left\{\kappa_0^1, \dots, \kappa_0^n\right\}$, è possibile precalcolare un insieme di percorsi per ogni classe e per ogni valore di curvatura iniziale del veicolo.
 
-Così facendo si ottiene una {\em cache} di percorsi precalcolati, organizzati come una {\em Look-up table}: specificando la classe e la curvatura iniziale si accede a tutto l'insieme di percorsi precalcolati per questa combinazione di valori.
+Così facendo si ottiene una {\em cache} di percorsi precalcolati, organizzati come una {\em Look-up table}: specificando la classe e la curvatura iniziale si accede a tutto l'insieme di percorsi precalcolati per quella combinazione di valori.
 
-Per velocizzare l'accesso alla tabella, è opportuno definire delle funzioni che mappino un qualsiasi valore di curvatura iniziale $\kappa_0$ in un valore $\overline{\kappa}_0 \in \left\{\kappa_0^1, \dots, \kappa_0^n\right\}$ in tempo costante, evitando cioè di fare una ricerca sequenziale per determinare in quale intervallo cade $\kappa_0$.
+Per velocizzare l'accesso alla tabella, è opportuno definire delle funzioni che mappino un qualsiasi valore di curvatura iniziale $\kappa_0$ in un valore $\overline{\kappa}_0 \in \left\{\kappa_0^0, \dots, \kappa_0^{n-1}\right\}$ in tempo costante, evitando cioè di fare una ricerca sequenziale per determinare in quale intervallo cade $\kappa_0$.
 Inoltre, gli stessi possibili valori di curvatura iniziale devono essere scelti attentamente.
-Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto contenuti inoltre, osservando la relazione tra raggio di curvatura e curvatura in figura \ref{imgrk}, la variazione del raggio di curvatura $\rho$ è massima per piccoli valori di $\kappa$.
+Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto contenuti ed inoltre, osservando la relazione tra raggio di curvatura e curvatura in figura \ref{imgrk}, la variazione del raggio di curvatura $\rho$ è massima per piccoli valori di $\kappa$.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imgrk}
@@ -605,16 +620,17 @@ Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto co
 \end{figure}
 Per queste ragioni è necessario concentrare la maggior parte dei campioni di curvatura iniziale nei pressi di $\kappa = 0$.
 
-Prendendo anche in considerazione un aspetto legato all'implementazione, si ricerca una funzione invertibile $\Gamma : \bb{N} \mapsto \bb{R}$, che associ un valore di curvatura ad un indice intero che rappresenta il campione di curvatura iniziale.
-La funzione inversa $\Gamma^{-1}$ permette invece di ottenere l'indice del campione a partire da un valore continuo di curvatura.
-Inoltre questa funzione deve essere fortemente non-lineare, in modo da concentrare i campioni intorno all'origine.
+Prendendo anche in considerazione un aspetto legato all'implementazione, è possibile associare ad ogni campione $\{\kappa_0^0, \dots, \kappa_0^{n-1}\}$ un numero intero in $\{0, \dots, n-1\}$ secondo la relazione $\kappa_0^i \mapsto i$ (dal punto di vista dell'implementazione questo numero intero viene utilizzato per indicizzare l'elemento).
+Si ricerca quindi una funzione invertibile $\Gamma : \bb{N} \mapsto \bb{R}$, che associ ad ogni indice il relativo campione di curvatura.
+La funzione inversa $\Gamma^{-1}$ permette invece di ottenere l'indice del campione più prossimo a partire da un qualsiasi valore di curvatura.
 
+Questa funzione deve essere fortemente non-lineare, in modo da concentrare i campioni intorno all'origine.
 Sia $n$ il numero di campioni, si supponga che $n$ sia dispari e che:
 \begin{itemize}
 	\item il campione di indice zero corrisponda a curvatura nulla.
 	\item i primi $(n-1)/2$ campioni dopo lo 0 siano positivi.
 	\item i rimanenti $(n-1)/2$ campioni siano negativi.
-\end{itemize}}
+\end{itemize}
 Per concentrare i campioni intorno a 0 è possibile utilizzare una funzione che abbia una zona quasi piatta ed un altra verticale.
 Una scelta possibile è quella di utilizzare la funzione $\tan$, di cui si può sfruttare anche la disparità per rappresentare i campioni negativi.
 
@@ -654,18 +670,108 @@ Si richiede quindi che il massimo della funzione, nel punto $\alpha (n-1)/2$, va
 \beta \tan\left(\alpha \frac{n-1}{2}\right) = \;^V\kappa_{\max}
 \end{equation}
 \end{center}
+da cui:
+\begin{center}
+\begin{equation}
+\beta = \frac{\;^V\kappa_{\max}}{tan\left(\alpha \frac{n-1}{2}\right)}
+\end{equation}
+\end{center}
 
+Questi stessi coefficienti sono validi anche per la porzione negativa della funzione $\Gamma_-$, che è definita come:
+\begin{center}
+\begin{equation}
+\Gamma_- = \beta \tan\left(-\alpha \left(i-\frac{n-1}{2}\right)\right)
+\end{equation}
+\end{center}
+per $(n-1)/2 < i \le (n-1)$.
 
+Complessivamente allora la funzione $\Gamma$ vale:
+\begin{center}
+\begin{equation}
+\Gamma(i) = \left\{ \begin{array}{l c r}
+0 & \text{se} & i=0\\
+\Gamma_+ & \text{se} & 0 < i \le \frac{n-1}{2}\\
+\Gamma_- & \text{se}  & \frac{n-1}{2} < i \le n-1
+\end{array}\right.
+\end{equation}
+\end{center}
+\'E possibile ricavare la funzione $\Gamma^{-1}$ come:
+\begin{center}
+\begin{equation}
+\Gamma^{-1}(\kappa) = \left\{ \begin{array}{l c r}
+0 & \text{se} & \kappa=0\\
+\lfloor\frac{\tan^{-1}\left(\frac{\kappa}{\beta}\right)}{\alpha}\rfloor & \text{se} & \kappa > 0\\
+\frac{n-1}{2} - \lfloor\frac{\tan^{-1}\left(\frac{\kappa}{\beta}\right)}{\alpha}\rfloor & \text{se}  & \kappa < 0
+\end{array}\right.
+\end{equation}
+\end{center}
 
+La figura \ref{imggamma} mostra la funzione $\Gamma$ per $n=201$, $\alpha=0.01428$ e $\beta=0.028$.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imggamma}
+	\caption[La funzione $\Gamma$]{La funzione $\Gamma$. In rosso la parte $\Gamma_+$, in verde $\Gamma_-$ ed in blu la proiezione di campioni sull'asse.\label{imggamma}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imggammainverse}
+	\caption[La funzione $\Gamma^{-1}$]{La funzione $\Gamma^{-1}$.\label{imggammainverse}}
+\end{figure}
+In rosso è raffigurata la parte $\Gamma_+$, in verde $\Gamma_-$ ed in blu la proiezione di campioni sull'asse.
+Si noti come i campioni sono molto più densi intorno a 0, rispetto alle regioni di bordo.
+In figura \ref{imggammainverse} è mostrata invece la funzione $\Gamma^{-1}$ a cui sono state aggiunte due regioni di ``saturazione'' per cui tutti i valori $\kappa > \;^V\kappa_{\max}$ vengono mappati in $(n-1)/2$, mentre tutti i $\kappa < -\;^V\kappa_{\max}$ corrispondono all'indice $n-1$.
 
+L'utilizzo di queste funzioni rende estremamente veloce l'accesso alla {\em cache} di percorsi.
 
+Per quanto riguarda gli effettivi profili precalcolati è possibile fare un campionamento esaustivo dello spazio dei parametri $\bf \eta$ per ogni vettore di nodi.
+Va ricordato ancora una volta che lo scopo dei percorsi precalcolati è quello di coprire, in modo grezzo e approssimato, tutto lo spettro delle manovre eseguibili dal veicolo.
+Per considerazioni derivate dall'esperienza, è importante includere sempre dei profili di curvatura che si annullano, corrispondenti a percorsi con tratti rettilinei.
+Nel processo di campionamento, quindi, il valore di controllo 0 ha un ruolo ``speciale'' e viene sempre inserito tra i possibili valori provati.
+Cambiando la strategia di campionamento è possibile generare {\em cache} che differiscono per dimensione e numero di percorsi.
 
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgprecomputeda0}
+	     \caption{\label{imgprecomputeda0}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgprecomputedb0}
+		\caption{\label{imgprecomputedb0}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgprecomputedc0}
+		\caption{\label{imgprecomputedc0}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgprecomputedd0}
+		\caption{\label{imgprecomputedd0}}
+	\end{subfigure}
+	\caption{Percorsi precalcolati per curvatura $\kappa_0 = 0$ e classe (a) A, (b) B, (c) C e (d) D. \label{imgprecomputed0}}
+\end{figure}
+Prendendo d'esempio una {\em cache} utilizzata in fase di test, la figura \ref{imgprecomputed0} mostra i percorsi precalcolati per la curvatura iniziale $\kappa_0 = 0$ e le varie classi di percorso.
+Si noti come i percorsi sono sempre più dolci all'aumentare della velocità (quindi della classe).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgprecomputeda02}
+	\caption{Percorsi di classe A precalcolati per $\kappa_0 = 0.2$.\label{imgprecomputeda02}}
+\end{figure}
+In figura \ref{imgprecomputeda02} si vedono invece i percorsi precalcolati per $\kappa_0 = 0.2$, si noti come le traiettorie tendono prevalentemente a sinistra.
 
+Un altra considerazione deve essere fatta sulla dimensione della {\em cache}.
+Quella mostrata nelle figure precedenti contiene: 
+\begin{itemize}
+	\item 147010 percorsi di classe A.
+	\item 101256 percorsi di classe B.
+	\item 58554 percorsi di classe C.
+	\item 24084 percorsi di classe D.
+\end{itemize}
+per un totale di 330904 percorsi.
+Il numero totale di traiettorie è importante per determinare l'occupazione in memoria della {\em cache} (quella presa in esempio occupa soltanto 144MB), ma per avere ancora garanzie real-time è necessario considerare il tempo impiegato a valutare tutti i percorsi precalcolati per una singola configurazione di curvatura iniziale e classe.
+Costruendo offline la cache è possibile limitare questo valore ed ottenere le prestazioni desiderate, nonché garanzie real-time.
 
-
-
-
-
+\FloatBarrier
+\section{Pianificazione di accelerazione}
 
 
 
