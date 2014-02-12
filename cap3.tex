@@ -874,18 +874,41 @@ Ci sono, tuttavia, delle eccezioni a questa regola: se il veicolo deve rimanere 
 \'E bene quindi fissare un orizzonte temporale massimo di pianificazione $t_{\max}$, quindi la lunghezza di ogni singolo profilo diventa:
 \begin{center}
 \begin{equation}
-\left\{\begin{array}{l}
-0 \le v \le v_{\max}\\
-v^2 |u_\kappa| \le a_{c\max}\\
-a_{\min} \le u_a \le a_{\max}
-\end{array}\right.
+t_F = \min\left\{t^\prime, t_{\max}\right\}
 \end{equation}
 \end{center}
+dove $t^\prime$ è definito da $s(t^\prime) = d_{\max}$.
+Grazie a questa definizione possiamo garantire che ogni profilo sia lungo al più $t_{\max}$ secondi, quindi contenga al massimo $n = t_{\max}/\Delta t_a$ gradini di accelerazione.
+Questo significa che la dimensione di $U_d^a$ è al più $n$.
+Tuttavia la cardinalità di questo insieme è ancora infinita, in quanto è possibile scegliere qualsiasi valore di accelerazione per ciascun gradino.
+Riflettendo però sugli aspetti pratici del problema, ci si rende conto che non è necessario dover disporre di {\em tutti} i valori di accelerazione realizzabili dal veicolo.
+Ad esempio, per raggiungere la velocità di crociera, muoversi con $a = 1.15 m/s^2$ o $a = 1 m/s^2$ è praticamente indifferente.
+L'importante è mantenere un insieme di valori che coprano adeguatamente tutte le manovre possibili, in particolare le immissioni veloci e le frenate d'emergenza.
+Scelto allora un insieme di accelerazioni abbastanza vario $A = \{a_1, \dots, a_m\}$, si possono vincolare i gradini ad assumere valore in A.
+Così facendo il numero di elementi $U_d^a$ diventa finito e vale che $\|U_d^a\| \le m^n$.
 
+Come esempio, l'insieme delle possibili accelerazioni utilizzato durante i test è:
+\begin{center}
+\begin{equation}
+A = \left\{-4,\;-2,\;-1,\;-0.5,\;-0.1,\;0,\;0.1,\;0.4,\;0.7,\;1.0,\;1.5,\;2.0\right\}
+\end{equation}
+\end{center}
+Si noti come questo insieme copra le esigenze di tutte le manovre necessarie: movimento normale, immissioni ad alta velocità, movimento lento in colonna e frenate d'emergenza.
 
+Un osservazione deve essere fatta sull'insieme $A$: scegliendo opportunamente i valori in esso contenuti, è possibile garantire il soddisfacimento del vincolo dinamico $a_{\min} \le u_a \le a_{\max}$.
+L'imposizione di questo vincolo non porta $U_d^a$ a coincidere con $\overline{U}_d^a$ definito in \eqref{eqoverlineu}, ma data la natura del requisito $\int_0^t u_a(\tau) d\tau \le V_{\max}(t)$ questo verrà considerato come parte integrante di $\Psi_{2, v}$.
 
+Complessivamente, quindi, è possibile generare tutti gli $m^n$ profili di velocità che corrispondono a $m^n$ traiettorie diverse.
+Per mantenere sempre prestazioni ragionevoli è importante scegliere attentamente i valori di $m$, ma sopratutto $n$.
+Durante i test è stato scelto di fissare $t_{\max}$ a 9 secondi (un orizzonte ragionevolmente lungo, considerando che la ripianificazione avviene ogni 140ms) e $\Delta t_a$ a 3 secondi, valori che portano a $n = 3$.
+La scelta di $\Delta t_a$ così elevato è dovuta sia a ragioni di performance, sia a considerazioni funzionali.
+Infatti, prendendo come riferimento la guida di un pilota umano, le variazioni di accelerazioni sono sporadiche (a meno di imprevisti) ed ogni scelta tende ad esser mantenuta per un periodo di tempo di qualche secondo.
+Inoltre questo lasso di tempo elevato permette all'automobile di esaurire il transitorio di inseguimento dell'accelerazione.
+Come si è già visto, invece, il valore di $m$ è pari a 12.
+Complessivamente quindi questa combinazione origina 1728 traiettorie differenti, un numero ragionevole per il sistema di elaborazione di BRAiVE.
 
-%TODO mostro la non perfetta corrispondenza con U linea, ma dico che gli altri contributi vengono inglobati in Psi_2, v
+Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice che viene svolta come parte integrante della simulazione dei profili di velocità e spazio e la loro valutazione.
+
 
 
 

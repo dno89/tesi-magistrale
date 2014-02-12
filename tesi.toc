@@ -39,6 +39,6 @@
 \contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{71}{section.3.2}
 \contentsline {section}{\numberline {3.3}Funzione da minimizzare: $\Psi _2$}{71}{section.3.3}
 \contentsline {subsection}{\numberline {3.3.1}Generazione traiettorie}{72}{subsection.3.3.1}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{74}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{75}{appendix*.70}
-\contentsline {chapter}{Bibliografia}{76}{appendix*.70}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{75}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{76}{appendix*.70}
+\contentsline {chapter}{Bibliografia}{77}{appendix*.70}
