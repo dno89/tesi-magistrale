@@ -610,6 +610,7 @@ Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare
 Nella seguente sezione questo approccio viene formalizzato.
 
 \subsection{Disaccoppiamento percorso-velocità}
+\label{subsecdisaccoppiamento}
 
 Questo approccio prevede di disaccoppiare la soluzione di un problema tempo variante in due problemi di pianificazione distinti.
 
@@ -785,7 +786,7 @@ In particolare, siano dati:
 	\item Una regione di collisione $\ca{X}_{obs}$ e $\ca{X}_{free} = \ca{X} \setminus \ca{X}_{obs}$.
 	\item Un sistema di transizione dello stato a tempo discreto: ${\bf x}(k+1) = {\bf x}(k) + f({\bf x}, {\bf u}, k)$, soggetto ad una serie di vincoli $\xi_1({\bf x}, {\bf u}), \dots, \xi_P({\bf x}, {\bf u})$.
 	\item Uno stato iniziale ${\bf x}(0)$.
-	\item Una lista di {\em gate} $\left\{G_1, \dots, G_R\right\}$, $G_i = \left(x_{G_i}, y_{G_i}, \theta_{G_i}\right)$.
+	\item Una lista di {\em gate} $\left\{G_1, \dots, G_R\right\}$, $G_i = \left(x_{G_i}, y_{G_i}, \theta_{G_i}\right)$ con la relativa larghezza, velocità massima e velocità consigliata.
 	\item Una stima della posizione della corsia attualmente navigata, $L$.
 \end{enumerate}
 Sia poi ${\bf u}(k) = (u_\kappa(k), u_a(k)), k = 1, \dots, K$, la legge di controllo trovata dall'algoritmo.

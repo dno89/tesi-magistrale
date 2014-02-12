@@ -13,8 +13,9 @@ Infine sono affrontati alcuni problemi che riguardano l'algoritmo nel suo comple
 %, quindi anche la presentazione dell'al
 
 \section{Pianificazione di percorso}
+\label{secpathplan}
 
-La prima fase prevista dall'approccio del disaccoppiamento temporale è quella di pianificazione di un percorso.
+La prima fase prevista dall'approccio del disaccoppiamento percorso-velocità è quella di pianificazione di un percorso.
 In questo contesto, un {\em percorso} è inteso come un insieme di stati $q \in SE(2)$ senza nessuna concezione della {\em velocità} con cui questi stati sono visitati.
 Il concetto di percorso è quindi totalmente svincolato dall'esistenza di un tempo.
 Al contrario per {\em traiettoria} si intenderà un percorso a cui viene associata una velocità di percorrenza.
@@ -72,7 +73,7 @@ La figura \ref{imgbraivebbpoints} mostra le coordinate dei vertici.
 Si notiche da questa rappresentazione è possibile derivare anche la rappresentazione interna.
 
 \FloatBarrier
-\subsection{Funzione da minimizzare}
+\subsection{Funzione da minimizzare: $\Psi_1$}
 
 Avendo spezzato la pianificazione in due sotto problemi, anche la funzione da minimizzare deve essere partizionata.
 In particolare in questa fase, in cui non esiste il concetto di tempo, della funzione originale $\Psi$ bisogna considerare solo le porzioni relative agli stati $q \in \ca{C} = SE(2)$ ed al profilo di curvatura $u_\kappa$.
@@ -388,7 +389,7 @@ Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo a
 Il componente appena esposto permette quindi, dato un percorso e il profilo di curvatura che l'ha generato, di determinare il valore della funzione $\Psi_1$ per poter effettuare il processo di minimizzazione.
 
 \FloatBarrier
-\subsection{Generazione Curvatura}
+\subsection{Generazione Percorsi}
 
 Questa sezione tratta il componente {\em Generatore Percorsi}, fondamentale per la prima fase di pianificazione.
 
@@ -497,7 +498,7 @@ Queste classi raggruppano i percorsi, a seconda della velocità iniziale, in div
 Ogni classe definisce poi alcuni attributi per tutti i percorsi che vi appartengono, in particolare vengono stabilite le seguenti proprietà:
 \begin{enumerate}
 	\item Intervallo di velocità per quella classe $(v_{\min}, v_{max}]$.
-	\item Distanza di pianificazione $d$.
+	\item Distanza di pianificazione $d_{\max}$.
 	\item Curvatura massima $\kappa_{\max}$.
 	\item Diversi vettori di nodi che determinano i vari spazi $U^\kappa_{d, i}$.
 \end{enumerate}
@@ -512,7 +513,7 @@ La tabella seguente riassume le caratteristiche di ciascuna classe utilizzando $
 \centering
 \begin{tabular}{|l||c|c|c|c|}
     \hline
-    Classe	& $v_{\min}\;[m/s]$ 	&	$v_{\max}\;[m/s]$	&	$d\;[m]$	&	$\kappa_{\max}\;[m^{-1}]$	\\\hline
+    Classe	& $v_{\min}\;[m/s]$ 	&	$v_{\max}\;[m/s]$	&	$d_{\max}\;[m]$	&	$\kappa_{\max}\;[m^{-1}]$	\\\hline
     A		&	0					&	5					&	20			&	0.2							\\\hline
     B		&	5					&	10					&	40			&	0.08						\\\hline
     C		&	10					&	15					&	50			&	0.02						\\\hline
@@ -772,6 +773,126 @@ Costruendo offline la cache è possibile limitare questo valore ed ottenere le p
 
 \FloatBarrier
 \section{Pianificazione di accelerazione}
+
+La pianficazione di accelerazione è il secondo passo previsto dall'approccio del disaccoppiamento percorso-velocità.
+In questa fase l'obbiettivo è quello di trasformare un percorso in una traiettoria determinando una velocità di percorrenza per quest'ultimo.
+Facendo riferimento alla sezione \ref{secdisaccoppiamento}, il prodotto finale deve essere un profilo di velocità $u_a$, tramite cui è possibile ricavare una funzione $\phi : T \mapsto S$ che, per ogni istante temporale, stabilisce la posizione del robot sul percorso previsto.
+Il profilo $u_a$ deve essere determinato in modo tale da ottimizzare la funzione $\Psi$ introdotta in \ref{secformaldef}, come richiesto dalla formulazione del problema di pianificazione.
+
+L'input di questa fase è quindi il percorso ottimo $p^*$, generato nella fase precedente, con il profilo di curvatura che l'ha generato $u_\kappa^*$.
+Si ricorda ancora che il percorso $p^*$ è un insieme di configurazioni $\left\{q_1^*, \dots , q_K^* \left| q_i \in SE(2)\right.\right\}$.
+L'output desiderato è invece il profilo di accelerazione $u_a^*$ che definisce la traiettoria ottima $t^*$.
+Una traiettoria $t$, come anticipato in \ref{secpathplan}, è un insieme di stati $\left\{{\bf x_1}, \dots, {\bf x}_K \left|{\bf x}_i \in \ca{C} = \bb{R}^2 \times \bb{S}^1 \times T\right. \right\}$.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgaccelerationplan}
+	\caption{Schematizzazione del funzionamento della fase di pianificazione dell'accelerazione.\label{imgaccelerationplan}}
+\end{figure}
+A differenza dalla pianificazione del percorso, la determinazione di $u_a$ non utilizza un componente di ottimizzazione.
+Grazie, infatti, ad un opportuna definizione di $U_d^a$ è possibile valutare tutti i possibili $u_a$ e selezionare quello migliore.
+La figura \ref{imgaccelerationplan} illustra il funzionamento generale di questa fase di pianificazione.
+I componenti indicati sono:
+\begin{enumerate}
+	\item {\em Generatore traiettorie}: componente che, dato il percorso, genera tutte le possibili velocità di percorrenza.
+	\item {\em Valutatore traiettorie}: componente che attribuisce un voto a ciascuna traiettoria al fine di trovare quella migliore.
+\end{enumerate}
+
+Le sezioni seguenti entreranno nel dettaglio di questa fase di pianificazione.
+
+\FloatBarrier
+\section{Funzione da minimizzare: $\Psi_2$}
+
+Come già fatto per la pianificazione di percorso, è necessario individuare quali contributi di $\Psi$ devono essere considerati in questa fase.
+Trattandosi dell'ultima fase dell'algoritmo è evidente che dovranno essere trattate tutte le rimanenti componenti di $\Psi$, ovvero quelle legate ai profilo di accelerazione, velocità e posizione del veicolo nel tempo.
+
+Indicando con $\Psi_2$ la funzione da minimizzare, questa funzione vale:
+\begin{center}
+\begin{equation}
+\Psi_2 = \begin{array}{c}
+\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right)  +\sum\limits_{j}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_a\left(u_a\right)
+\end{array}
+\end{equation}
+\end{center}
+in cui i contributi sono:
+\begin{description}
+	\item [$\sigma_d$]: funzione ``binaria'' che assume valore infinito in caso di collisione con ostacoli dinamici, mentre è nulla negli altri casi.
+	\item [$\sigma_{\xi_j}$]: penalità per la violazione del $j$-esimo vincolo di sistema.
+	\item [$\sigma_a$]: funzione che assegna una penalità al profilo di accelerazione e velocità in base a diverse considerazioni.
+\end{description}
+
+I vincoli di sistema $\xi_j$ da considerare sono tutti quelli che presuppongono il concetto di tempo per essere formulati:
+\begin{center}
+\begin{equation}
+\left\{\begin{array}{l}
+0 \le v \le v_{\max}\\
+v^2 |u_\kappa| \le a_{c\max}\\
+a_{\min} \le u_a \le a_{\max}
+\end{array}\right.
+\end{equation}
+\end{center}
+e pongono delle limitazioni sia sul profilo di accelerazione, che su quello di velocità.
+
+La funzione $\sigma_a$ è invece la componente più problematica da esprimere.
+Il problema è legato al fatto che non esiste un criterio univocamente accettato per stabilire cosa significhi essere {\em ottimo} nel caso di un profilo di velocità/accelerazione.
+Mentre la collisione con ostacoli e la violazione di un limite di velocità sono eventi che possono essere oggettivamente rilevati e penalizzati, l'attribuzione di un peso alle traiettorie ammissibili (ovvero prive di collisioni e violazioni) deve essere frutto del bilancio soppesato di valutazioni constrastanti.
+Ad esempio è possibile considerare il {\em comfort} del passeggero\footnote{Anche il comfort è però un concetto difficile da definire in modo preciso.} e limitare le accelerazioni brusche, tuttavia anche la velocità con cui si raggiunge la destinazione deve influire, quindi queste due componenti devono dare contributi opposti sulla valutazione finale.
+Date le oggettive difficoltà nell'espressione di $\sigma_a$, questa è rimandata alla sezione \ref.
+
+Analizzando $\Psi_2$ è possibile distinguere tre tipi di vincoli differenti tra loro:
+\begin{itemize}
+	\item quelli che dipendono dal profilo di accelerazione $a(t)$.
+	\item quelli che dipendono dal profilo di velocità $v(t)$.
+	\item quelli che dipendono dal profilo di spazio $s(t)$.
+\end{itemize}
+
+Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ ognuna corrispondente ad un tipo di vincolo.
+La funzione $\Psi_{2, s}$ corrisponde direttamente a $\sigma_d$, mentre $\Psi_{2, v}$ e $\Psi_{2, a}$ sono distribuite in modo misto tra $\sigma_{\xi_j}$ e $\sigma_a$.
+%Da una parte, la funzione $\sigma_d$ opera sul profilo di spazio del veicolo ed il suo scopo è quello di eliminare le traiettorie in collisione.
+%Dall'altra le funzioni $\sigma_{\xi_j}$ e $\sigma_a$ dipendono dal profilo di accelerazione e velocità, ma entrambe attribuiscono un peso alle traiettorie.
+
+Date le caratteristiche differenti ogni componente logica verrà trattata in una sezione a parte.
+
+\FloatBarrier
+\subsection{Generazione traiettorie}
+
+Questa sezione è relativa al componente {\em Generatore traiettorie}.
+In questo contesto generare una traiettoria significa attribuire una velocità di percorrenza al percorso ottimo $p^*$ trovato nella fase precedente.
+Come già detto in \ref{subsec:vincolidinamici}, la determinazione della velocità di percorrenza avviene tramite la costruzione di un profilo di accelerazione $u_a \in U^a_d$.
+
+Per prima cosa è quindi necessario definire il sottoinsieme $U^a_d \subset U^a$ in modo tale che abbia dimensione finita.
+Siccome, nel caso dell'accelerazione, non ci sono particolari vincoli di {\em smoothness} del profilo, è possibile scegliere $U_d^a$ come l'insieme delle funzioni discontinue a gradino che mantengono l'accelerazione costante per $\Delta t_a$ secondi.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{imgstepfunc}
+	\caption{Funzione a gradino con accelerazione costante per $\Delta t_a$ secondi.\label{imgstepfunc}}
+\end{figure}
+La figura \ref{imgstepfunc} mostra un esempio di tali funzioni.
+Occorre però definire anche la lunghezza temporale del profilo $t_F$.
+In generale è desiderabile che il profilo pianificato sia sufficientemente lungo da coprire tutto il percorso, ovvero in modo tale che $s(t_F) = d_{\max}$, dove $d_{\max}$ è la distanza di pianificazione.
+Ci sono, tuttavia, delle eccezioni a questa regola: se il veicolo deve rimanere fermo (ad esempio ad uno stop) accade che $s(t) < d_{\max} \forall t$.
+\'E bene quindi fissare un orizzonte temporale massimo di pianificazione $t_{\max}$, quindi la lunghezza di ogni singolo profilo diventa:
+\begin{center}
+\begin{equation}
+\left\{\begin{array}{l}
+0 \le v \le v_{\max}\\
+v^2 |u_\kappa| \le a_{c\max}\\
+a_{\min} \le u_a \le a_{\max}
+\end{array}\right.
+\end{equation}
+\end{center}
+
+
+
+
+%TODO mostro la non perfetta corrispondenza con U linea, ma dico che gli altri contributi vengono inglobati in Psi_2, v
+
+
+
+
+
+
+
 
 
 
