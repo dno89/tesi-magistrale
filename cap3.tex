@@ -1137,9 +1137,33 @@ Sempre come per il potenziale, in ogni punto del percorso il veicolo è soggetto
 Essendoci due diversi tipi di limiti, anche le mappe di velocità saranno due.
 Questa scelta è incoraggiata anche dal fatto che i calcoli fatti per generare la mappa di potenziale possono essere riutilizzati e, quindi, la costruzione della mappa di velocità è a costo quasi trascurabile.
 
-Nel caso degli ostacoli statici è possibile riutilizzare 
+Nel caso degli ostacoli statici è possibile riutilizzare la DT calcolata per il potenziale (che rappresenta la fase più intensa dal punto di vista computazionale) e trasformare la mappa semplicemente con una LUT diversa.
+In questo caso serve una funzione che si annulla sull'ostacolo e cresce all'aumentare della distanza.
+La figura \ref{imgmaxspeedlut} mostra la funzione selezionata.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{imgmaxspeedlut}
+	\caption{Funzione che determina la velocità massima in funzione della distanza degli ostacoli.\label{imgmaxspeedlut}}
+\end{figure}
+Valutando il percorso su questa mappa si ottiene il limite di velocità $v_{\max 2}^{hard}$
 
+L'ultima componente del limite di velocità è quella dovuta ai gate.
+Anche questa viene rappresentata su una mappa, ma, a differenza di quanto accade con gli ostacoli, questo limite non dipende dalla distanza rispetto al corridoio dei gate.
+\'E quindi sufficiente disegnare il corridoio definito dai gate con il relativo limite, senza dover applicare la DT.
+In questo modo si ottengono quindi due mappe distinte: una per la velocità massima ed una per quella consigliata.
+Da queste mappe hanno origine i limiti $v_{\max 3}^{hard}$ e $v_{\max 2}^{soft}$.
 
+A questo punto per determinare i limiti di velocità finali si prende, campione per campione, il valore minimo tra tutti quelli calcolati:
+\begin{equation}
+\centering
+v_{\max}^{soft}(i) = \min\left\{v_{\max 1}^{soft}(i), v_{\max 2}^{soft}(i)\right\}, \forall i \in [1, K]
+\end{equation}
+\begin{equation}
+\centering
+v_{\max}^{hard}(i) = \min\left\{v_{\max 1}^{soft}(i), v_{\max 2}^{soft}(i), v_{\max 3}^{soft}(i)\right\}, \forall i \in [1, K]
+\end{equation}
+
+Si noti che questi limiti di velocità dipendono solo dal percorso, quindi è necessario calcolarli una volta sola ed è possibile utilizzarli per tutte le traiettorie valutate.
 
 
 

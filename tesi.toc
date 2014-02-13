@@ -44,6 +44,6 @@
 \contentsline {subsubsection}{Controllo traiettorie}{80}{section*.77}
 \contentsline {subsection}{\numberline {3.3.3}Valutazione di $\Psi _{2, v}$}{81}{subsection.3.3.3}
 \contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{81}{section*.78}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{83}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{84}{appendix*.79}
-\contentsline {chapter}{Bibliografia}{85}{appendix*.79}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{84}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{85}{appendix*.80}
+\contentsline {chapter}{Bibliografia}{86}{appendix*.80}
