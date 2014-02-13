@@ -304,6 +304,7 @@ La dimensione delle celle è stata scelta cercando un compromesso tra precisione
 
 \FloatBarrier
 \subsubsection{Accumulazione del potenziale}
+\label{subsubsecaccumulazionepot}
 
 Ottenuta la mappa, rimane da affrontare il problema di come utilizzarla.
 Data una serie di stati $q_1, \dots, q_K$ si vuole che il veicolo accumuli il potenziale lungo tutto il percorso.
@@ -781,8 +782,8 @@ Il profilo $u_a$ deve essere determinato in modo tale da ottimizzare la funzione
 
 L'input di questa fase è quindi il percorso ottimo $p^*$, generato nella fase precedente, con il profilo di curvatura che l'ha generato $u_\kappa^*$.
 Si ricorda ancora che il percorso $p^*$ è un insieme di configurazioni $\left\{q_1^*, \dots , q_K^* \left| q_i \in SE(2)\right.\right\}$.
-L'output desiderato è invece il profilo di accelerazione $u_a^*$ che definisce la traiettoria ottima $t^*$.
-Una traiettoria $t$, come anticipato in \ref{secpathplan}, è un insieme di stati $\left\{{\bf x_1}, \dots, {\bf x}_K \left|{\bf x}_i \in \ca{C} = \bb{R}^2 \times \bb{S}^1 \times T\right. \right\}$.
+L'output desiderato è invece il profilo di accelerazione $u_a^*$ che definisce la traiettoria ottima $\overline{t}^*$.
+Una traiettoria $\overline{t}$, come anticipato in \ref{secpathplan}, è un insieme di stati $\left\{{\bf x_1}, \dots, {\bf x}_K \left|{\bf x}_i \in \ca{C} = \bb{R}^2 \times \bb{S}^1 \times T\right. \right\}$.
 
 \begin{figure}[h]
 	\centering
@@ -837,7 +838,7 @@ La funzione $\sigma_a$ è invece la componente più problematica da esprimere.
 Il problema è legato al fatto che non esiste un criterio univocamente accettato per stabilire cosa significhi essere {\em ottimo} nel caso di un profilo di velocità/accelerazione.
 Mentre la collisione con ostacoli e la violazione di un limite di velocità sono eventi che possono essere oggettivamente rilevati e penalizzati, l'attribuzione di un peso alle traiettorie ammissibili (ovvero prive di collisioni e violazioni) deve essere frutto del bilancio soppesato di valutazioni constrastanti.
 Ad esempio è possibile considerare il {\em comfort} del passeggero\footnote{Anche il comfort è però un concetto difficile da definire in modo preciso.} e limitare le accelerazioni brusche, tuttavia anche la velocità con cui si raggiunge la destinazione deve influire, quindi queste due componenti devono dare contributi opposti sulla valutazione finale.
-Date le oggettive difficoltà nell'espressione di $\sigma_a$, questa è rimandata alla sezione \ref.
+%Date le oggettive difficoltà nell'espressione di $\sigma_a$, questa è rimandata alla sezione \ref.
 
 Analizzando $\Psi_2$ è possibile distinguere tre tipi di vincoli differenti tra loro:
 \begin{itemize}
@@ -846,12 +847,12 @@ Analizzando $\Psi_2$ è possibile distinguere tre tipi di vincoli differenti tra
 	\item quelli che dipendono dal profilo di spazio $s(t)$.
 \end{itemize}
 
-Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ ognuna corrispondente ad un tipo di vincolo.
+Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ che dipendono rispettivamente dai profili di accelerazione, spazio e tempo. %ognuna corrispondente ad un tipo di vincolo.
 La funzione $\Psi_{2, s}$ corrisponde direttamente a $\sigma_d$, mentre $\Psi_{2, v}$ e $\Psi_{2, a}$ sono distribuite in modo misto tra $\sigma_{\xi_j}$ e $\sigma_a$.
 %Da una parte, la funzione $\sigma_d$ opera sul profilo di spazio del veicolo ed il suo scopo è quello di eliminare le traiettorie in collisione.
 %Dall'altra le funzioni $\sigma_{\xi_j}$ e $\sigma_a$ dipendono dal profilo di accelerazione e velocità, ma entrambe attribuiscono un peso alle traiettorie.
 
-Date le caratteristiche differenti ogni componente logica verrà trattata in una sezione a parte.
+Date le caratteristiche differenti, ogni componente logica verrà trattata in una sezione a parte.
 
 \FloatBarrier
 \subsection{Generazione traiettorie}
@@ -870,7 +871,7 @@ Siccome, nel caso dell'accelerazione, non ci sono particolari vincoli di {\em sm
 La figura \ref{imgstepfunc} mostra un esempio di tali funzioni.
 Occorre però definire anche la lunghezza temporale del profilo $t_F$.
 In generale è desiderabile che il profilo pianificato sia sufficientemente lungo da coprire tutto il percorso, ovvero in modo tale che $s(t_F) = d_{\max}$, dove $d_{\max}$ è la distanza di pianificazione.
-Ci sono, tuttavia, delle eccezioni a questa regola: se il veicolo deve rimanere fermo (ad esempio ad uno stop) accade che $s(t) < d_{\max} \forall t$.
+Ci sono, tuttavia, delle eccezioni a questa regola: se il veicolo deve rimanere fermo (ad esempio ad uno stop) può accadere che $s(t) < d_{\max} \forall t$.
 \'E bene quindi fissare un orizzonte temporale massimo di pianificazione $t_{\max}$, quindi la lunghezza di ogni singolo profilo diventa:
 \begin{center}
 \begin{equation}
@@ -907,8 +908,50 @@ Inoltre questo lasso di tempo elevato permette all'automobile di esaurire il tra
 Come si è già visto, invece, il valore di $m$ è pari a 12.
 Complessivamente quindi questa combinazione origina 1728 traiettorie differenti, un numero ragionevole per il sistema di elaborazione di BRAiVE.
 
-Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice che viene svolta come parte integrante della simulazione dei profili di velocità e spazio e la loro valutazione.
+Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice da essere svolta come parte integrante della simulazione dei profili di velocità e spazio per la loro valutazione.
 
+\subsection{Valutazione di $\Psi_{2, s}$}
+
+Questa è la componente di $\Psi_2$ che dipende dal profilo di spazio, ovvero $s(t)$.
+Come già detto, $\Psi_{2, s}$ coicide con $\sigma_d$, ovvero la fuzione che attribuisce una penalità infinita alle traiettorie che collidono con ostacoli dinamici.
+
+Facendo riferimento alla sezione \ref{subsecdisaccoppiamento}, si definiscono $S = [0, d_{\max}]$, $T = [0, t_{\max}]$ e $\ca{Y} = T \times S$.
+Lo scopo di $\Psi_{2, s}$ è quello di verificare che una traiettoria $\overline{t}$, generata da $u_a$, abbia un profilo spaziale $s(t)$ interamente contenuto in $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
+
+Il primo passo è quindi la costruzione della regione $\ca{Y}_{obs}$, come definita in \eqref{eqyobs}, e successivamente la verifica che il profilo spaziale $s(t)$ non entri in questa regioine.
+Queste due fasi verranno esposte nelle seguenti sezioni.
+
+\subsubsection{Creazione di $\ca{Y}_{obs}$}
+
+In riferimento alla sezione \ref{subsecdisaccoppiamento}, si ricorda che $\ca{Y}_{obs}$ è definita come:
+\begin{center}
+\begin{equation*}
+\ca{Y}_{obs} = \left\{(t, s) \in \ca{Y} \left| \ca{A}\left(\tau(s)\right) \cap \ca{O}_d(t) \ne \emptyset\right.\right\}
+\end{equation*}
+\end{center}
+
+Questa definizione corrisponde intuitivamente al fatto che veicolo e ostacolo dinamico sono in collisione se, e solo se, occupano lo stesso spazio allo stesso tempo.
+Avendo il percorso del veicolo già fissato a $p^*$, la regione $\ca{Y}_{obs}$ può essere trovata simulando il movimento degli ostacoli dinamici e controllando se questi intersecano il percorso $p^*$.
+
+Si supponga che ogni ostacolo dinamico $\ca{O}_{d, i}$ sia approssimato con un cerchio e sia descritto da:
+\begin{itemize}
+	\item raggio dell'ostacolo $r_i$.
+	\item posizione iniziale del centro $(x_{i_0}, y_{i_0})$.
+	\item velocità stimata $v_i = (v_{i_x}, v_{i_y})$.
+\end{itemize}
+L'ipotesi semplificativa che l'ostacolo sia circolare è stata fatta per aumentare l'efficienza del calcolo della collisione col percorso.
+Sebbene il cerchio, in generale, non corrisponda alla forma degli ostacoli, è possibile scegliere il raggio in modo che questo inscriva l'ostacolo mantenendo un comportamento sicuro: se l'ostacolo reale collide, allora anche il cerchio sarà in collisione.
+Se l'approssimazione risulta troppo grezza è anche possibile descrivere un ostacolo reale con più cerchi, in modo da ottenere una forma più fedele.
+
+Per costruire la regione ostacolo relativa a $\ca{O}_{d, i}$ si sceglie quindi un passo di simulazione $\Delta t$ e, cominciando dalla posizione iniziale, si simula la posizione dell'ostacolo nel tempo  muovendolo lungo la velocità $v_i$ per $\Delta t$ secondi fino a quando il tempo di simulazione non arriva a $t_{\max}$.
+Così facendo si ottiene una serie di stati $\left\{(x_{i_0}, y_{i_0}, 0), (x_{i_1}, y_{i_1}, \Delta t), (x_{i_2}, y_{i_2}, 2 \Delta t), \dots, (x_{i_n}, y_{i_n}, n \Delta t)\right\}$ ($n \Delta t \ge t_{\max}$) che descrivono la posizione di $\ca{O}_{d, i}$ nel tempo.
+Per ognuno di questi stati $(x_{i_j}, y_{i_j}, j\Delta t)$ si controlla se esistono configurazioni $q_k \in p^*$ tali che $\|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i$, dove la distanza tra il robot e la posizione corrente di $\ca{O}_{d, i}$ viene calcolata prendendo la minimia distanza sui punti veicolo introdotti in \ref{subsubsecaccumulazionepot}.
+%I passi per calcolare la regione ostacolo di $\ca{O}_{d, i}$ sono quindi:
+%\begin{enumerate}
+%	\item Inizializzare $x = x_{i_0}$ e $y = y_{i_0}$.
+%	\item Selezionare un intervallo di simulazione $\delta t$.
+%	\item 
+%\end{enumerate}
 
 
 
