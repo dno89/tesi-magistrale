@@ -201,7 +201,7 @@ Nelle prossime sezioni verranno esposti i dettagli relativi all'utilizzo della m
 \FloatBarrier
 \subsubsection{Creazione della mappa}
 \label{subsubsec:creazionemappa}
-%TODO: due mappe distinte, distance transformation
+
 In questa sezione si affronterà il problema della costruzione efficiente della mappa di potenziale.
 Riassumendo, questa mappa deve contenere i contributi repulsivi degli ostacoli e quelli attrattivi dei gate.
 Si desidera inoltre che il potenziale sia elevato sugli ostacoli e diminuisca gradualmente, con una funzione arbitraria, allontanandosi dai loro bordi.
@@ -281,6 +281,12 @@ La convenzione seguita è sempre quella di associare il bianco al potenziale pi�
 	\caption{La mappa di potenziale risultante dalla trasformazione tramite LUT.\label{imgfinalmap}}
 \end{figure}
 Questa operazione di sostituzione può essere eseguita tramite una {\em Look-up table} (LUT), ovvero una tabella, costruita offline, che mappa ogni valore della DT con il relativo campione di $\gamma_\ca{O}$.
+La figura \ref{imgstaticobstaclelut} mostra la funzione $\gamma_\ca{O}$.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgstaticobstaclelut}
+	\caption{Funzione di potenziale associata agli ostacoli statici.\label{imgstaticobstaclelut}}
+\end{figure}
 
 L'immagine così ottenuta è il prodotto finale, ovvero la mappa di potenziale vera e propria associata agli ostacoli statici.
 
@@ -391,6 +397,7 @@ Il componente appena esposto permette quindi, dato un percorso e il profilo di c
 
 \FloatBarrier
 \subsection{Generazione Percorsi}
+\label{subsecgenerazioneperc}
 
 Questa sezione tratta il componente {\em Generatore Percorsi}, fondamentale per la prima fase di pianificazione.
 
@@ -478,7 +485,7 @@ Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi no
 
 Rimangono da trattare ancora alcuni problemi che, come si vedrà, avranno una soluzione comune.
 
-La prima questione aprta è la necessità di fissare la distanza di pianificazione, ovvero il numero di campioni di $u_\kappa$.
+La prima questione aprta è la necessità di fissare la distanza di pianificazione, ovvero il numero di campioni di $u_\kappa$ (ricordando che il passo di campionamento è fissato dal sistema a $\Delta s$).
 In particolare questa distanza deve dipendere dalla velocità del veicolo: mentre muovendosi a 5 m/s posso pianificare 20m di percorso (orizzonte temporale di 4s), questa distanza di pianificazione è assolutamente inaccettabile se la vettura procede a 20m/s, velocità per la quale almeno 60m di pianificazione sono necessari.
 In prima approssimazione quindi la distanza di pianificazione potrebbe essere una funzione della velocità del veicolo; non conoscendo però, in questa fase, la futura velocità è possibile utilizzare la velocità iniziale del veicolo per stimare la distanza necessaria. %tuttavia, come previsto dall'approccio di disaccoppiamento percorso-velocità, la velocità del veicolo viene determinata
 Variando la lunghezza del profilo di curvatura, cambia necessariamente anche la disposizione dei nodi della spline che devono coprire l'intero percorso.
@@ -530,6 +537,7 @@ Riassumento, tramite il componente appena esposto è possibile, fissata la veloc
 
 \FloatBarrier
 \subsection{Ottimizzatore}
+\label{subsecottimizzatore}
 
 A questo punto sono stati introdotti tutti i moduli che vengono utilizzati durante il processo di ottimizzazione vero e proprio.
 In particolare il componente {\em Generatore percorsi} permette di ottenere un percorso in funzione delle condizioni iniziali, della gliglia di nodi e di un vettore di 3 parametri.
@@ -1076,7 +1084,7 @@ Il pianificatore non ha nessun controllo su questo numero quindi, per minimizzar
 \subsection{Valutazione di $\Psi_{2, v}$}
 
 Questa componente di $\Psi_2$ è quella che dipende dal profilo di velocità del veicolo.
-$\Psi_{2, v}$ quindi assegna una penalità alle traiettorie in funzione della violazione dei limiti di velocità e di altri fattori legati alla velocità.
+$\Psi_{2, v}$ quindi assegna una penalità alle traiettorie in funzione della violazione dei limiti di velocità e di altri fattori.
 Analizzando la formulazione iniziale del problema di pianificazione, è possibile esplicitare la provenienza dei contributi di $\Psi_{2, v}$:
 \begin{itemize}
 	\item Limite di velocità derivante dai gate.
@@ -1090,7 +1098,46 @@ Risulta quindi che ci sono due tipi di vincoli sulla velocità:
 	\item Vincoli {\em soft} (velocità suggerita).
 \end{itemize}
 
+Bisogna ora affrontare il problema di {\em come} esprimere questi limiti di velocità.
+\'E evidente infatti che tutti questi limiti dipendano dal {\em percorso} del veicolo.
+Per esempio la vicinanza con gli ostacoli dinamici si può determinare solo sul percorso, così come l'attraversamento dei gate, inoltre anche la curvatura è espressa rispetto all'ascissa curvilinea e così il limite che ne deriva.
+Esiste quindi un'incompatibilità tra i limiti espressi rispetto allo spazio ed il profilo di velocità nel tempo.
+Le opzioni a questo punto sono due: trasformare tutti i limiti in tempo tramite $u_a$ oppure simulare la velocità del veicolo sullo spazio.
 
+Dato che la parametrizzazione naturale per i limiti è sullo spazio, risulta conveniente simulare anche la velocità del veicolo sullo spazio considerando che, anche per ottenere un profilo di velocità nel tempo, è necessario comunque una fase di simulazione/integrazione.
+
+Le seguenti sezioni affrontano le fasi di: determinazione dei limiti, simulazione della velocità del veicolo e calcolo di $\Psi_{2, v}$.
+
+\FloatBarrier
+\subsubsection{Calcolo dei limiti di velocità}
+
+Partendo dalle considerazioni fatte nella sezione precedente, l'obbiettivo è quello di ottenere due funzioni $v_{\max}^{hard}(s)$ e $v_{\max}^{soft}(s)$ che forniscano rispettivamente il limite di velocità {\em hard} e quello {\em soft} in funzione dell'ascissa curvilinea $s$ sul percorso $p^*$.
+Siccome il sistema è discretizzato rispetto allo spazio, anche $v_{\max}^{hard}(s)$ e $v_{\max}^{soft}(s)$ saranno in realtà costituiti da un numero di campioni pari al numero di configurazioni nel percorso $K$.
+Per definire in modo consistente queste funzioni è sufficiente prendere, punto a punto, il minimo tra i limiti di velocità di ogni contributo.
+
+Si consideri per primo il vincolo di sistema $v < \sqrt{\frac{a_{c\max}}{\kappa}}$.
+Facendo riferimento alla sezione \ref{subsecottimizzatore}, oltre a $p^*$ dalla prima fase si ottiene anche la relativa curvatura $u_\kappa^* = \left\{u_{\kappa0}, \dots,u_{\kappa K}  \right\}$.
+Da questa è possibile ottenere i valori limite di velocità applicando il vincolo in questione:
+\begin{equation}
+\centering
+v_{\max 1}^{hard} = \left\{\sqrt{\frac{a_{c \max}}{u_{\kappa i}}} , i = 1, \dots, K\right\}
+\end{equation}
+Cambiando il valore di accelerazione laterale massima è anche possibile ottenere anche $v_{\max 1}^{soft}$.
+%scegliendo infatti un valore $a_{c \max}^{soft} < a_{c \max}$ in modo che le
+Infatti $a_{c \max}$ è legato alla tenuta di strada del veicolo, ma per il comfort dei passeggeri è auspicabile affrontare le curve ad una velocità inferiore a quella limite.
+Si può quindi scegliere un $a_{c \max}^{soft} < a_{c \max}$ che garantisca un certo comfort in curva e definire:
+\begin{equation}
+\centering
+v_{\max 1}^{soft} = \left\{\sqrt{\frac{a_{c \max}^{soft}}{u_{\kappa i}}} , i = 1, \dots, K\right\}
+\end{equation}
+
+Per le altre componenti si presenta un problema simile a quello affrontato nella sezione \ref{subsec:valutazineperc} e, non a caso, la soluzione adottata è la stessa: utilizzare una mappa di velocità.
+Per mappa di velocità si intente una mappa analoga a quella della sezione \ref{subsubsec:creazionemappa}, in cui però ad ogni cella è associato il valore massimo di velocità che il veicolo può sostenere in quell'area del mondo.
+Sempre come per il potenziale, in ogni punto del percorso il veicolo è soggetto ad un limite di velocità pari al minimo tra quelli campionati sui punti veicolo.
+Essendoci due diversi tipi di limiti, anche le mappe di velocità saranno due.
+Questa scelta è incoraggiata anche dal fatto che i calcoli fatti per generare la mappa di potenziale possono essere riutilizzati e, quindi, la costruzione della mappa di velocità è a costo quasi trascurabile.
+
+Nel caso degli ostacoli statici è possibile riutilizzare 
 
 
 
