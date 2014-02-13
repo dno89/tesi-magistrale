@@ -798,7 +798,7 @@ Allora la legge di controllo ${\bf u}(k)$ deve essere trovata in modo da minimiz
 \begin{center}
 \begin{equation}
 \begin{array}{c}
-\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) + \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right) +\right. \left.\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) +\right.\\\sigma_L\left(\ca{A}(q_i), L\right)+\left.\sum\limits_{j=1}^{P}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_\kappa\left(u_\kappa \right) + \sigma_a\left(u_a\right)
+\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{N}\sigma_s\left(\|\ca{A}(q_i)-\ca{O}_{s, j}\|\right) + \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right) +\right. \left.\sum\limits_{j=1}^{R}\sigma_G\left(\ca{A}(q_i), G_j\right) +\right.\\\sigma_L\left(\ca{A}(q_i), L\right)+\left.\sum\limits_{j=1}^{P}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_\kappa\left(u_\kappa \right) + \sigma_a\left(u_a\right) + \sum\limits_{j=1}^{N}\sigma_v\left(u_\kappa, u_a, \ca{O}_{s, j}\right)
 \end{array}
 \end{equation}
 \end{center}
@@ -811,6 +811,7 @@ In cui $\sigma$ sono opportune funzioni di costo che apportano i seguenti contri
 	\item [$\sigma_{\xi_j}$]: penalità per la violazione del vincolo $\xi_j$.
 	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
 	\item [$\sigma_a$]: penalità che valuta il profilo di accelerazione per comfort, rispetto dei limiti di velocità ed altri fattori.
+	\item [$\sigma_v$]: funzione che penalizza il muoversi velocemente vicino agli ostacoli dinamici.
 \end{description}
 
 %L'espressione delle varie funzioni di costo verrà esplicitata nel capitolo seguente.

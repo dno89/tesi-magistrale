@@ -811,7 +811,7 @@ Indicando con $\Psi_2$ la funzione da minimizzare, questa funzione vale:
 \begin{center}
 \begin{equation}
 \Psi_2 = \begin{array}{c}
-\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right)  +\sum\limits_{j}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_a\left(u_a\right)
+\sum\limits_{i=0}^{K}\left[ \sum\limits_{j=1}^{M}\sigma_d\left(\ca{A}(q_i), \ca{O}_{d, j}\right)  +\sum\limits_{j}\sigma_{\xi_j}\left({\bf x}_i,{\bf u}\right)\right]+\sigma_a\left(u_a\right) + \sum\limits_{j=1}^{N}\sigma_v\left(u_\kappa, u_a, \ca{O}_{s, j}\right)
 \end{array}
 \end{equation}
 \end{center}
@@ -820,6 +820,7 @@ in cui i contributi sono:
 	\item [$\sigma_d$]: funzione ``binaria'' che assume valore infinito in caso di collisione con ostacoli dinamici, mentre è nulla negli altri casi.
 	\item [$\sigma_{\xi_j}$]: penalità per la violazione del $j$-esimo vincolo di sistema.
 	\item [$\sigma_a$]: funzione che assegna una penalità al profilo di accelerazione e velocità in base a diverse considerazioni.
+	\item [$\sigma_v$]: funzione che penalizza il muoversi velocemente vicino agli ostacoli dinamici.
 \end{description}
 
 I vincoli di sistema $\xi_j$ da considerare sono tutti quelli che presuppongono il concetto di tempo per essere formulati:
@@ -848,10 +849,9 @@ Analizzando $\Psi_2$ è possibile distinguere tre tipi di vincoli differenti tra
 \end{itemize}
 
 Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ che dipendono rispettivamente dai profili di accelerazione, spazio e tempo. %ognuna corrispondente ad un tipo di vincolo.
-La funzione $\Psi_{2, s}$ corrisponde direttamente a $\sigma_d$, mentre $\Psi_{2, v}$ e $\Psi_{2, a}$ sono distribuite in modo misto tra $\sigma_{\xi_j}$ e $\sigma_a$.
+La funzione $\Psi_{2, s}$ corrisponde direttamente a $\sigma_d$, mentre $\Psi_{2, v}$ e $\Psi_{2, a}$ sono distribuite in modo misto tra $\sigma_{\xi_j}$, $\sigma_a$ e $\sigma_v$.
 %Da una parte, la funzione $\sigma_d$ opera sul profilo di spazio del veicolo ed il suo scopo è quello di eliminare le traiettorie in collisione.
 %Dall'altra le funzioni $\sigma_{\xi_j}$ e $\sigma_a$ dipendono dal profilo di accelerazione e velocità, ma entrambe attribuiscono un peso alle traiettorie.
-
 Date le caratteristiche differenti, ogni componente logica verrà trattata in una sezione a parte.
 
 \FloatBarrier
@@ -910,6 +910,7 @@ Complessivamente quindi questa combinazione origina 1728 traiettorie differenti,
 
 Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice da essere svolta come parte integrante della simulazione dei profili di velocità e spazio per la loro valutazione.
 
+\FloatBarrier
 \subsection{Valutazione di $\Psi_{2, s}$}
 
 Questa è la componente di $\Psi_2$ che dipende dal profilo di spazio, ovvero $s(t)$.
@@ -979,8 +980,28 @@ Questo processo è illustrato graficamente nelle immagini \ref{imgregionbuild} e
 
 Ripetendo questo procedimento $\forall j \in [0, n]$ è possibile ottenere una rappresentazione approssimata di $\ca{Y}_{obs_i}$ con passo di discretizzazione $\Delta t_i$.
 In particolare $\ca{Y}_{obs_i}$ viene approssimata da $\overline{\ca{Y}}_{obs_i}$: una sua rappresentazione poligonale.
-La figura \ref mostra un esempio di approssimazione poligonale realmente ottenuta con l'estacolo dinamico raffigurato in \ref.
-%TODO immagine di una regione di collisione reale ed una disegnata
+La figura \ref{imgdynamicexamples} mostra due esempi di possibili configurazioni di ostacoli dinamici con le relative regioni di collisione.
+In particolare la regione mostrata in figura \ref{imgcollisionregion1} è quella relativa ad un veicolo che precede il robot.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.15\textwidth}
+	     \includegraphics[width=\textwidth]{imgdynamic1}
+	     \caption{\label{imgdynamic1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.75\textwidth}
+		\includegraphics[width=\textwidth]{imgcollisionregion1}
+		\caption{\label{imgcollisionregion1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.25\textwidth}
+		\includegraphics[width=\textwidth]{imgdynamic2}
+		\caption{\label{imgdynamic2}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.65\textwidth}
+		\includegraphics[width=\textwidth]{imgcollisionregion2}
+		\caption{\label{imgcollisionregion2}}
+	\end{subfigure}
+	\caption{Esempi di ostacoli dinamici (a) e (c) e relative regioni di collisione (b) e (d).\label{imgdynamicexamples}}
+\end{figure}
 
 La regione $\ca{Y}_{obs}$ complessiva viene ottenuta ripetendo questo passaggio per tutti gli ostacoli dinamici $O_{d, i}$ e prendendo l'unione delle regioni risultanti:
 \begin{equation}
@@ -1006,6 +1027,7 @@ L'errore che si commette è infatti mostrato in rosso in figura \ref{imgdynobsim
 
 Fortunatamente, una volta costruita $\ca{Y}_{obs}$ questa può essere usata per tutte le traiettorie valutate.
 
+\FloatBarrier
 \subsubsection{Controllo traiettorie}
 
 Dopo aver costruito la regione $\ca{Y}_{obs}$ è necessario controllare che $s(t) \in \ca{Y}_{free} \forall t \in [0, t_F]$.
@@ -1050,12 +1072,24 @@ Si noti infatti che la complessità di questa fase dipende necessariamente dal n
 Il pianificatore non ha nessun controllo su questo numero quindi, per minimizzare la probabilità di avere {\em deadline miss}, è estremamente rendere questo processo il più efficiente possibile, mantenendo il più possibile la garanzia di correttezza.
 
 
-%I passi per calcolare la regione ostacolo di $\ca{O}_{d, i}$ sono quindi:
-%\begin{enumerate}
-%	\item Inizializzare $x = x_{i_0}$ e $y = y_{i_0}$.
-%	\item Selezionare un intervallo di simulazione $\delta t$.
-%	\item 
-%\end{enumerate}
+\FloatBarrier
+\subsection{Valutazione di $\Psi_{2, v}$}
+
+Questa componente di $\Psi_2$ è quella che dipende dal profilo di velocità del veicolo.
+$\Psi_{2, v}$ quindi assegna una penalità alle traiettorie in funzione della violazione dei limiti di velocità e di altri fattori legati alla velocità.
+Analizzando la formulazione iniziale del problema di pianificazione, è possibile esplicitare la provenienza dei contributi di $\Psi_{2, v}$:
+\begin{itemize}
+	\item Limite di velocità derivante dai gate.
+	\item Limite di velocità derivante dal vincolo $v < \sqrt{\frac{a_{c\max}}{\kappa}}$.
+	\item Velocità suggerita dai gate.
+	\item Limite di velocità per la vicinanza di ostacoli statici.
+\end{itemize}
+Risulta quindi che ci sono due tipi di vincoli sulla velocità:
+\begin{itemize}
+	\item Vincoli {\em hard} (limiti di velocità).
+	\item Vincoli {\em soft} (velocità suggerita).
+\end{itemize}
+
 
 
 

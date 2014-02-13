@@ -41,7 +41,8 @@
 \contentsline {subsection}{\numberline {3.3.1}Generazione traiettorie}{72}{subsection.3.3.1}
 \contentsline {subsection}{\numberline {3.3.2}Valutazione di $\Psi _{2, s}$}{74}{subsection.3.3.2}
 \contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{74}{section*.70}
-\contentsline {subsubsection}{Controllo traiettorie}{77}{section*.75}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{79}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{80}{appendix*.76}
-\contentsline {chapter}{Bibliografia}{81}{appendix*.76}
+\contentsline {subsubsection}{Controllo traiettorie}{80}{section*.76}
+\contentsline {subsection}{\numberline {3.3.3}Valutazione di $\Psi _{2, v}$}{81}{subsection.3.3.3}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{82}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{83}{appendix*.77}
+\contentsline {chapter}{Bibliografia}{84}{appendix*.77}

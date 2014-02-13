@@ -52,9 +52,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="2.6741207"
-     inkscape:cx="1026.2158"
-     inkscape:cy="269.73866"
+     inkscape:zoom="0.23636111"
+     inkscape:cx="1495.5487"
+     inkscape:cy="-420.97616"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -71,7 +71,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title />
+        <dc:title></dc:title>
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -135,14 +135,20 @@
        d="m 1005.0829,970.91901 0,-167.3816"
        id="path3001"
        inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cc" />
+       sodipodi:nodetypes="cc"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgstepfunc.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097" />
     <text
        xml:space="preserve"
        style="font-size:40px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
        x="989.48413"
        y="766.28687"
        id="text3783"
-       sodipodi:linespacing="125%"><tspan
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/dano/Documents/latex/tesi/img/imgstepfunc.png"
+       inkscape:export-xdpi="128.63097"
+       inkscape:export-ydpi="128.63097"><tspan
          sodipodi:role="line"
          id="tspan3785"
          x="989.48413"
