@@ -945,7 +945,29 @@ Se l'approssimazione risulta troppo grezza è anche possibile descrivere un osta
 
 Per costruire la regione ostacolo relativa a $\ca{O}_{d, i}$ si sceglie quindi un passo di simulazione $\Delta t$ e, cominciando dalla posizione iniziale, si simula la posizione dell'ostacolo nel tempo  muovendolo lungo la velocità $v_i$ per $\Delta t$ secondi fino a quando il tempo di simulazione non arriva a $t_{\max}$.
 Così facendo si ottiene una serie di stati $\left\{(x_{i_0}, y_{i_0}, 0), (x_{i_1}, y_{i_1}, \Delta t), (x_{i_2}, y_{i_2}, 2 \Delta t), \dots, (x_{i_n}, y_{i_n}, n \Delta t)\right\}$ ($n \Delta t \ge t_{\max}$) che descrivono la posizione di $\ca{O}_{d, i}$ nel tempo.
-Per ognuno di questi stati $(x_{i_j}, y_{i_j}, j\Delta t)$ si controlla se esistono configurazioni $q_k \in p^*$ tali che $\|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i$, dove la distanza tra il robot e la posizione corrente di $\ca{O}_{d, i}$ viene calcolata prendendo la minimia distanza sui punti veicolo introdotti in \ref{subsubsecaccumulazionepot}.
+Per ognuno di questi stati $(x_{i_j}, y_{i_j}, j\Delta t)$ si controlla se esistono configurazioni $q_k \in p^*$ tali che:
+\begin{equation}
+\centering
+\|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i
+\end{equation}
+dove la distanza tra il robot e la posizione corrente di $\ca{O}_{d, i}$ viene calcolata prendendo la minimia distanza sui punti veicolo introdotti in \ref{subsubsecaccumulazionepot}.
+Se esistono degli stati in collisione si definiscono:
+\begin{equation}
+\centering
+\begin{array}{l}
+s_{j \min} = \Delta s \min\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}\\
+s_{j \max} = \Delta s \max\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}
+\end{array}
+\end{equation}
+Allora è possibile stabilire che $(s, j \Delta t) \in \ca{Y}_{obs}, \forall s \in [s_{j \min}, s_{j \max}]$.
+Ripetendo questo procedimento $\forall j \in [0, n]$ è possibile ottenere una rappresentazione approssimata di $\ca{Y}_{obs}$ con passo di discretizzazione $\Delta t$.
+
+Si noti che questa fase è particolarmente onerosa perchè richiede di confrontare ogni posizione simulata di $\ca{O}_{d, i}$ con tutte le configurazioni $q_k \in p^*$.
+Per ottenere delle prestazioni ragionevoli è quindi opportuno scegliere $\Delta t$ in modo da ottimizzare il numero di passi di simulazione necessari.
+In particolare un ostacolo che si muove lentamente può essere simulato con $\Delta t$ maggiore.
+Questo discorso deve però essere rapportato alla dimensione dell'ostacolo stesso.
+L'errore che si commette è infatti mostrato in rosso in figura \ref, e dipende da quanto si sposta l'ostacolo rispetto al raggio.
+
 %I passi per calcolare la regione ostacolo di $\ca{O}_{d, i}$ sono quindi:
 %\begin{enumerate}
 %	\item Inizializzare $x = x_{i_0}$ e $y = y_{i_0}$.
