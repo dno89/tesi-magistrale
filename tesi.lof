@@ -52,4 +52,8 @@
 \contentsline {figure}{\numberline {3.21}{\ignorespaces Percorsi di classe A precalcolati per $\kappa _0 = 0.2$.\relax }}{70}{figure.caption.67}
 \contentsline {figure}{\numberline {3.22}{\ignorespaces Schematizzazione del funzionamento della fase di pianificazione dell'accelerazione.\relax }}{71}{figure.caption.68}
 \contentsline {figure}{\numberline {3.23}{\ignorespaces Funzione a gradino con accelerazione costante per $\Delta t_a$ secondi.\relax }}{73}{figure.caption.69}
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Traiettoria simulata ostacolo dinamico}}{75}{figure.caption.71}
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Rappresentazione grafica del processo di costruzione di $\ensuremath {\mathcal {Y}}_{obs_i}$}}{76}{figure.caption.72}
+\contentsline {figure}{\numberline {3.26}{\ignorespaces Porzione di $\ensuremath {\mathcal {Y}}_{obs_i}$ generata dalla collisione in immagine \ref {imgregionbuild}.\relax }}{77}{figure.caption.73}
+\contentsline {figure}{\numberline {3.27}{\ignorespaces Errore di simulazione.\relax }}{77}{figure.caption.74}
 \addvspace {10\p@ }

@@ -943,8 +943,13 @@ L'ipotesi semplificativa che l'ostacolo sia circolare è stata fatta per aumenta
 Sebbene il cerchio, in generale, non corrisponda alla forma degli ostacoli, è possibile scegliere il raggio in modo che questo inscriva l'ostacolo mantenendo un comportamento sicuro: se l'ostacolo reale collide, allora anche il cerchio sarà in collisione.
 Se l'approssimazione risulta troppo grezza è anche possibile descrivere un ostacolo reale con più cerchi, in modo da ottenere una forma più fedele.
 
-Per costruire la regione ostacolo relativa a $\ca{O}_{d, i}$ si sceglie quindi un passo di simulazione $\Delta t$ e, cominciando dalla posizione iniziale, si simula la posizione dell'ostacolo nel tempo  muovendolo lungo la velocità $v_i$ per $\Delta t$ secondi fino a quando il tempo di simulazione non arriva a $t_{\max}$.
-Così facendo si ottiene una serie di stati $\left\{(x_{i_0}, y_{i_0}, 0), (x_{i_1}, y_{i_1}, \Delta t), (x_{i_2}, y_{i_2}, 2 \Delta t), \dots, (x_{i_n}, y_{i_n}, n \Delta t)\right\}$ ($n \Delta t \ge t_{\max}$) che descrivono la posizione di $\ca{O}_{d, i}$ nel tempo.
+Per costruire la regione ostacolo relativa a $\ca{O}_{d, i}$ si sceglie quindi un passo di simulazione $\Delta t$ e, cominciando dalla posizione iniziale, si simula la posizione dell'ostacolo nel tempo  muovendolo lungo la velocità $v_i$ per $\Delta t_i$ secondi fino a quando il tempo di simulazione non arriva a $t_{\max}$.
+Così facendo si ottiene una serie di stati $\left\{(x_{i_0}, y_{i_0}, 0), (x_{i_1}, y_{i_1}, \Delta t_i), (x_{i_2}, y_{i_2}, 2 \Delta t_i), \dots, (x_{i_n}, y_{i_n}, n \Delta t_i)\right\}$ ($n \Delta t_i \ge t_{\max}$) che descrivono la posizione di $\ca{O}_{d, i}$ nel tempo (figura \ref{imgdynobpath}).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgdynobpath}
+	\caption[Traiettoria simulata ostacolo dinamico]{In rosso viene mostrata la traiettoria dell'ostacolo (raffigurato con il cerchio tratteggiato con centro rosso), mentre in verde è mostrato il percorso dell'auto con indicati gli stati $q$ (frecce con pallino bianco).\label{imgdynobpath}}
+\end{figure}
 Per ognuno di questi stati $(x_{i_j}, y_{i_j}, j\Delta t)$ si controlla se esistono configurazioni $q_k \in p^*$ tali che:
 \begin{equation}
 \centering
@@ -955,18 +960,95 @@ Se esistono degli stati in collisione si definiscono:
 \begin{equation}
 \centering
 \begin{array}{l}
-s_{j \min} = \Delta s \min\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}\\
-s_{j \max} = \Delta s \max\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}
+s_{\min} = \Delta s \min\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}\\
+s_{\max} = \Delta s \max\left\{k : \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i\right\}
 \end{array}
 \end{equation}
-Allora è possibile stabilire che $(s, j \Delta t) \in \ca{Y}_{obs}, \forall s \in [s_{j \min}, s_{j \max}]$.
-Ripetendo questo procedimento $\forall j \in [0, n]$ è possibile ottenere una rappresentazione approssimata di $\ca{Y}_{obs}$ con passo di discretizzazione $\Delta t$.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{imgregionbuild}
+	\caption[Rappresentazione grafica del processo di costruzione di $\ca{Y}_{obs_i}$]{Esempio appositamente studiato per mostrare la costruzione di una ``fetta'' di $\ca{Y}_{obs_i}$ per $t=t_\alpha$.\label{imgregionbuild}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgcollisionregionslice}
+	\caption{Porzione di $\ca{Y}_{obs_i}$ generata dalla collisione in immagine \ref{imgregionbuild}.\label{imgcollisionregionslice}}
+\end{figure}
+Allora è possibile stabilire che $(s, j \Delta t_i) \in \ca{Y}_{obs_i}, \forall s \in [s_{\min}, s_{\max}]$.
+Questo processo è illustrato graficamente nelle immagini \ref{imgregionbuild} e \ref{imgcollisionregionslice}.
+
+Ripetendo questo procedimento $\forall j \in [0, n]$ è possibile ottenere una rappresentazione approssimata di $\ca{Y}_{obs_i}$ con passo di discretizzazione $\Delta t_i$.
+In particolare $\ca{Y}_{obs_i}$ viene approssimata da $\overline{\ca{Y}}_{obs_i}$: una sua rappresentazione poligonale.
+La figura \ref mostra un esempio di approssimazione poligonale realmente ottenuta con l'estacolo dinamico raffigurato in \ref.
+%TODO immagine di una regione di collisione reale ed una disegnata
+
+La regione $\ca{Y}_{obs}$ complessiva viene ottenuta ripetendo questo passaggio per tutti gli ostacoli dinamici $O_{d, i}$ e prendendo l'unione delle regioni risultanti:
+\begin{equation}
+\centering
+\ca{Y}_{obs} = \bigcup\limits_{i = 1}^{M} \ca{Y}_{obs_i}
+\end{equation}
 
 Si noti che questa fase è particolarmente onerosa perchè richiede di confrontare ogni posizione simulata di $\ca{O}_{d, i}$ con tutte le configurazioni $q_k \in p^*$.
 Per ottenere delle prestazioni ragionevoli è quindi opportuno scegliere $\Delta t$ in modo da ottimizzare il numero di passi di simulazione necessari.
 In particolare un ostacolo che si muove lentamente può essere simulato con $\Delta t$ maggiore.
-Questo discorso deve però essere rapportato alla dimensione dell'ostacolo stesso.
-L'errore che si commette è infatti mostrato in rosso in figura \ref, e dipende da quanto si sposta l'ostacolo rispetto al raggio.
+Questo discorso deve però essere t : s(t)rapportato alla dimensione dell'ostacolo stesso.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.25\textwidth]{imgdynobsimulationerror}
+	\caption{Errore di simulazione.\label{imgdynobsimulationerror}}
+\end{figure}
+L'errore che si commette è infatti mostrato in rosso in figura \ref{imgdynobsimulationerror}, e dipende da quanto si sposta l'ostacolo rispetto al raggio.
+\'E dunque opportuno fissare $\Delta t_i$ in modo che, per ogni passo di simulazione, l'ostacolo non si sposti più di $\mu r_i$, per un opportuno $\mu$:
+\begin{equation}
+\centering
+\Delta t_i = \frac{\mu r_i}{\|v_i\|}
+\end{equation}
+
+Fortunatamente, una volta costruita $\ca{Y}_{obs}$ questa può essere usata per tutte le traiettorie valutate.
+
+\subsubsection{Controllo traiettorie}
+
+Dopo aver costruito la regione $\ca{Y}_{obs}$ è necessario controllare che $s(t) \in \ca{Y}_{free} \forall t \in [0, t_F]$.
+Si noti che tutte le informazioni relative a $p^*$ sono state incorporate nella creazione di $\ca{Y}_{obs}$, quindi questa fase utilizza effettivamente solo il profilo di accelerazione $u_a$ da cui viene derivato il profilo di spazio $s(t)$.
+
+La complessità si riduce quindi alla creazione di $s(t)$ a partire da $u_a$.
+Il controllo successivo può essere semplicemente effettuato campionando $s(t)$ con un opportuno passo $\delta t$ e verificare se i campioni ottenuti stanno in $\overline{\ca{Y}}_{obs}$.
+
+Per ottenere $s(t)$ si procede per doppia integrazione a partire da $u_a$.
+Indicando con $\;^Vv_0$ la velocità iniziale del veicolo, posto che inizialmente lo spazio percorso sia 0\footnote{Questo è sempre dovuto al fatto che la pianificazione avviene rispetto allo stato corrente del veicolo.}, vale che:
+\begin{equation}
+\centering
+s(t) = \int_{0}^{t} \;^Vv_0 + \int_{0}^{\tau} u_a(\varsigma) d\varsigma d\tau
+\end{equation}
+Sfruttando il fatto che $u_a$ è composta da gradini ad accelerazione costante, si possono usare, per ogni gradino, direttamente le equazioni per il moto ad accelerazione costante.
+Indicando con $\;^Vv_j$ e $\;^Vs_j$ la velocità e lo spazio percorso dal veicolo prima dell'applicazione del $j$-esimo gradino con accelerazione $a_j \in A$, si può scrivere:
+\begin{equation}
+\centering
+\label{eqconstaccmotion}
+s_j(t) = \;^Vs_j + \;^Vv_j t + \frac{1}{2} a_j t^2
+\end{equation}
+Con questa equazione è possibile simulare, gradino per gradino, il movimento del veicolo con il profilo di accelerazione $u_a$.
+
+L'unica accortezza che bisogna avere è quella di imporre il vincolo $0 \le \;^Vv(t) \forall t$; questo significa che ogni gradino con accelerazione negativa, deve essere simulato con l'equazione \eqref{eqconstaccmotion} solo fino a quando la velocità del veicolo si annulla, dopo di ché la velocità deve rimanere nulla per il rimanente tempo del gradino.
+Questo significa prendere un tempo di simulazione pari a:
+\begin{equation}
+\centering
+\min\left\{\Delta t_a, -\frac{\;^Vs_j}{a_j}\right\}
+\end{equation}
+
+Una volta ottenuto $s(t)$ si controlla, per ogni campione $(t_k, s_k)$ preso con passo di campionamento $\delta t$, se $\exists (t_k, s_k) \in \ca{Y}_{obs}$ e, in tal caso, la funzione $\Psi_{2, s}$ assumerà valore infitinito.
+Il passo di campionamento $\delta t$, per evitare di ``saltare'' delle regioni di collisione, deve essere scelto in funzione dei passi $\Delta t_i$ come:
+\begin{equation}
+\centering
+\delta t \le \min\limits_{i}\left\{\Delta t_i\right\}
+\end{equation}
+
+Una considerazione deve essere fatta su $\Psi_{2, s}$.
+Questa funzione, assumendo valore infinito in corrispondenza di collisioni, ha l'effetto di scartare le traiettorie che collidono senza però influire sulle altre.
+Un approccio migliore sarebbe quello di attribuire una penalità che dipenda da quanto la traiettoria si avvicina agli ostacoli dinamici, tuttavia questo non è stato fatto per ragioni d'efficienza.
+Si noti infatti che la complessità di questa fase dipende necessariamente dal numero di ostacoli dinamici che vengono percepiti: $M$.
+Il pianificatore non ha nessun controllo su questo numero quindi, per minimizzare la probabilità di avere {\em deadline miss}, è estremamente rendere questo processo il più efficiente possibile, mantenendo il più possibile la garanzia di correttezza.
+
 
 %I passi per calcolare la regione ostacolo di $\ca{O}_{d, i}$ sono quindi:
 %\begin{enumerate}
