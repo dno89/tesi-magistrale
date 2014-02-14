@@ -37,13 +37,15 @@
 \contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{62}{subsection.3.1.5}
 \contentsline {subsubsection}{Precalcolo percorsi}{64}{section*.62}
 \contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{71}{section.3.2}
-\contentsline {section}{\numberline {3.3}Funzione da minimizzare: $\Psi _2$}{71}{section.3.3}
-\contentsline {subsection}{\numberline {3.3.1}Generazione traiettorie}{73}{subsection.3.3.1}
-\contentsline {subsection}{\numberline {3.3.2}Valutazione di $\Psi _{2, s}$}{74}{subsection.3.3.2}
+\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{71}{subsection.3.2.1}
+\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{73}{subsection.3.2.2}
+\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{74}{subsection.3.2.3}
 \contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{74}{section*.71}
 \contentsline {subsubsection}{Controllo traiettorie}{80}{section*.77}
-\contentsline {subsection}{\numberline {3.3.3}Valutazione di $\Psi _{2, v}$}{81}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{81}{subsection.3.2.4}
 \contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{81}{section*.78}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{84}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{85}{appendix*.80}
-\contentsline {chapter}{Bibliografia}{86}{appendix*.80}
+\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{83}{section*.80}
+\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{83}{section*.81}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{85}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{86}{appendix*.82}
+\contentsline {chapter}{Bibliografia}{87}{appendix*.82}

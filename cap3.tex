@@ -810,7 +810,7 @@ I componenti indicati sono:
 Le sezioni seguenti entreranno nel dettaglio di questa fase di pianificazione.
 
 \FloatBarrier
-\section{Funzione da minimizzare: $\Psi_2$}
+\subsection{Funzione da minimizzare: $\Psi_2$}
 
 Come già fatto per la pianificazione di percorso, è necessario individuare quali contributi di $\Psi$ devono essere considerati in questa fase.
 Trattandosi dell'ultima fase dell'algoritmo è evidente che dovranno essere trattate tutte le rimanenti componenti di $\Psi$, ovvero quelle legate ai profilo di accelerazione, velocità e posizione del veicolo nel tempo.
@@ -1160,15 +1160,79 @@ v_{\max}^{soft}(i) = \min\left\{v_{\max 1}^{soft}(i), v_{\max 2}^{soft}(i)\right
 \end{equation}
 \begin{equation}
 \centering
-v_{\max}^{hard}(i) = \min\left\{v_{\max 1}^{soft}(i), v_{\max 2}^{soft}(i), v_{\max 3}^{soft}(i)\right\}, \forall i \in [1, K]
+v_{\max}^{hard}(i) = \min\left\{v_{\max 1}^{hard}(i), v_{\max 2}^{hard}(i), v_{\max 3}^{hard}(i)\right\}, \forall i \in [1, K]
 \end{equation}
 
 Si noti che questi limiti di velocità dipendono solo dal percorso, quindi è necessario calcolarli una volta sola ed è possibile utilizzarli per tutte le traiettorie valutate.
 
+\FloatBarrier
+\subsubsection{Simulazione della velocità sullo spazio}
 
+Avendo espresso tutti i limiti di velocità rispetto all'ascissa curvilinea, è necessario simulare anche la velocità del veicolo rispetto alla distanza percorso in modo da ottenere una rappresentazione omogenea con quella dei limiti.
+Questo compito è semplificato sempre dal fatto che $u_a$ è composto da tratti ad accelerazione costante.
 
+Si indichi con $s_i$ e $v_i$ lo spazio percorso e la velocità prima dell'applicazione dell'$i$-esimo gradino di valore $a_i$.
+Riprendendo l'equazione del moto uniformemente accelerato:
+\begin{equation}
+\centering
+s = s_i + v_i t + \frac{1}{2} a_i t^2
+\end{equation}
+Da questa si ricavi l'espressione per il tempo:
+\begin{equation*}
+\centering
+\frac{a_i}{2}t^2 + v_i t + (s_i-s) = 0
+\end{equation*}
+\begin{equation}
+\centering
+t_{1, 2} = \frac{-v_i \pm \sqrt{v_i^2 + 2a_i(s-s_i)}}{a_i}
+\end{equation}
+Sfruttando il vincolo $0 \le v$ è possibile stabilire che $s - s_i \ge 0$, quindi l'unica soluzione positiva è:
+\begin{equation}
+\centering
+t = \frac{-v_i + \sqrt{v_i^2 + 2a_i(s-s_i)}}{a_i}
+\end{equation}
+Sostituendo nell'espressione della velocità nel tempo:
+\begin{equation}
+\centering
+\label{eqspeedonspace}
+v = v_i + a_i  t = v_i + a_i\frac{-v_i + \sqrt{v_i^2 + 2a_i(s-s_i)}}{a_i} = \sqrt{v_i^2 + 2a(s - s_i)}
+\end{equation}
 
+L'equazione \eqref{eqspeedonspace} fornisce il valore di velocità data la velocità iniziale, l'accelerazione e lo spazio percorso.
+Può quindi essere direttamente applicata per ottenere il profilo di velocità del veicolo rispetto allo spazio, simulando separatamente ogni tratto ad accelerazione costante.
+Ancora una volta, per rispettare il vincolo $v \ge 0$ è necessario saturare tutte le velocità negative a 0.
+Si noti però che, una volta saturata a 0, la simulazione non progredisce nello spazio fino a quando non viene applicata un'accelerazione positiva.
+In particolare quando la vettura è ferma il profilo ottenuto nello spazio è degenere: diventa composto da un punto solo.
+Occorre trattare quindi a parte questo caso.
 
+\FloatBarrier
+\subsubsection{Espressione di $\Psi_{2, v}$}
+
+A questo punto è necessario esplicitare la funzione $\Psi_{2, v}$.
+Per quanto detto nelle sezioni precedenti, questa funzione deve dipendere dal profilo di velocità del veicolo nello spazio $v(s)$ e dai limiti $v_{\max}^{hard}$ e $v_{\max}^{soft}$.
+
+Prima di derivare l'espressione analitica si ricordano quali sono gli obbiettivi di questa funzione.
+In particolare deve valutare i seguenti fattori:
+\begin{itemize}
+	\item Violazione del limite {\em hard} di velocità.
+	\item Somiglianza con la velocità suggerita (limite {\em soft}).
+	\item Velocità di progressione verso la destinazione.
+\end{itemize}
+In cui la somiglianza rispetto alla velocità suggerita incorpora anche un fattore di comfort per il passeggero.
+
+Si può allora esprimere $\Psi_{2, v}$ come la somma pesata di 4 diverse funzioni:
+\begin{equation}
+\centering
+\Psi_{2, v} = \lambda_1 \Lambda_{bs}(v, v_{\max}^{soft}) + \lambda_2 \Lambda_{as}(v, v_{\max}^{soft}) + \lambda_3 \Lambda_{ah}(v, v_{\max}^{hard}) + \lambda_4 \Lambda_{s}(v)
+\end{equation}
+In cui le varie funzioni $\Lambda$ indicano:
+\begin{description}
+	\item [$\Lambda_{bs}$]: penlità per le velocità sotto quella consigliata ({\em bs} = {\em Below Soft}).
+	\item [$\Lambda_{as}$]: penlità per le velocità sopra quella consigliata ({\em as} = {\em Above Soft}).
+	\item [$\Lambda_{ah}$]: penlità per le velocità che superano il limite {\em hard} ({\em ah} = {\em Above Hard}).
+\end{description}
+
+Si supponga che il profilo $v(s)$ sia definito per $s \in [0, s_{\max}^\prime]$ con $s_{\max}^\prime \le d_{\max}$ in quanto il veicolo può anche arrestarsi prima di aver completato il percorso pianificato.
 
 
 

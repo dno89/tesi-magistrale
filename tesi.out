@@ -36,13 +36,15 @@
 \BOOKMARK [2][]{subsection.3.1.5}{Ottimizzatore}{section.3.1}% 36
 \BOOKMARK [3][]{section*.62}{Precalcolo percorsi}{subsection.3.1.5}% 37
 \BOOKMARK [1][]{section.3.2}{Pianificazione di accelerazione}{chapter.3}% 38
-\BOOKMARK [1][]{section.3.3}{Funzione da minimizzare: 2}{chapter.3}% 39
-\BOOKMARK [2][]{subsection.3.3.1}{Generazione traiettorie}{section.3.3}% 40
-\BOOKMARK [2][]{subsection.3.3.2}{Valutazione di 2, s}{section.3.3}% 41
-\BOOKMARK [3][]{section*.71}{Creazione di Yobs}{subsection.3.3.2}% 42
-\BOOKMARK [3][]{section*.77}{Controllo traiettorie}{subsection.3.3.2}% 43
-\BOOKMARK [2][]{subsection.3.3.3}{Valutazione di 2, v}{section.3.3}% 44
-\BOOKMARK [3][]{section*.78}{Calcolo dei limiti di velocit\340}{subsection.3.3.3}% 45
-\BOOKMARK [0][]{appendix.A}{Esempio di appendice}{}% 46
-\BOOKMARK [0][]{appendix*.80}{Ringraziamenti}{}% 47
-\BOOKMARK [0][]{appendix*.80}{Bibliografia}{}% 48
+\BOOKMARK [2][]{subsection.3.2.1}{Funzione da minimizzare: 2}{section.3.2}% 39
+\BOOKMARK [2][]{subsection.3.2.2}{Generazione traiettorie}{section.3.2}% 40
+\BOOKMARK [2][]{subsection.3.2.3}{Valutazione di 2, s}{section.3.2}% 41
+\BOOKMARK [3][]{section*.71}{Creazione di Yobs}{subsection.3.2.3}% 42
+\BOOKMARK [3][]{section*.77}{Controllo traiettorie}{subsection.3.2.3}% 43
+\BOOKMARK [2][]{subsection.3.2.4}{Valutazione di 2, v}{section.3.2}% 44
+\BOOKMARK [3][]{section*.78}{Calcolo dei limiti di velocit\340}{subsection.3.2.4}% 45
+\BOOKMARK [3][]{section*.80}{Simulazione della velocit\340 sullo spazio}{subsection.3.2.4}% 46
+\BOOKMARK [3][]{section*.81}{Espressione di 2, v}{subsection.3.2.4}% 47
+\BOOKMARK [0][]{appendix.A}{Esempio di appendice}{}% 48
+\BOOKMARK [0][]{appendix*.82}{Ringraziamenti}{}% 49
+\BOOKMARK [0][]{appendix*.82}{Bibliografia}{}% 50
