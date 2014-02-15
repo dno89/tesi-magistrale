@@ -1,4 +1,4 @@
-\chapter{Algoritmo sviluppato}
+2\chapter{Algoritmo sviluppato}
 \label{cap3}
 
 In questo capitolo verrà presentato l'algoritmo sviluppato per la soluzione del problema di pianificazione esposto nella sezione \ref{secformaldef}.
@@ -856,7 +856,12 @@ Analizzando $\Psi_2$ è possibile distinguere tre tipi di vincoli differenti tra
 	\item quelli che dipendono dal profilo di spazio $s(t)$.
 \end{itemize}
 
-Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ che dipendono rispettivamente dai profili di accelerazione, spazio e tempo. %ognuna corrispondente ad un tipo di vincolo.
+Data la diversa natura di ciascun vincolo è possibile fare una riorganizzazione {\em logica} di $\Psi_2$ nelle 3 componenti $\Psi_{2, a}$, $\Psi_{2, v}$ e $\Psi_{2, s}$ che dipendono rispettivamente dai profili di accelerazione, spazio e tempo:
+\begin{equation}
+\centering
+\Psi_2 = \Psi_{2, s} + \Psi_{2, v} + \Psi_{2, a}
+\end{equation}
+
 La funzione $\Psi_{2, s}$ corrisponde direttamente a $\sigma_d$, mentre $\Psi_{2, v}$ e $\Psi_{2, a}$ sono distribuite in modo misto tra $\sigma_{\xi_j}$, $\sigma_a$ e $\sigma_v$.
 %Da una parte, la funzione $\sigma_d$ opera sul profilo di spazio del veicolo ed il suo scopo è quello di eliminare le traiettorie in collisione.
 %Dall'altra le funzioni $\sigma_{\xi_j}$ e $\sigma_a$ dipendono dal profilo di accelerazione e velocità, ma entrambe attribuiscono un peso alle traiettorie.
@@ -864,6 +869,7 @@ Date le caratteristiche differenti, ogni componente logica verrà trattata in un
 
 \FloatBarrier
 \subsection{Generazione traiettorie}
+\label{subsecgenerazionetraiettorie}
 
 Questa sezione è relativa al componente {\em Generatore traiettorie}.
 In questo contesto generare una traiettoria significa attribuire una velocità di percorrenza al percorso ottimo $p^*$ trovato nella fase precedente.
@@ -916,7 +922,9 @@ Inoltre questo lasso di tempo elevato permette all'automobile di esaurire il tra
 Come si è già visto, invece, il valore di $m$ è pari a 12.
 Complessivamente quindi questa combinazione origina 1728 traiettorie differenti, un numero ragionevole per il sistema di elaborazione di BRAiVE.
 
-Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice da essere svolta come parte integrante della simulazione dei profili di velocità e spazio per la loro valutazione.
+Sebbene la generazione di traiettorie sia stata presentata come un componente a parte, nella pratica, una volta definito $U_d^a$, questa operazione è così semplice da essere svolta come parte integrante della loro valutazione.
+In questo modo inoltre la richiesta di memoria diminuisce enormemente poiché è necessario solo memorizzare la traiettoria corrente e la miglior traiettoria trovata.
+%simulazione del profilo di spazio per la determinazione delle collisioni con ostacoli dinamici.
 
 \FloatBarrier
 \subsection{Valutazione di $\Psi_{2, s}$}
@@ -1036,7 +1044,7 @@ L'errore che si commette è infatti mostrato in rosso in figura \ref{imgdynobsim
 Fortunatamente, una volta costruita $\ca{Y}_{obs}$ questa può essere usata per tutte le traiettorie valutate.
 
 \FloatBarrier
-\subsubsection{Controllo traiettorie}
+\subsubsection{Verifica traiettorie}
 
 Dopo aver costruito la regione $\ca{Y}_{obs}$ è necessario controllare che $s(t) \in \ca{Y}_{free} \forall t \in [0, t_F]$.
 Si noti che tutte le informazioni relative a $p^*$ sono state incorporate nella creazione di $\ca{Y}_{obs}$, quindi questa fase utilizza effettivamente solo il profilo di accelerazione $u_a$ da cui viene derivato il profilo di spazio $s(t)$.
@@ -1150,6 +1158,9 @@ Valutando il percorso su questa mappa si ottiene il limite di velocità $v_{\max
 L'ultima componente del limite di velocità è quella dovuta ai gate.
 Anche questa viene rappresentata su una mappa, ma, a differenza di quanto accade con gli ostacoli, questo limite non dipende dalla distanza rispetto al corridoio dei gate.
 \'E quindi sufficiente disegnare il corridoio definito dai gate con il relativo limite, senza dover applicare la DT.
+Siccome il corridoio dei gate è l'unica area in cui al veicolo è consentito navigare, si pone tutta la zona al di fuori dei gate ad una velocità massima di 0 $m/s$; questo assicura che se, per qulasiasi motivo, la traiettoria pianificata dovesse uscire dal tracciato dei gate, la reazione del veicolo sarebbe quella di frenare.
+Un piccolo accorgimento deve essere preso per la partenza; infatti se il veicolo deve partire e si trova fuori traccia, è opportuno consentire una velocità bassa ma non nulla (ad esempio 4 $m/s$) al di fuori dei gate in modo che l'auto possa portarsi all'interno del corridoio.
+
 In questo modo si ottengono quindi due mappe distinte: una per la velocità massima ed una per quella consigliata.
 Da queste mappe hanno origine i limiti $v_{\max 3}^{hard}$ e $v_{\max 2}^{soft}$.
 
@@ -1223,16 +1234,176 @@ In cui la somiglianza rispetto alla velocità suggerita incorpora anche un fatto
 Si può allora esprimere $\Psi_{2, v}$ come la somma pesata di 4 diverse funzioni:
 \begin{equation}
 \centering
-\Psi_{2, v} = \lambda_1 \Lambda_{bs}(v, v_{\max}^{soft}) + \lambda_2 \Lambda_{as}(v, v_{\max}^{soft}) + \lambda_3 \Lambda_{ah}(v, v_{\max}^{hard}) + \lambda_4 \Lambda_{s}(v)
+\Psi_{2, v} = \lambda_{bs} \Lambda_{bs}(v, v_{\max}^{soft}) + \lambda_{as} \Lambda_{as}(v, v_{\max}^{soft}) + \lambda_{ah} \Lambda_{ah}(v, v_{\max}^{hard}) + \lambda_{v} \Lambda_{s}(v)
 \end{equation}
-In cui le varie funzioni $\Lambda$ indicano:
+In cui $\lambda_\alpha \in \bb{R}$ e le varie funzioni $\Lambda$ indicano:
 \begin{description}
 	\item [$\Lambda_{bs}$]: penlità per le velocità sotto quella consigliata ({\em bs} = {\em Below Soft}).
 	\item [$\Lambda_{as}$]: penlità per le velocità sopra quella consigliata ({\em as} = {\em Above Soft}).
 	\item [$\Lambda_{ah}$]: penlità per le velocità che superano il limite {\em hard} ({\em ah} = {\em Above Hard}).
+	\item [$\Lambda_{v}$]: bonus per velocità elevate.
 \end{description}
 
 Si supponga che il profilo $v(s)$ sia definito per $s \in [0, s_{\max}^\prime]$ con $s_{\max}^\prime \le d_{\max}$ in quanto il veicolo può anche arrestarsi prima di aver completato il percorso pianificato.
+Vi siano quindi $K^\prime$ campioni di velocità nello spazio $\left\{v_1, \dots, v_{K^\prime}\right\}$.
+L'espressione delle funzioni è la seguente:
+\begin{equation}
+\centering
+\Lambda_{bs} = \frac{1}{K_{bs}} \sum\limits_{i : v_i < v_{\max}^{soft}(i)} v_{\max}^{soft}(i) - v_i
+\end{equation}
+\begin{equation}
+\centering
+\Lambda_{as} = \frac{1}{K_{as}} \sum\limits_{i : v_i \ge v_{\max}^{soft}(i)} v_i - v_{\max}^{soft}(i)
+\end{equation}
+\begin{equation}
+\centering
+\Lambda_{ah} = \frac{1}{K_{ah}} \sum\limits_{i : v_i > v_{\max}^{hard}(i)} v_{\max}^{hard}(i) - v_i
+\end{equation}
+\begin{equation}
+\centering
+\Lambda_{v} = \frac{1}{K^\prime} \sum\limits_{i = 1}^{K^\prime} v_i
+\end{equation}
+dove $K_{bs}$ indica il numero di campioni minori della velocità consigliata, $K_{as}$ il numero di quelli superiori e $K_{as}$ il numero di campioni superiori alla velocità massima.
+
+Modificando i pesi $\lambda_i$ è possibile ottenere diversi comportamenti.
+In generale, si vuole che $\lambda_{bs} > \lambda_{as} > 0$ in modo che il veicolo tenda a seguire la velocità consigliata, al limite andando un po' più veloce.
+Superare il limite massimo deve essere penalizzato fortemente, quindi $\lambda_{ah} \gg \lambda_{bs}$.
+Infine si attribuisce un piccolo bonus in funzione della velocità, quindi $\lambda_{v} < 0$.
+
+La scelta di questi pesi deve essere effettuata per trovare il giusto bilanciamento di comfort e velocità di progressione, senza ovviamente superare i limiti consentiti.
+%Deve però essere fatta considerando anche i pesi che verranno introdotti per la valutazione di $\Psi_{2, a}$, in quanto il voto finale della traiettoria emerge 
+La determinazione deve però considerare anche gli altri pesi che verranno introdotti per la valutazione di $\Psi_{2, a}$, in quanto il comportamento del sistema emerge dalla valutazione integrata di tutti i contributi.
+%TODO: cosa??? arte? magia? scienza?
+
+Rimane da trattare il caso degenere in cui il veicolo rimane fermo nella posizione iniziale.
+In questo caso il profilo di velocità è composto da un solo campione di velocità nulla per $s = 0$.
+Ovviamente le funzioni introdotte non possono essere applicate correttamente.
+Per risolvere questo problema è possibile attribuire una penalità costante $\lambda_{steady}$ alle traiettorie che mantengono il veicolo fermo.
+Questo valore deve essere scelto in modo che il comportamento complessivo rimanga corretto.
+In particolare quando la macchina deve effettivamente rimanere ferma, come ad esempio ad uno stop, il profilo degenere deve risultare effettivamente conveniente rispetto a quelli che violano il limite di velocità.
+Quando invece la macchina può ripartire, $\lambda_{steady}$ deve essere sufficientemente alta da far preferire le traiettorie che portano l'auto a muoversi.
+
+\FloatBarrier
+\subsection{Valutazione di $\Psi_{2, a}$}
+
+Questa è la componente di $\Psi_2$ che dipende dal profilo di accelerazione $u_a \in U_d^a$.
+L'unico vincolo restrittivo è quello di avere delle accelerazioni comprese in $[a_{\min}, a_{\max}]$, ma questo è soddisfatto per la scelta di $U_d^a$ come già detto in sezione \ref{subsecgenerazionetraiettorie}.
+Rimane allora da valutare il profilo di accelerazioni per questioni legate sopratutto al comfort del passeggero, dato che anche i limiti di velocità sono già stati affrontati nella sezione precedente.
+
+In particolare l'obbiettivo è quello di rendere l'esperienza di guida il più {\em smooth} possibile, evitando, quando possibile, accelerazioni violente o bruschi e frequenti cambiamenti di accelerazione.
+Dovendo operare solo sull'accelerazione, è possibile utilizzare $u_a$ nella sua forma naturale, ovvero espresso rispetto al tempo.
+
+Si possono quindi individuare i seguenti contributi di $\Psi_{2, a}$:
+\begin{equation}
+\centering
+\Psi_{2, a} = \lambda_a \Lambda_{a}(u_a) + \lambda_{ac} \Lambda_{ac}(u_a) + \lambda_{d} \Lambda_{d}(u_a)
+\end{equation}
+con $\lambda_\alpha \in \bb{R}$.
+Le varie $\Lambda$ rappresentano:
+\begin{description}
+	\item [$\Lambda_{a}$]: penalità per accelerazioni elevate.
+	\item [$\Lambda_{ac}$]: penalità per le variazioni di accelerazione ({\em ac} = {\em Acceleration Changes}).
+	\item [$\Lambda_{d}$]: penalità per la discontinuità rispetto all'accelerazione precedente.
+\end{description}
+
+Rappresentando $u_a$ con l'insieme dei valori che assumono i gradini $u_a = \left\{a_i, i = 1, \dots, n\right\}$ e indicando con $a_0$ l'ultima accelerazione applicata e $t_0$ il tempo da cui questa è eseguita, l'espressione analitica delle funzioni è:
+\begin{equation}
+\centering
+\Lambda_{a} = \frac{1}{n} \sum\limits_{i = 1}^{n} |a_i|
+\end{equation}
+\begin{equation}
+\centering
+\Lambda_{ac} = \frac{1}{n-1} \sum\limits_{i = 1}^{n-1} |a_i - a_{i+1}|
+\end{equation}
+\begin{equation}
+\centering
+\Lambda_{d} = \left\{\begin{array}{l c r}
+|a_0 - a_1| & \text{se} & t_0 < \Delta t_a\\
+e^{(t_0 - \Delta t_a)}|a_0 - a_1| & \text{se} & t_0 \ge \Delta t_a\\
+\end{array}\right.
+\end{equation}
+
+La funzione $\Lambda_{d}$ ha lo scopo di premiare le traiettorie che mantengono un continuità di accelerazione con quelle pianificate al passo precedente.
+In questo modo si cerca di evitare che il sistema cambi accelerazione ad ogni ripianificazione.
+
+$\Lambda_{ac}$ scoraggia invece le traiettorie che prevedono continue accelerate e frenate per seguire i limiti di velocità.
+
+Complessivamente, tramite un opportuna scelta dei pesi $\lambda_\alpha$ è possibile regolare il comportamento del sistema in modo da risultare sicuro e sufficientemente comfortevole.
+In particolare, la determinazione dei pesi è un problema difficila da affrontare in quanto, ancora una volta, manca una metrica universalmente accettata per stabilirne l'ottimalità.
+Attualmente i coefficienti $\lambda_\alpha$ sono stati fissati per via empirica in modo che le prestazioni del sistema risultino soddisfacenti.
+
+A questo punto sono stati introdotti tutti i contributi della funzione $\Psi_2$.
+Come già detto, il sistema valuta questa funzione su tutte le possibili traiettorie generabili, a partire da $p^*$, variando $u_a \in U_d^a$.
+Tra queste viene individuata quella ottima $t^*$, corrispondende al profilo di accelerazione nel tempo $u_a^*$.
+
+\FloatBarrier
+\section{Considerazioni sul funzionamento complessivo}
+
+Nelle sezioni precedenti sono state descritte le due fasi logiche dell'algoritmo di pianificazione sviluppato.
+Riassumento molto brevemente, l'approccio adottato prevede che il sistema prima calcoli il percorso ottimo $p^*$ rispetto a gate e ostacoli statici e, successivamente, pianifichi la traiettoria ottima $t^*$ in modo da evitare collisioni con ostacoli dinamici, rispettare i limiti e progredire verso la destinazione.
+L'output finale della pianificazione di moto sono i profili:
+\begin{itemize}
+	\item $u_\kappa^*$, curvatura del veicolo rispetto allo spazio.
+	\item $u_a^*$, accelerazione rispetto al tempo.
+\end{itemize}
+Questi profili rappresentano l'ingresso per lo strato di controllo che, tramite la tecnica del {\em Model Predictive Control}, applica delle leggi di controllo in modo da inseguire i profili richiesti.
+
+\'E ora necessario considerare il funzionamento del sistema nel suo complesso, come risultato finale dell'integrazione delle due parti.
+%Il funzionamento può essere riassunto con i seguenti passi:
+%\begin{enumerate}
+%%	\item Costruzione mappa di potenziale e mappe di velocità con ostacoli statici  e gate.
+%	\item Con ostacoli statici e gate costruisco la mappa di potenziale e le mappe di velocità.
+%	\item In base a curvatura e velocità iniziali recupero i percorsi precalcolati.
+%	\item Valuto i percorsi precalcolati e trovo il migliore.
+%	\item Il miglior percorso precalcolato è usato come stima iniziale del processo di ottimizzazione, che produce il percorso ottimo.
+%	\item Dal percorso ottimo derivo i limiti di velocità associati.
+%	\item Costruisco le regioni di collisione con ostacoli dinamici.
+%	\item Genero tutte le possibili traiettorie eliminando quelle in collisione con ostacoli dinamici ed attribuendo un voto a quelle rimanenti in funzione di profilo di velocità e accelerazione.
+%	\item
+%\end{enumerate}
+In particolar modo è interessante valutare come il sistema reagisca a determinate situazioni e riesca, nel complesso, a soddisfare tutti i requisiti evidenziati nella sezione \ref{secspecifiche}.
+%il comportamento del sistema
+
+\FloatBarrier
+\subsection{Formato dell'output}
+
+Il {\em layer} di controllo è resposabile di applicare le leggi di controllo al sistema in modo da eseguire le richieste del pianificatore di moto.
+Queste leggi di controllo vengono applicate da un {\em thread} ad alta priorità che, con periodo fisso $T_{control}$, impartisce un nuovo comando alla vettura.
+\'E quindi evidente che le leggi di controllo devono essere espresse rispetto al tempo.
+Tuttavia, per come è stato progettato l'algoritmo, solo il profilo di accelerazione $u_a^*$ è espresso in questa forma.
+Il profilo di curvatura $u_\kappa^*$ è parametrizzato rispetto allo spazio percorso e richiede quindi una conversione.
+
+Per convertire tutta la curvatura da spazio a tempo è necessaria la conoscenza della velocità futura del veicolo per determinare quale sarà lo spazio percorso ad intervalli regolari $T_{control}$.
+Il pianificatore di moto, per eseguire questa conversione, non può usare altre informazioni se non la velocità iniziale e l'accelerazione pianificata.
+Questa conversione è stata però volutamente evitata in quanto, essendo l'auto un sistema fisico con una dinamica complessa e non sempre prevedibile perfettamente, esistono degli errori d'inseguimento dell'accelerazione.
+Questo implica che la velocità del moto dell'auto non sarà mai perfettamente identica a quella pianificata.
+Una volta trasformato il profilo di curvatura rispetto al tempo, eseguirlo con una velocità diversa significa anche muovere l'auto su un percorso differente, il ché invalida tutte le garanzie di sicurezza del pianificatore.
+Se invece questa conversione viene fatta dal {\em thread} di controllo sulla base dello spostamento effettivo dell'auto, la forma del percorso rimane preservata anche in caso di errori sul controllo di accelerazione.
+
+Per queste ragioni, la conversione da spazio a tempo è delegata al {\em thread} di controllo in modo da rendere il sistema più robusto rispetto agli errori di inseguimento dell'accelerazione.
+
+\FloatBarrier
+\subsection{Proiezione dei dati nel futuro}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
