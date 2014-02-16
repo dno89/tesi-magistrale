@@ -50,9 +50,11 @@
 \contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{86}{section.3.3}
 \contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{86}{subsection.3.3.1}
 \contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{87}{subsection.3.3.2}
-\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{87}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{88}{subsection.3.3.3}
 \contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{88}{subsection.3.3.4}
 \contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{89}{subsection.3.3.5}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{90}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{91}{appendix*.83}
-\contentsline {chapter}{Bibliografia}{92}{appendix*.83}
+\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{90}{subsection.3.3.6}
+\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{90}{subsection.3.3.7}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{91}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{92}{appendix*.83}
+\contentsline {chapter}{Bibliografia}{93}{appendix*.83}
