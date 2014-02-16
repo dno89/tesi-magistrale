@@ -21,7 +21,7 @@ Il concetto di percorso è quindi totalmente svincolato dall'esistenza di un tem
 Al contrario per {\em traiettoria} si intenderà un percorso a cui viene associata una velocità di percorrenza.
 Un insieme di stati in $\ca{C} = \bb{R}^2 \times \bb{S}^1 \times T$ è quindi una traiettoria data la dipendenza esplicita dal tempo.
 Senza perdere generalità, si può ipotizzare che questa traiettoria sia monot\'ona nel tempo (questa è una condizione necessaria per la sua eseguibilità fisica), e quindi descrivibile tramite una curva $\gamma:T\mapsto SE(2)$.
-Allora la curva $\gamma$ rapresenta la {\em traiettoria}, mentre il suo sostegno\cite{BELLONI} è il {\em percorso}.
+Allora la curva $\gamma$ rappresenta la {\em traiettoria}, mentre il suo sostegno\cite{BELLONI} è il {\em percorso}.
 
 In riferimento alla sezione \ref{secformaldef}, il problema è stato descritto in termini di ottimizzazione di una funzione costo.
 Lo spazio di ricerca dell'ottimizzazione sono i possibili percorsi generati a partire da profili di curvatura.
@@ -55,7 +55,7 @@ A questo proposito è necessario disporre di una rappresentazione adeguata, scel
 \end{figure}
 Considerata la proiezione della macchina sul piano stradale, il contorno della vettura può essere approssimato con buona precisione da un rettangolo (figura \ref{imgbraivebound}).
 La vettura risulta {\em inscritta} nel bounding-box così ottenuto; si può quindi concludere che se il bounding-box è privo di collisioni, anche il robot lo sarà.
-La porzioni in cui l'approssimazione introduce il massimo errore è in corrispondenza degli spigoli frontali e posteriori; tuttavia questo non è fonte di preoccupazione in quanto l'unico effettò sarà quello di mantenere una {\em clearance} (ovvero una distanza dagli ostacoli) maggiore.
+La porzioni in cui l'approssimazione introduce il massimo errore è in corrispondenza degli spigoli frontali e posteriori; tuttavia questo non è fonte di preoccupazione in quanto l'unico effetto sarà quello di mantenere una {\em clearance} (ovvero una distanza dagli ostacoli) maggiore.
 
 Si fissi un sistema di riferimento solidale alla macchina nel seguente modo: l'origina posta sul centro del semi asse posteriore, l'asse X vero il cofano dell'auto e l'asse Y determinato con la regola della mano destra (figura \ref{imgbraiverefsys}).
 \begin{figure}[h]
@@ -63,14 +63,14 @@ Si fissi un sistema di riferimento solidale alla macchina nel seguente modo: l'o
 	\includegraphics[width=0.8\textwidth]{imgbraiverefsys}
 	\caption{Sistema di riferimento solidale al veicolo.\label{imgbraiverefsys}}
 \end{figure}
-Allora è possibile dare una rappresentazinoe del contorno di questo bounding-box tramite i vertici.
+Allora è possibile dare una rappresentazione del contorno di questo bounding-box tramite i vertici.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.5\textwidth]{imgbraivebbpoints}
 	\caption{Vertici del bounding-box del veicolo.\label{imgbraivebbpoints}}
 \end{figure}
 La figura \ref{imgbraivebbpoints} mostra le coordinate dei vertici.
-Si notiche da questa rappresentazione è possibile derivare anche la rappresentazione interna.
+Si noti che da questa rappresentazione è possibile derivare anche la rappresentazione interna.
 
 \FloatBarrier
 \subsection{Funzione da minimizzare: $\Psi_1$}
@@ -94,7 +94,7 @@ in cui sono rimasti i seguenti contributi:
 	\item [$\sigma_{\xi_c}$]: penalità per la violazione del vincolo cinematico $\xi_c$.
 	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
 \end{description}
-L'unico vincolo da considerare è quello cinamicto $\xi_c$:
+L'unico vincolo da considerare è quello cinematico $\xi_c$:
 \begin{center}
 \begin{equation}
 |u_\kappa| \le ^V\kappa_{\max}
@@ -297,7 +297,7 @@ Per realizzare questo comportamento è necessario inizializzare la mappa come se
 Infine, utilizzando un funzione di trasformazione sempre più negativa all'aumentare della distanza, si ottiene la mappa finale relativa ai gate.
 Al di fuori del corridoio di gate il potenziale è definito costante ad un valore $\epsilon > 0$, minore del potenziale associato agli ostacoli, ma ovviamente maggiore della componente attrattiva interna.
 
-Date queste due mappe, la fusione può essere effettuata tramite una semplice somma piexl a pixel.
+Date queste due mappe, la fusione può essere effettuata tramite una semplice somma pixel a pixel.
 L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max} > 0$ e minimo $p_{\min} < 0$ in modo tale che $p_{\max} > -p_{\min}$ e dalla loro somma risulti ancora una componente repulsiva.
 
 Per quanto riguarda le dimensioni della mappa, è stato scelto di rappresentare una regione di $80m \times 80m$ intorno al veicolo, posizionata in modo tale che la maggior parte di quest'area si trovi di fronte.
@@ -318,7 +318,7 @@ Data una serie di stati $q_1, \dots, q_K$ si vuole che il veicolo accumuli il po
 
 Dovendo tener conto delle effettive dimensioni dell'auto, non è sufficiente accumulare il potenziale sotto il centro del sistema di riferimento, ma bisogna considerare l'intero bounding-box definito per il veicolo.
 
-La soluzione corretta sarebbe quella di accumulare, per ogni stato, il potenziale di tutte le caselle che ricandono all'interno del veicolo; tuttavia un tale approccio sarebbe estremamente inefficiente dal punto di vista computazionale in quando richiederebbe una quantità troppo elevata di accessi in memoria.
+La soluzione corretta sarebbe quella di accumulare, per ogni stato, il potenziale di tutte le caselle che ricadono all'interno del veicolo; tuttavia un tale approccio sarebbe estremamente inefficiente dal punto di vista computazionale in quando richiederebbe una quantità troppo elevata di accessi in memoria.
 
 Un approssimazione sub-ottima, ma efficiente, è quella di {\em campionare} il potenziale sul bordo del veicolo: si scelgono alcuni punti sul bounding-box e, per ogni stato, si valuta il potenziale solo in quei precisi punti.
 La figura \ref{imgvehiclepoints} mostra la scelta di questi punti.
@@ -327,8 +327,8 @@ La figura \ref{imgvehiclepoints} mostra la scelta di questi punti.
 	\includegraphics[width=0.4\textwidth]{imgvehiclepoints}
 	\caption{Punti utilizzati per campionare il potenziale.\label{imgvehiclepoints}}
 \end{figure}
-%La scelta ricade sui punti di bordo perchè, ovviamente, nel caso di collisione questa si rileva prima sul bordo del veicolo.
-I punti vengono scelti sul bordo perchè, in caso di collisione, questa possa essere subito rilevata.
+%La scelta ricade sui punti di bordo perché, ovviamente, nel caso di collisione questa si rileva prima sul bordo del veicolo.
+I punti vengono scelti sul bordo perché, in caso di collisione, questa possa essere subito rilevata.
 Dato il movimento in {\em avanti} del robot, l'aspetto più critico di questa configurazione è la campionatura della parte frontale del veicolo.
 Il numero limitato di punti frontali, scelta obbligata per ottenere un esecuzione ragionevolmente veloce, potrebbe causare dei problemi nel caso in cui si incontri un piccolo ostacolo frontale e questo cada esattamente tra un punto e l'altro.
 Per assicurarsi che, anche in questo caso, la collisione venga rilevata è necessario scegliere opportunamente la funzione determina la {\em clearance} degli ostacoli
@@ -354,7 +354,7 @@ Così facendo, la minimizzazione del potenziale massimo porta il veicolo a dispo
 
 Un altro potenziale problema è legato alla valutazione di traiettorie che collidono per pochi stati con ostacoli.
 Si supponga di avere un percorso composto da un numero elevato di stati ($K \gg 1$), si vuole evitare che un percorso allineato col centro dei gate, ma che collide per un singolo stato con un ostacolo, venga preferito ad un altro che evita l'ostacolo, ma per fare ciò deve disallinearsi dal centro dei gate e accumula quindi un potenziale maggiore.
-Questo problema si presenta perchè è stato scelto di fissare il potenziale sugli ostacoli ad un valore finito.
+Questo problema si presenta perché è stato scelto di fissare il potenziale sugli ostacoli ad un valore finito.
 Per penalizzare adeguatamente le traiettorie che impattano un ostacolo, è possibile {\em sommare} un potenziale pari a quello dell'ostacolo a tutti gli stati dopo l'avvenuta collisione.
 In questo modo le traiettorie in collisione verranno selezionate solo se non sono disponibili alternative senza collisioni.
 Inoltre, in caso di collisione inevitabile, verrà selezionata la traiettoria che massimizza lo spazio prima dell'impatto, il ché risulta in maggiore tempo per frenare l'auto.
@@ -389,8 +389,8 @@ Complessivamente quindi il requisito per garantire che l'intero percorso sia pri
 Complessivamente l'adozione della mappa di potenziale risulta anche computazionalmente efficiente.
 Riprendendo la sezione \ref{subsec:valutazineperc}, la valutazione delle funzioni $\sigma_G$ e $\sigma_d$ avviene a tempo costante.
 A differenza di un'espressione analitica della funzione $\sigma_d$, che richiede di confrontare la distanza di ogni ostacolo dal veicolo per ogni stato di ogni percorso valutato (in cui quindi il calcolo con complessità dipendente dal numero di ostacoli viene ripetuto nella porzione più interna del ciclo di operazioni), l'utilizzo della mappa di potenziale permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
-Sebbene l'applicazione della DT sia onerosa, questa viene effettuata una volta soltante e, sopratutto, ha un tempo d'esecuzione {\em costante}.
-E bisogna notere che, una volta creata, la mappa può essere utilizzata per valutare tutte le traiettorie.
+Sebbene l'applicazione della DT sia onerosa, questa viene effettuata una volta soltanto e, sopratutto, ha un tempo d'esecuzione {\em costante}.
+Bisogna notare che, una volta creata, la mappa può essere utilizzata per valutare tutte le traiettorie.
 L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente ottimizzata ha una durata trascurabile rispetto alle altre fasi.
 Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo approccio risulta ideale per un implementazione real-time.
 
@@ -413,7 +413,7 @@ Inoltre, per quanto detto nella sezione \ref{subsec:valutazineperc}, questo comp
 %\subsubsection{Definizione sottospazio $U_d^\kappa$}
 
 Nella sezione \ref{seckindyn} si è visto che la pianificazione in presenza di vincoli cinematici/dinamici richiede di eseguire una ricerca nello spazio dei controlli, in contrasto con i tipici problemi di pianificazione che ricercano direttamente nello spazio degli stati.
-\'E anche stato notato che la ricarca in $U^\kappa$ presuppone che ogni elemento di questo spazio sia esprimibile con un numero {\em finito} e {\em limitato} di parametri.
+\'E anche stato notato che la ricerca in $U^\kappa$ presuppone che ogni elemento di questo spazio sia esprimibile con un numero {\em finito} e {\em limitato} di parametri.
 Questo concetto corrisponde ad una generalizzazione di quello di spazio vettoriale con dimensione finita, in cui ogni elemento è esprimibile con un numero finito di parametri: le coordinate rispetto ad una base dello spazio.
 
 Per assicurare che la curvatura $u_\kappa$ sia continua e {\em smooth}, è possibile scegliere $U_d^\kappa$ come lo spazio delle {\em spline} di secondo grado su un dato vettore di nodi \cite{SPLINE}.
@@ -486,12 +486,12 @@ Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi no
 
 Rimangono da trattare ancora alcuni problemi che, come si vedrà, avranno una soluzione comune.
 
-La prima questione aprta è la necessità di fissare la distanza di pianificazione, ovvero il numero di campioni di $u_\kappa$ (ricordando che il passo di campionamento è fissato dal sistema a $\Delta s$).
+La prima questione aperta è la necessità di fissare la distanza di pianificazione, ovvero il numero di campioni di $u_\kappa$ (ricordando che il passo di campionamento è fissato dal sistema a $\Delta s$).
 In particolare questa distanza deve dipendere dalla velocità del veicolo: mentre muovendosi a 5 m/s posso pianificare 20m di percorso (orizzonte temporale di 4s), questa distanza di pianificazione è assolutamente inaccettabile se la vettura procede a 20m/s, velocità per la quale almeno 60m di pianificazione sono necessari.
 In prima approssimazione quindi la distanza di pianificazione potrebbe essere una funzione della velocità del veicolo; non conoscendo però, in questa fase, la futura velocità è possibile utilizzare la velocità iniziale del veicolo per stimare la distanza necessaria. %tuttavia, come previsto dall'approccio di disaccoppiamento percorso-velocità, la velocità del veicolo viene determinata
 Variando la lunghezza del profilo di curvatura, cambia necessariamente anche la disposizione dei nodi della spline che devono coprire l'intero percorso.
-In particolare, per lunghe distanze di pianificazione, i nodi devono essere più spaziati tra loro; questo corrisponde ad una perdida di manovrabilità locale della funzione di curvatura.
-Questo effetto secondario, però, non rappresenta un problema perchè conforme con la dinamica del veicolo: procedendo ad alte velocità si vogliono evitare brusche manovre e repentini cambiamenti di direzione.
+In particolare, per lunghe distanze di pianificazione, i nodi devono essere più spaziati tra loro; questo corrisponde ad una perdita di manovrabilità locale della funzione di curvatura.
+Questo effetto secondario, però, non rappresenta un problema perché conforme con la dinamica del veicolo: procedendo ad alte velocità si vogliono evitare brusche manovre e repentini cambiamenti di direzione.
 Questa considerazione porta direttamente al secondo problema, esprimibile con la seguente domanda: è davvero possibile ignorare completamente i vincoli dinamici dell'auto in questa fase?
 Nella sezione \ref{secdisaccoppiamento}, è stato esposto questo approccio in cui i vincoli dinamici vengono considerati solo nella seconda fase: quella di selezione della velocità.
 Questo era giustificato dal fatto che la velocità viene {\em appositamente} scelta per assicurare la non-violazione di questi vincoli.
@@ -534,14 +534,14 @@ La tabella seguente riassume le caratteristiche di ciascuna classe utilizzando $
 Per la curvatura massima della classe A (che non ha una  ``classe precedente'') è stato utilizzato il valore di $^V\kappa_{\max}$ che per BRAiVE vale 0.2.
 Complessivamente quindi il meccanismo delle classi di percorso fornisce una soluzione approssimata al problema dell'imposizione dei vincoli dinamici nella fase di pianificazione del percorso.
 
-Riassumento, tramite il componente appena esposto è possibile, fissata la velocità (quindi la classe) e la curvatura iniziali, determinare il percorso dell'auto in funzione di un vettore di 3 parametri ${\bf \eta} = (\eta_1, \eta_2, \eta_3)$ (i punti di controllo della spline) e del vettori di nodi.
+Riassumendo, tramite il componente appena esposto è possibile, fissata la velocità (quindi la classe) e la curvatura iniziali, determinare il percorso dell'auto in funzione di un vettore di 3 parametri ${\bf \eta} = (\eta_1, \eta_2, \eta_3)$ (i punti di controllo della spline) e del vettori di nodi.
 
 \FloatBarrier
 \subsection{Ottimizzatore}
 \label{subsecottimizzatore}
 
 A questo punto sono stati introdotti tutti i moduli che vengono utilizzati durante il processo di ottimizzazione vero e proprio.
-In particolare il componente {\em Generatore percorsi} permette di ottenere un percorso in funzione delle condizioni iniziali, della gliglia di nodi e di un vettore di 3 parametri.
+In particolare il componente {\em Generatore percorsi} permette di ottenere un percorso in funzione delle condizioni iniziali, della griglia di nodi e di un vettore di 3 parametri.
 Il componente {\em Valutatore percorsi} permette invece di attribuire un costo ad ogni percorso, pari al valore della funzione $\Psi_1$.
 
 Avendo a disposizione queste due funzionalità è possibile realizzare una strategia di ottimizzazione coerente.
@@ -559,14 +559,14 @@ In riferimento a quanto esposto fino ad ora, è possibile stabilire che il probl
 \end{enumerate}
 
 Inoltre, non essendo nota l'espressione analitica di $\Psi_1$, il calcolo dello Jacobiano deve essere effettuato per via numerica.
-La sua determinazione, tuttavia, è soggetta ad un forte rumore poichè, a seconda della disposizione dei nodi, una piccola modifica nel profilo di curvatura può causare uno spostamento notevole del percorso corrispondente.
+La sua determinazione, tuttavia, è soggetta ad un forte rumore poiché, a seconda della disposizione dei nodi, una piccola modifica nel profilo di curvatura può causare uno spostamento notevole del percorso corrispondente.
 Per questa ragione è preferibile utilizzare un algoritmo di ottimizzazione che non faccia uso del gradiente.
 Questa scelta è favorita anche dal fatto che, per tali algoritmi, un modo poco elegante, ma efficace, per imporre i vincoli di ricerca è porre a $+\infty$ il valore della funzione fuori dal dominio previsto; questo approccio non può invece funzionare con un algoritmo che fa uso del gradiente.
 
 Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non richiede la conoscenza del gradiente \cite{NELDERMEAD}.
 
 Il funzionamento di questo algoritmo si basa sull'utilizzo del {\em simplesso}. Un simplesso $n$-dimensionale pu\`o essere visto come una generalizzazione, in uno spazio ad $n$ dimensioni, di quello che il triangolo \`e in due dimensioni ed il tetraedro in tre.
-Pi\`u precisamente si tratta dell'inviluppo convesso di $n+1$ punti che non tutti coplanari.
+Pi\`u precisamente si tratta dell'inviluppo convesso di $n+1$ punti che non tutti complanari.
 Dato un valore iniziale per le variabili $\widehat{\mathbf{x}} = \left(\widehat{x}_1, \widehat{x}_2, \ldots , \widehat{x}_n\right)^\top$ l'algoritmo genera i seguenti $n+1$ vertici:
 \begin{math}
 v_1 = \left(\widehat{x}_1, \widehat{x}_2, .. , \widehat{x}_n\right)^\top, 
@@ -674,7 +674,7 @@ da cui:
 \end{center}
 Il parametro aggiuntivo $m$ permette di controllare la disposizione dei campioni in quanto sposta la zona di interesse della funzione a cavallo della variazione di pendenza.
 Il coefficiente $\beta$ viene invece utilizzato per scalare la funzione in modo che i campioni siano nell'intervallo corretto.
-Dovendo campionare tutte le possibili curvature inziali per il veicolo, la funzione $\Gamma_+$ deve restituire campioni nell'intervallo $[0,\;^V\kappa_{\max}]$.
+Dovendo campionare tutte le possibili curvature iniziali per il veicolo, la funzione $\Gamma_+$ deve restituire campioni nell'intervallo $[0,\;^V\kappa_{\max}]$.
 Si richiede quindi che il massimo della funzione, nel punto $\alpha (n-1)/2$, valga $\;^V\kappa_{\max}$:
 \begin{center}
 \begin{equation}
@@ -784,7 +784,7 @@ Costruendo offline la cache è possibile limitare questo valore ed ottenere le p
 \FloatBarrier
 \section{Pianificazione di accelerazione}
 
-La pianficazione di accelerazione è il secondo passo previsto dall'approccio del disaccoppiamento percorso-velocità.
+La pianificazione di accelerazione è il secondo passo previsto dall'approccio del disaccoppiamento percorso-velocità.
 In questa fase l'obbiettivo è quello di trasformare un percorso in una traiettoria determinando una velocità di percorrenza per quest'ultimo.
 Facendo riferimento alla sezione \ref{secdisaccoppiamento}, il prodotto finale deve essere un profilo di velocità $u_a$, tramite cui è possibile ricavare una funzione $\phi : T \mapsto S$ che, per ogni istante temporale, stabilisce la posizione del robot sul percorso previsto.
 Il profilo $u_a$ deve essere determinato in modo tale da ottimizzare la funzione $\Psi$ introdotta in \ref{secformaldef}, come richiesto dalla formulazione del problema di pianificazione.
@@ -846,7 +846,7 @@ e pongono delle limitazioni sia sul profilo di accelerazione, che su quello di v
 
 La funzione $\sigma_a$ è invece la componente più problematica da esprimere.
 Il problema è legato al fatto che non esiste un criterio univocamente accettato per stabilire cosa significhi essere {\em ottimo} nel caso di un profilo di velocità/accelerazione.
-Mentre la collisione con ostacoli e la violazione di un limite di velocità sono eventi che possono essere oggettivamente rilevati e penalizzati, l'attribuzione di un peso alle traiettorie ammissibili (ovvero prive di collisioni e violazioni) deve essere frutto del bilancio soppesato di valutazioni constrastanti.
+Mentre la collisione con ostacoli e la violazione di un limite di velocità sono eventi che possono essere oggettivamente rilevati e penalizzati, l'attribuzione di un peso alle traiettorie ammissibili (ovvero prive di collisioni e violazioni) deve essere frutto del bilancio soppesato di valutazioni contrastanti
 Ad esempio è possibile considerare il {\em comfort} del passeggero\footnote{Anche il comfort è però un concetto difficile da definire in modo preciso.} e limitare le accelerazioni brusche, tuttavia anche la velocità con cui si raggiunge la destinazione deve influire, quindi queste due componenti devono dare contributi opposti sulla valutazione finale.
 %Date le oggettive difficoltà nell'espressione di $\sigma_a$, questa è rimandata alla sezione \ref.
 
@@ -931,12 +931,12 @@ In questo modo inoltre la richiesta di memoria diminuisce enormemente poiché è
 \subsection{Valutazione di $\Psi_{2, s}$}
 
 Questa è la componente di $\Psi_2$ che dipende dal profilo di spazio, ovvero $s(t)$.
-Come già detto, $\Psi_{2, s}$ coicide con $\sigma_d$, ovvero la fuzione che attribuisce una penalità infinita alle traiettorie che collidono con ostacoli dinamici.
+Come già detto, $\Psi_{2, s}$ coincide con $\sigma_d$, ovvero la funzione che attribuisce una penalità infinita alle traiettorie che collidono con ostacoli dinamici.
 
 Facendo riferimento alla sezione \ref{subsecdisaccoppiamento}, si definiscono $S = [0, d_{\max}]$, $T = [0, t_{\max}]$ e $\ca{Y} = T \times S$.
 Lo scopo di $\Psi_{2, s}$ è quello di verificare che una traiettoria $\overline{t}$, generata da $u_a$, abbia un profilo spaziale $s(t)$ interamente contenuto in $\ca{Y}_{free} = \ca{Y} \setminus \ca{Y}_{obs}$.
 
-Il primo passo è quindi la costruzione della regione $\ca{Y}_{obs}$, come definita in \eqref{eqyobs}, e successivamente la verifica che il profilo spaziale $s(t)$ non entri in questa regioine.
+Il primo passo è quindi la costruzione della regione $\ca{Y}_{obs}$, come definita in \eqref{eqyobs}, e successivamente la verifica che il profilo spaziale $s(t)$ non entri in questa regione.
 Queste due fasi verranno esposte nelle seguenti sezioni.
 
 \subsubsection{Creazione di $\ca{Y}_{obs}$}
@@ -973,7 +973,7 @@ Per ognuno di questi stati $(x_{i_j}, y_{i_j}, j\Delta t)$ si controlla se esist
 \centering
 \|\ca{A}(q_k) - (x_{i_j}, y_{i_j})\| < r_i
 \end{equation}
-dove la distanza tra il robot e la posizione corrente di $\ca{O}_{d, i}$ viene calcolata prendendo la minimia distanza sui punti veicolo introdotti in \ref{subsubsecaccumulazionepot}.
+dove la distanza tra il robot e la posizione corrente di $\ca{O}_{d, i}$ viene calcolata prendendo la minima distanza sui punti veicolo introdotti in \ref{subsubsecaccumulazionepot}.
 Se esistono degli stati in collisione si definiscono:
 \begin{equation}
 \centering
@@ -1026,7 +1026,7 @@ La regione $\ca{Y}_{obs}$ complessiva viene ottenuta ripetendo questo passaggio 
 \ca{Y}_{obs} = \bigcup\limits_{i = 1}^{M} \ca{Y}_{obs_i}
 \end{equation}
 
-Si noti che questa fase è particolarmente onerosa perchè richiede di confrontare ogni posizione simulata di $\ca{O}_{d, i}$ con tutte le configurazioni $q_k \in p^*$.
+Si noti che questa fase è particolarmente onerosa perché richiede di confrontare ogni posizione simulata di $\ca{O}_{d, i}$ con tutte le configurazioni $q_k \in p^*$.
 Per ottenere delle prestazioni ragionevoli è quindi opportuno scegliere $\Delta t$ in modo da ottimizzare il numero di passi di simulazione necessari.
 In particolare un ostacolo che si muove lentamente può essere simulato con $\Delta t$ maggiore.
 Questo discorso deve però essere t : s(t)rapportato alla dimensione dell'ostacolo stesso.
@@ -1075,7 +1075,7 @@ Questo significa prendere un tempo di simulazione pari a:
 \min\left\{\Delta t_a, -\frac{\;^Vs_j}{a_j}\right\}
 \end{equation}
 
-Una volta ottenuto $s(t)$ si controlla, per ogni campione $(t_k, s_k)$ preso con passo di campionamento $\delta t$, se $\exists (t_k, s_k) \in \ca{Y}_{obs}$ e, in tal caso, la funzione $\Psi_{2, s}$ assumerà valore infitinito.
+Una volta ottenuto $s(t)$ si controlla, per ogni campione $(t_k, s_k)$ preso con passo di campionamento $\delta t$, se $\exists (t_k, s_k) \in \ca{Y}_{obs}$ e, in tal caso, la funzione $\Psi_{2, s}$ assumerà valore infinito.
 Il passo di campionamento $\delta t$, per evitare di ``saltare'' delle regioni di collisione, deve essere scelto in funzione dei passi $\Delta t_i$ come:
 \begin{equation}
 \centering
@@ -1163,7 +1163,7 @@ Valutando il percorso su questa mappa si ottiene il limite di velocità $v_{\max
 L'ultima componente del limite di velocità è quella dovuta ai gate.
 Anche questa viene rappresentata su una mappa, ma, a differenza di quanto accade con gli ostacoli, questo limite non dipende dalla distanza rispetto al corridoio dei gate.
 \'E quindi sufficiente disegnare il corridoio definito dai gate con il relativo limite, senza dover applicare la DT.
-Siccome il corridoio dei gate è l'unica area in cui al veicolo è consentito navigare, si pone tutta la zona al di fuori dei gate ad una velocità massima di 0 $m/s$; questo assicura che se, per qulasiasi motivo, la traiettoria pianificata dovesse uscire dal tracciato dei gate, la reazione del veicolo sarebbe quella di frenare.
+Siccome il corridoio dei gate è l'unica area in cui al veicolo è consentito navigare, si pone tutta la zona al di fuori dei gate ad una velocità massima di 0 $m/s$; questo assicura che se, per qualsiasi motivo, la traiettoria pianificata dovesse uscire dal tracciato dei gate, la reazione del veicolo sarebbe quella di frenare.
 Un piccolo accorgimento deve essere preso per la partenza; infatti se il veicolo deve partire e si trova fuori traccia, è opportuno consentire una velocità bassa ma non nulla (ad esempio 4 $m/s$) al di fuori dei gate in modo che l'auto possa portarsi all'interno del corridoio.
 
 In questo modo si ottengono quindi due mappe distinte: una per la velocità massima ed una per quella consigliata.
@@ -1243,9 +1243,9 @@ Si può allora esprimere $\Psi_{2, v}$ come la somma pesata di 4 diverse funzion
 \end{equation}
 In cui $\lambda_\alpha \in \bb{R}$ e le varie funzioni $\Lambda$ indicano:
 \begin{description}
-	\item [$\Lambda_{bs}$]: penlità per le velocità sotto quella consigliata ({\em bs} = {\em Below Soft}).
-	\item [$\Lambda_{as}$]: penlità per le velocità sopra quella consigliata ({\em as} = {\em Above Soft}).
-	\item [$\Lambda_{ah}$]: penlità per le velocità che superano il limite {\em hard} ({\em ah} = {\em Above Hard}).
+	\item [$\Lambda_{bs}$]: penalità per le velocità sotto quella consigliata ({\em bs} = {\em Below Soft}).
+	\item [$\Lambda_{as}$]: penalità per le velocità sopra quella consigliata ({\em as} = {\em Above Soft}).
+	\item [$\Lambda_{ah}$]: penalità per le velocità che superano il limite {\em hard} ({\em ah} = {\em Above Hard}).
 	\item [$\Lambda_{v}$]: bonus per velocità elevate.
 \end{description}
 
@@ -1333,19 +1333,19 @@ In questo modo si cerca di evitare che il sistema cambi accelerazione ad ogni ri
 
 $\Lambda_{ac}$ scoraggia invece le traiettorie che prevedono continue accelerate e frenate per seguire i limiti di velocità.
 
-Complessivamente, tramite un opportuna scelta dei pesi $\lambda_\alpha$ è possibile regolare il comportamento del sistema in modo da risultare sicuro e sufficientemente comfortevole.
-In particolare, la determinazione dei pesi è un problema difficila da affrontare in quanto, ancora una volta, manca una metrica universalmente accettata per stabilirne l'ottimalità.
+Complessivamente, tramite un opportuna scelta dei pesi $\lambda_\alpha$ è possibile regolare il comportamento del sistema in modo da risultare sicuro e sufficientemente confortevole.
+In particolare, la determinazione dei pesi è un problema difficile da affrontare in quanto, ancora una volta, manca una metrica universalmente accettata per stabilirne l'ottimalità.
 Attualmente i coefficienti $\lambda_\alpha$ sono stati fissati per via empirica in modo che le prestazioni del sistema risultino soddisfacenti.
 
 A questo punto sono stati introdotti tutti i contributi della funzione $\Psi_2$.
 Come già detto, il sistema valuta questa funzione su tutte le possibili traiettorie generabili, a partire da $p^*$, variando $u_a \in U_d^a$.
-Tra queste viene individuata quella ottima $t^*$, corrispondende al profilo di accelerazione nel tempo $u_a^*$.
+Tra queste viene individuata quella ottima $t^*$, corrispondente al profilo di accelerazione nel tempo $u_a^*$.
 
 \FloatBarrier
 \section{Considerazioni sul funzionamento complessivo}
 
 Nelle sezioni precedenti sono state descritte le due fasi logiche dell'algoritmo di pianificazione sviluppato.
-Riassumento molto brevemente, l'approccio adottato prevede che il sistema prima calcoli il percorso ottimo $p^*$ rispetto a gate e ostacoli statici e, successivamente, pianifichi la traiettoria ottima $t^*$ in modo da evitare collisioni con ostacoli dinamici, rispettare i limiti e progredire verso la destinazione.
+Riassumendo molto brevemente, l'approccio adottato prevede che il sistema prima calcoli il percorso ottimo $p^*$ rispetto a gate e ostacoli statici e, successivamente, pianifichi la traiettoria ottima $t^*$ in modo da evitare collisioni con ostacoli dinamici, rispettare i limiti e progredire verso la destinazione.
 L'output finale della pianificazione di moto sono i profili:
 \begin{itemize}
 	\item $u_\kappa^*$, curvatura del veicolo rispetto allo spazio.
@@ -1372,7 +1372,7 @@ In particolar modo è interessante valutare come il sistema reagisca a determina
 \FloatBarrier
 \subsection{Formato dell'output}
 
-Il {\em layer} di controllo è resposabile di applicare le leggi di controllo al sistema in modo da eseguire le richieste del pianificatore di moto.
+Il {\em layer} di controllo è responsabile di applicare le leggi di controllo al sistema in modo da eseguire le richieste del pianificatore di moto.
 Queste leggi di controllo vengono applicate da un {\em thread} ad alta priorità che, con periodo fisso $T_{control}$, impartisce un nuovo comando alla vettura.
 \'E quindi evidente che le leggi di controllo devono essere espresse rispetto al tempo.
 Tuttavia, per come è stato progettato l'algoritmo, solo il profilo di accelerazione $u_a^*$ è espresso in questa forma.
@@ -1395,7 +1395,7 @@ Il {\em thread} di controllo viene eseguito periodicamente con periodo $T_{contr
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.8\textwidth]{imgrealtime}
-	\caption[Tempi di rislascio dei {\em job} nel sistema real-time]{Tempi di rislascio dei {\em job} nel sistema real-time. In rosso il {\em thread} di controllo ed in verde il pianificatore di moto.\label{imgrealtime}}
+	\caption[Tempi di rilascio dei {\em job} nel sistema real-time]{Tempi di rilascio dei {\em job} nel sistema real-time. In rosso il {\em thread} di controllo ed in verde il pianificatore di moto.\label{imgrealtime}}
 \end{figure}
 la figura \ref{imgrealtime} mostra il rilascio relativo dei due {\em job}.
 
@@ -1407,7 +1407,7 @@ Dato che i {\em task} di pianificazione e attuazione sono armonici, ovvero il pe
 Ne risulta quindi che esiste un ritardo fisso, pari a $140ms$, tra il momento in cui la pianificazione inizia e l'istante in cui i valori vengono effettivamente applicati.
 Questo ritardo, se non compensato, può portare ad un degrado delle prestazioni del sistema ed in particolare ad oscillazioni dell'auto dato che la posizione iniziale è diversa da quella prevista in fase di pianificazione.
 Per queste ragioni è necessario compensare, per quanto possibile, la presenza di questo ritardo.
-Ovviamente non è possibile predirre l'effettiva percezione futura, ma in compenso si può stimare la posizione dell'auto e degli ostacoli dinamici.
+Ovviamente non è possibile predire l'effettiva percezione futura, ma in compenso si può stimare la posizione dell'auto e degli ostacoli dinamici.
 Questa capacità è dichiaratamente posseduta dal WPS per cui la pianificazione di moto avviene utilizzando una proiezione futura della posizione del veicolo e degli ostacoli dinamici.
 
 \FloatBarrier
@@ -1466,10 +1466,13 @@ In questo modo il sistema mantiene costantemente la corretta distanza di sicurez
 \FloatBarrier
 \subsection{Ostacoli dinamici inevitabili}
 
-Nella sezione \ref{subsecdisaccoppiamento} è stato detto che l'approccio del disaccoppiamento percorso-velocità è, dal punto di vista teorico, sub-ottimo e non completo.
-Questo è legato al fatto che può accadere che, una volta fissato il percorso, il sotto problema di pianificazione di accelerazione non abbia soluzione priva di collisioni, anche per problemi che in generale queste soluzioni le ammettono.
-Ragionando
+Nella sezione \ref{subsecdisaccoppiamento} è stato dichiarato che l'approccio del disaccoppiamento percorso-velocità è, dal punto di vista teorico, sub-ottimo e non completo.
+Questo è legato al fatto che può accadere che, una volta fissato il percorso, il sotto problema di pianificazione di accelerazione non abbia soluzioni prive di collisioni, anche per problemi che in generale queste soluzioni le ammettono.
 
+%TODO metto una figura con questo caso disegnato
+
+Per rendersi conto delle implicazioni di questa limitazione teorica, è necessario contestualizzare il problema nell'ambito di applicazione.
+La non completezza può infatti implicare che 
 
 
 
