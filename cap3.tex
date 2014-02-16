@@ -295,6 +295,7 @@ In primo luogo, se il potenziale repulsivo associato agli ostacoli è positivo, 
 Inoltre si desidera che la DT calcoli la distanza di un punto rispetto al bordo del corridoio definito dai gate.
 Per realizzare questo comportamento è necessario inizializzare la mappa come se ogni casella fosse occupata da ostacoli e, successivamente, disegnare il corridoio dei gate come spazio libero.
 Infine, utilizzando un funzione di trasformazione sempre più negativa all'aumentare della distanza, si ottiene la mappa finale relativa ai gate.
+Al di fuori del corridoio di gate il potenziale è definito costante ad un valore $\epsilon > 0$, minore del potenziale associato agli ostacoli, ma ovviamente maggiore della componente attrattiva interna.
 
 Date queste due mappe, la fusione può essere effettuata tramite una semplice somma piexl a pixel.
 L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max} > 0$ e minimo $p_{\min} < 0$ in modo tale che $p_{\max} > -p_{\min}$ e dalla loro somma risulti ancora una componente repulsiva.
@@ -1087,6 +1088,10 @@ Un approccio migliore sarebbe quello di attribuire una penalità che dipenda da 
 Si noti infatti che la complessità di questa fase dipende necessariamente dal numero di ostacoli dinamici che vengono percepiti: $M$.
 Il pianificatore non ha nessun controllo su questo numero quindi, per minimizzare la probabilità di avere {\em deadline miss}, è estremamente rendere questo processo il più efficiente possibile, mantenendo il più possibile la garanzia di correttezza.
 
+Rimane da considerare l'eventualità in cui {\em tutte} le traiettorie possibili risultano in collisione con un ostacolo dinamico.
+In questo caso critico il pianificatore non può fare altro che segnalare la collisione inevitabile e pianificare una brusca frenata d'emergenza per limitare gli eventuali danni. 
+Questo approccio conservativo verrà integrato da altri accorgimenti, come si vedrà in seguito.
+
 
 \FloatBarrier
 \subsection{Valutazione di $\Psi_{2, v}$}
@@ -1385,8 +1390,85 @@ Per queste ragioni, la conversione da spazio a tempo è delegata al {\em thread}
 \FloatBarrier
 \subsection{Proiezione dei dati nel futuro}
 
+Sono necessarie alcune considerazioni sul sottosistema real-time formato da pianificatore e layer di attuazione.
+Il {\em thread} di controllo viene eseguito periodicamente con periodo $T_{control} = 7ms$, mentre il pianificatore di moto ha un periodo $T_{planner} = 140ms$ per le ragioni esposte in \ref{secspecifiche}.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{imgrealtime}
+	\caption[Tempi di rislascio dei {\em job} nel sistema real-time]{Tempi di rislascio dei {\em job} nel sistema real-time. In rosso il {\em thread} di controllo ed in verde il pianificatore di moto.\label{imgrealtime}}
+\end{figure}
+la figura \ref{imgrealtime} mostra il rilascio relativo dei due {\em job}.
 
+Trattandosi di un sistema real-time, deve esserci garanzia che il pianificatore termini l'esecuzione entro il periodo previsto di $140ms$.
+Sebbene, normalmente, il tempo d'esecuzione sia decisamente inferiore ($\le 60ms$), è stato mantenuto un ragionevole margine di sicurezza per accomodare eventuali ritardi: si ricordi infatti che la fase che coinvolge gli ostacoli dinamici ha una complessità intrinsecamente legata al loro numero ed un tempo di esecuzione non predicibile.
+\'E quindi necessario ipotizzare che l'esecuzione del pianificatore possa richiedere anche tutto lo {\em slot} di $140ms$.
+Questo significa che i profili, $u_\kappa^*$ e $u_a^*$, pianificati al passo $j$ saranno sicuramente disponibili solo al rilascio $j+1$ del {\em job} di pianificazione.
+Dato che i {\em task} di pianificazione e attuazione sono armonici, ovvero il periodo maggiore è multiplo intero di quello minore, i rilasci dei relativi {\em job} sono concomitanti (come si vede anche dalla figura \ref{imgrealtime}).
+Ne risulta quindi che esiste un ritardo fisso, pari a $140ms$, tra il momento in cui la pianificazione inizia e l'istante in cui i valori vengono effettivamente applicati.
+Questo ritardo, se non compensato, può portare ad un degrado delle prestazioni del sistema ed in particolare ad oscillazioni dell'auto dato che la posizione iniziale è diversa da quella prevista in fase di pianificazione.
+Per queste ragioni è necessario compensare, per quanto possibile, la presenza di questo ritardo.
+Ovviamente non è possibile predirre l'effettiva percezione futura, ma in compenso si può stimare la posizione dell'auto e degli ostacoli dinamici.
+Questa capacità è dichiaratamente posseduta dal WPS per cui la pianificazione di moto avviene utilizzando una proiezione futura della posizione del veicolo e degli ostacoli dinamici.
 
+\FloatBarrier
+\subsection{Occlusione del gate}
+
+Il sistema, per come è progettato, esibisce il seguente comportamento: la distanza di pianificazione è fissata dalla classe e rimane costante qualsiasi sia la situazione degli ostacoli statici.
+Questo implica che, anche quando la corsia del gate è completamente occlusa, il sistema pianifica per tutta la distanza $d_{\max}$ cercando il percorso che evita la collisione o, nel caso questo non esista, quello che ritarda il più possibile l'impatto con l'ostacolo.
+Nonostante questo comportamento sia innaturale, la sicurezza del sistema è garantita dal fatto che la mappa di velocità con ostacoli statici obbliga la vettura a fermarsi in caso di rilevata collisione.
+
+Il caso più critico, però, è quando il corridoio navigabile è parzialmente occluso, in modo tale che il sistema possa trovare un percorso per evitare l'ostacolo, ma questo porti la vettura ad uscire dalla corsia.
+Siccome la manovra del sorpasso non è stata prevista per PROUD, alla vettura non è consentito abbandonare la corsia corrente.
+Sebbene fuori dai gate la vettura tenda a fermarsi, può comunque accadere che, se questa procede a velocità sostenuta, si fermi una volta che ha già lasciato il corridoio navigabile.
+Questo comportamento è quindi scorretto, pericoloso, nonché in potenziale violazione del codice stradale.
+
+Per trovare una soluzione bisogna considerare come si comporta la vettura in presenza di ostacoli dinamici.
+Questi vengono completamente {\em ignorati} nella fase di pianificazione di percorso, ma portano l'auto a frenare in caso di futura collisione.
+Si noti che questo è esattamente quello che si desidera accada nel caso di gate occluso.
+Inoltre, ai fini del funzionamento, non è richiesto che un ostacolo dinamico abbia effettivamente una velocità non nulla.
+
+%TODO immagine registrata che mostra questo caso
+
+\'E quindi possibile risolvere questo problema con il seguente accorgimento:%{\em work around}: %TODO: ce lo lascio questo ``workaround''????
+se viene rilevato un ostacolo statico che, considerando anche la {\em clearance}, non può essere aggirato rimanendo nella corsia corrente, questo viene posto dinamico con velocità nulla.
+In questo modo la vettura tende a fermarsi ed ad attendere fino a quando la corsia non è sgombra per la navigazione.
+
+La politica per decidere quando trasformare un ostacolo statico in dinamico deve quindi dipendere da:
+\begin{itemize}
+	\item posizione e dimensione dell'ostacolo.
+	\item {\em clearance} associata.
+	\item larghezza della corsia.
+	\item dimensioni dell'auto.
+\end{itemize}
+
+Questo comportamento si adatta perfettamente anche all'eventualità in cui il sistema approcci una colonna di veicoli fermi nel traffico.
+Data la loro velocità nulla, questi veicoli verranno inizialmente considerati come ostacoli statici.
+Ovviamente non è auspicabile che il sistema tenti di sorpassare l'auto che precede, ma si desidera che la velocità venga regolata in modo da arrestarsi senza tamponare, rimanendo però sempre all'interno della corsia.
+
+Con la modifica introdotta il sistema esibisce un corretto comportamento in entrambi questi casi problematici.
+
+\FloatBarrier
+\subsection{Navigazione in colonna}
+
+Oltre ad evitare le collisioni con ostacoli dinamici, esiste un ulteriore precauzione da prendere durante la marcia in colonna.
+Il codice stradale prevede infatti che ogni veicolo mantenga una distanza minima, detta distanza di sicurezza, da quello che lo precede.
+Questa distanza è funzione della velocità di percorrenza ed è circa uguale, in metri, alla velocità espressa in metri al secondo.
+Per come è stata costruita la funzione $\Psi_{2, s}$, questa non è in grado di attribuire una penalità per la {\em vicinanza} agli ostacoli dinamici, ma solo per un eventuale collisione (si ricordi che questa scelta è dovuta a ragioni di efficienza).
+Si presenta quindi il problema di come forzare una distanza di sicurezza rispetto al veicolo che precede.
+
+La soluzione a questo problema risiede nel far risultare la zona di sicurezza {\em occupata} dal veicolo stesso.
+Questo può essere fatto aumentando la dimensione dell'ostacolo o, nel caso in cui la circonferenza risultasse troppo grossa (cosa che accade a velocità elevate), aggiungendo una copia dell'ostacolo dinamico avente la stessa velocità, ma posizione traslata di una quantità pari al vettore velocità invertito di segno.
+Così facendo un ``nuovo'' ostacolo viene posizionato dietro al veicolo nella direzione opposta a quella del moto.
+La pianificazione di accelerazione scarta quindi tutte le traiettorie che portano l'auto ad avvicinarsi troppo al veicolo di fronte.
+
+In questo modo il sistema mantiene costantemente la corretta distanza di sicurezza dai veicoli che lo precedono.
+
+\FloatBarrier
+\subsection{Ostacoli dinamici inevitabili}
+
+Nella sezione \ref{subsecdisaccoppiamento} è stato detto che l'approccio del disaccoppiamento percorso-velocità è, dal punto di vista teorico, sub-ottimo e non completo.
+Questo è legato al fatto che può accadere che, una volta fissato il percorso, il sotto problema di pianificazione di accelerazione non abbia soluzione priva di collisioni, anche per problemi che in generale queste soluzioni le ammettono.
+Ragionando
 
 
 

@@ -144,7 +144,7 @@ Questo errore viene gestito dal controllore di basso livello per lo sterzo; in q
 \subsection{Junior}
 \label{subsecjunior}
 Junior è un concorrente, nonché il secondo classificato, della DARPA Urban Challenge \cite{JUNIORENTRY}.
-Sviluppato dallo stesso team di Stanley, Junior è basato su una Volkswagen Passat wagon del 2006 equipaggiata con PC, sensori ed un sistema drive-by-wire personalizzato.
+Sviluppato dallo stesso team di Stanley, Junior è basato su una Volkswagen Passat wagon del 2006 equipaggiata con PC, sensori ed un sistema {\em drive-by-wire} personalizzato.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imgjunior}
@@ -461,8 +461,9 @@ Questa lista di requisiti si ripercuote sia sulla percezione che sulla pianifica
 
 \FloatBarrier
 \section{BRAiVE}
+\label{secbraivearch}
 
-Il veicolo utilizzato per la dimostrazione è BRAiVE, veicolo autonomo di VisLab basato su una Hyundai Sonata adattata con sistemi d'elaborazione, sensori e drive-by-wire \cite{BRAIVE}.
+Il veicolo utilizzato per la dimostrazione è BRAiVE, veicolo autonomo di VisLab basato su una Hyundai Sonata adattata con sistemi d'elaborazione, sensori e {\em drive-by-wire} \cite{BRAIVE}.
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=0.5]{imgbraivesensors}
@@ -625,7 +626,7 @@ A questi requisiti si vanno ad aggiungere quelli derivanti dalle caratteristiche
 \end{enumerate}
 
 Per quanto riguarda il requisito architetturale \ref{itmrealtime}, il periodo di 140ms è stato scelto per diverse ragioni.
-In primo luogo questo valore è un multiplo intero del periodo con cui il sistema ``X-by-wire'' accetta i comandi di input: 7ms.
+In primo luogo questo valore è un multiplo intero del periodo con cui il sistema {\em drive-by-wire} accetta i comandi di input: 7ms.
 Inoltre questo periodo è delimitato dal basso anche dal tempo di latenza del sistema di percezione: non ha senso ripianificare in assenza di nuovi dati sensoriali.
 Infine la durata deve essere ragionevole per riuscire a completare un ciclo di pianificazione: operazione che, come si avrà modo di intuire nei prossimi capitoli, ha intense richieste computazionali.
 %Inoltre il periodo deve essere scelto in modo da consentire il completamento di un 

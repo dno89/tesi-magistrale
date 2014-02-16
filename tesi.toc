@@ -47,8 +47,11 @@
 \contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{83}{section*.80}
 \contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{84}{section*.81}
 \contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{85}{subsection.3.2.5}
-\contentsline {section}{\numberline {3.3}Funzionamento complessivo}{86}{section.3.3}
+\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{86}{section.3.3}
 \contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{86}{subsection.3.3.1}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{87}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{88}{appendix*.82}
-\contentsline {chapter}{Bibliografia}{89}{appendix*.82}
+\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{87}{subsection.3.3.2}
+\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{87}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{88}{subsection.3.3.4}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{90}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{91}{appendix*.83}
+\contentsline {chapter}{Bibliografia}{92}{appendix*.83}
