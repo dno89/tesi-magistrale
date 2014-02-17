@@ -373,14 +373,14 @@ Considerando che, tra uno stato e l'altro, il veicolo si muove a curvatura (circ
 Quindi, oltre allo spostamento lineare $\Delta s^\prime$, ogni punto $p_{v, i}$ si muove di una quantità pari a $r_i \Delta \theta$, dove $r_i$ è la distanza del punto dal centro di rotazione (che coincide col centro del sistema di riferimento) e $\Delta \theta$ è la variazione dell'orientamento del veicolo.
 Considerando il caso peggiore, lo spostamento maggiore avviene sul punto a distanza maggiore $r_{\max}$, quando il veicolo effettua il maggiore cambiamento di orientamento: si muove con curvatura pari alla curvatura massima $^V\kappa_{\max}$.
 In questo caso la variazione d'orientamento è pari a $\Delta \theta_{\max} =\;^V\kappa_{\max} \Delta s^\prime$.
-Indicando con $d^{\ca{O}}_{\min}$ la dimensione minima di un ostacolo, la condizione complessiva diventa:
+Indicando con $d^{\ca{O}}_{\min}$ la dimensione minima di un ostacolo (considerata come 1 pixel più {\em clearance}), la condizione complessiva diventa:
 \begin{center}
 \begin{equation}
 \Delta s^\prime + r_{\max} \Delta s^\prime \; ^V\kappa_{\max} < d^{\ca{O}}_{\min}
 \end{equation}
 \end{center}
 in cui si è sfruttato il fatto che lo spostamento totale dovuto a due spostamenti $x$ e $y$ è $\le |x|+|y|$.
-Complessivamente quindi il requisito per garantire che l'intero percorso sia privo di collisioni è di prendere il passo di campionamento $\Delta s^\prime$ in modo tale che:
+Quindi il requisito per garantire che l'intero percorso sia privo di collisioni è di prendere il passo di campionamento $\Delta s^\prime$ in modo tale che:
 \begin{center}
 \begin{equation}
 \Delta s^\prime \le \frac{d^{\ca{O}}_{\min}}{1 + r_{\max} \;^V\kappa_{\max} }
@@ -389,13 +389,15 @@ Complessivamente quindi il requisito per garantire che l'intero percorso sia pri
 
 Complessivamente l'adozione della mappa di potenziale risulta anche computazionalmente efficiente.
 Riprendendo la sezione \ref{subsec:valutazineperc}, la valutazione delle funzioni $\sigma_G$ e $\sigma_d$ avviene a tempo costante.
-A differenza di un'espressione analitica della funzione $\sigma_d$, che richiede di confrontare la distanza di ogni ostacolo dal veicolo per ogni stato di ogni percorso valutato (in cui quindi il calcolo con complessità dipendente dal numero di ostacoli viene ripetuto nella porzione più interna del ciclo di operazioni), l'utilizzo della mappa di potenziale permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
+%A differenza di un'espressione analitica della funzione $\sigma_d$, che richiede di confrontare la distanza di ogni ostacolo dal veicolo per ogni stato di ogni percorso valutato (in cui quindi il calcolo con complessità dipendente dal numero di ostacoli viene ripetuto nella porzione più interna del ciclo di operazioni), l'utilizzo della mappa di potenziale permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
+Un'espressione analitica della funzione $\sigma_d$ richiede di confrontare la distanza di ogni ostacolo dal veicolo per ogni stato di ogni percorso valutato: il calcolo la cui complessità dipendente dal numero di ostacoli viene ripetuto nella porzione più interna del ciclo di operazioni.
+L'utilizzo della mappa di potenziale, invece, permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
 Sebbene l'applicazione della DT sia onerosa, questa viene effettuata una volta soltanto e, sopratutto, ha un tempo d'esecuzione {\em costante}.
-Bisogna notare che, una volta creata, la mappa può essere utilizzata per valutare tutte le traiettorie.
-L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente ottimizzata ha una durata trascurabile rispetto alle altre fasi.
+Bisogna notare che, una volta creata, la mappa può essere utilizzata per valutare tutti i percorsi.
+L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente semplice ed ottimizzata ha una durata trascurabile rispetto alle altre fasi.
 Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo approccio risulta ideale per un implementazione real-time.
 
-Il componente appena esposto permette quindi, dato un percorso e il profilo di curvatura che l'ha generato, di determinare il valore della funzione $\Psi_1$ per poter effettuare il processo di minimizzazione.
+Riassumendo, il componente appena esposto permette, dato un percorso e il profilo di curvatura che l'ha generato, di determinare il valore della funzione $\Psi_1$ per poter effettuare il processo di minimizzazione.
 
 \FloatBarrier
 \subsection{Generazione Percorsi}
@@ -425,11 +427,26 @@ I coefficienti dei vari polinomi sono scelti in modo che la spline:
 	\item Assuma il valore dei punti di controllo in corrispondenza dei nodi.
 	\item Abbia continuità della derivata prima in corrispondenza dei nodi.
 \end{enumerate}
-Imposti questi vincoli, al sistema rimane un ulteriore grado di libertà che può essere utilizzato per imporre che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
+Imposti questi vincoli, al sistema rimane un ulteriore grado di libertà che può essere utilizzato per soddisfare un altra condizione.
+Un esempio di condizione aggiuntiva è la continuità sulla derivata iniziale, in modo da ottenere una nuova manovra che si integra perfettamente con quella precedente.
+%che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
 
-%TODO: aggiungo le figureeeee!!!!!!
-La figura \ref mostra un esempio di nodi, punti di controllo e relativa spline.
-Il percorso della vettura è poi ottenuto per integrazione, con il sistema \eqref{eq:systemonspace}, ed è mostrato in figura \ref.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.8\textwidth}
+	     \includegraphics[width=\textwidth]{imgquadraticcurvature}
+	     \caption{\label{imgquadraticcurvature}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.8\textwidth}
+		\includegraphics[width=\textwidth]{imgquadraticcurvaturepath}
+		\caption{\label{imgquadraticcurvaturepath}}
+	\end{subfigure}
+	\caption[Spline di curvatura e relativo percorso]{La figura (a) mostra una spline con i relativi nodi e parametri di controllo. Il vettore di nodi è dato dall'ascissa dei punti verdi, mentre i punti di controllo sono l'ordinata di questi stessi punti. In rosso la spline di curvatura che ne risulta. La figura (b) mostra invece il percorso ottenuto per integrazione della curvatura.}
+%	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
+\end{figure}
+
+La figura \ref{imgquadraticcurvature} mostra un esempio di nodi (ascissa dei punti verdi), punti di controllo (ordinata dei punti verdi) e relativa spline (curva rossa).
+Il percorso della vettura è poi ottenuto per integrazione, con il sistema \eqref{eq:systemonspace}, ed è mostrato in figura \ref{imgquadraticcurvaturepath}.
 
 Per assicurarsi che $u_\kappa \in \overline{U}_d^\kappa$ è sufficiente controllare che la condizione $\kappa \le \;^V\kappa_{\max}$ valga per ogni campione di curvatura.
 

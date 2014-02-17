@@ -34,27 +34,27 @@
 \contentsline {subsubsection}{Creazione della mappa}{53}{section*.50}
 \contentsline {subsubsection}{Accumulazione del potenziale}{56}{section*.56}
 \contentsline {subsection}{\numberline {3.1.4}Generazione Percorsi}{59}{subsection.3.1.4}
-\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{62}{subsection.3.1.5}
-\contentsline {subsubsection}{Precalcolo percorsi}{64}{section*.62}
-\contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{71}{section.3.2}
-\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{71}{subsection.3.2.1}
-\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{73}{subsection.3.2.2}
-\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{74}{subsection.3.2.3}
-\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{74}{section*.71}
-\contentsline {subsubsection}{Verifica traiettorie}{80}{section*.77}
-\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{81}{subsection.3.2.4}
-\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{81}{section*.78}
-\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{83}{section*.80}
-\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{84}{section*.81}
-\contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{85}{subsection.3.2.5}
-\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{86}{section.3.3}
-\contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{86}{subsection.3.3.1}
-\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{87}{subsection.3.3.2}
-\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{88}{subsection.3.3.3}
-\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{88}{subsection.3.3.4}
-\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{89}{subsection.3.3.5}
-\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{90}{subsection.3.3.6}
-\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{90}{subsection.3.3.7}
-\contentsline {chapter}{\numberline {A}Esempio di appendice}{91}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{92}{appendix*.83}
-\contentsline {chapter}{Bibliografia}{93}{appendix*.83}
+\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{64}{subsection.3.1.5}
+\contentsline {subsubsection}{Precalcolo percorsi}{65}{section*.63}
+\contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{72}{section.3.2}
+\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{72}{subsection.3.2.1}
+\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{74}{subsection.3.2.2}
+\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{75}{subsection.3.2.3}
+\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{75}{section*.72}
+\contentsline {subsubsection}{Verifica traiettorie}{81}{section*.78}
+\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{82}{subsection.3.2.4}
+\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{82}{section*.79}
+\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{84}{section*.81}
+\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{85}{section*.82}
+\contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{86}{subsection.3.2.5}
+\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{87}{section.3.3}
+\contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{87}{subsection.3.3.1}
+\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{88}{subsection.3.3.2}
+\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{89}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{89}{subsection.3.3.4}
+\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{90}{subsection.3.3.5}
+\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{91}{subsection.3.3.6}
+\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{91}{subsection.3.3.7}
+\contentsline {chapter}{\numberline {A}Esempio di appendice}{92}{appendix.A}
+\contentsline {chapter}{Ringraziamenti}{93}{appendix*.84}
+\contentsline {chapter}{Bibliografia}{94}{appendix*.84}
