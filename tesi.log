@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  17 FEB 2014 15:50
+This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  17 FEB 2014 17:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1325,6 +1325,14 @@ Overfull \hbox (4.89624pt too wide) in paragraph at lines 586--609
 ML/ptmcm/m/it/10 n$\OT1/ptm/m/n/10 -dimensionale
  []
 
+
+Overfull \hbox (2.15918pt too wide) in paragraph at lines 586--609
+\OT1/ptm/m/n/10 ra i se-guen-ti $\OML/ptmcm/m/it/10 n \OT1/ptmcm/m/n/10 + 1$ \O
+T1/ptm/m/n/10 ver-ti-ci: $\OML/ptmcm/m/it/10 v[] \OT1/ptmcm/m/n/10 = [][] \OML/
+ptmcm/m/it/10 ; v[] \OT1/ptmcm/m/n/10 = [][] \OML/ptmcm/m/it/10 ; v[] \OT1/ptmc
+m/m/n/10 = [][] \OML/ptmcm/m/it/10 ; :::v[] \OT1/ptmcm/m/n/10 =
+ []
+
 [64
 
 ] <img/imgrk.png, id=1129, 1606.74698pt x 776.48233pt>
@@ -1363,34 +1371,35 @@ Package pdftex.def Info: img/imggammainverse.png used on input line 746.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgprecomputeda0.png, id=1159, 869.2475pt x 973.6375pt>
+[68 <./img/imggamma.png (PNG copy)>]
+<img/imgprecomputeda0.png, id=1165, 869.2475pt x 973.6375pt>
 File: img/imgprecomputeda0.png Graphic file (type png)
 
 <use img/imgprecomputeda0.png>
 Package pdftex.def Info: img/imgprecomputeda0.png used on input line 764.
 (pdftex.def)             Requested size: 185.37119pt x 207.63434pt.
 
-<img/imgprecomputedb0.png, id=1160, 523.9575pt x 973.6375pt>
+<img/imgprecomputedb0.png, id=1166, 523.9575pt x 973.6375pt>
 File: img/imgprecomputedb0.png Graphic file (type png)
 
 <use img/imgprecomputedb0.png>
 Package pdftex.def Info: img/imgprecomputedb0.png used on input line 768.
 (pdftex.def)             Requested size: 185.37119pt x 344.46263pt.
 
-<img/imgprecomputedc0.png, id=1161, 1237.62375pt x 971.63pt>
+<img/imgprecomputedc0.png, id=1167, 1237.62375pt x 971.63pt>
 File: img/imgprecomputedc0.png Graphic file (type png)
 
 <use img/imgprecomputedc0.png>
 Package pdftex.def Info: img/imgprecomputedc0.png used on input line 772.
 (pdftex.def)             Requested size: 185.37119pt x 145.53064pt.
 
-<img/imgprecomputedd0.png, id=1162, 1927.2pt x 973.6375pt>
+<img/imgprecomputedd0.png, id=1168, 1927.2pt x 973.6375pt>
 File: img/imgprecomputedd0.png Graphic file (type png)
 
 <use img/imgprecomputedd0.png>
 Package pdftex.def Info: img/imgprecomputedd0.png used on input line 776.
 (pdftex.def)             Requested size: 185.37119pt x 93.64047pt.
- [68 <./img/imggamma.png (PNG copy)>]
+
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -1549,70 +1558,70 @@ ion2.png (PNG copy)>] [80 <./img/imgdynobsimulationerror.png>] [81
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1118.
+(hyperref)                removing `math shift' on input line 1119.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\Psi' on input line 1118.
+(hyperref)                removing `\Psi' on input line 1119.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `subscript' on input line 1118.
+(hyperref)                removing `subscript' on input line 1119.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1118.
+(hyperref)                removing `math shift' on input line 1119.
 
 [82] <img/imgmaxspeedlut.png, id=1291, 1927.2pt x 973.6375pt>
 File: img/imgmaxspeedlut.png Graphic file (type png)
 
 <use img/imgmaxspeedlut.png>
-Package pdftex.def Info: img/imgmaxspeedlut.png used on input line 1179.
+Package pdftex.def Info: img/imgmaxspeedlut.png used on input line 1181.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
  [83 <./img/imgmaxspeedlut.png (PNG copy)>]
 [84]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1246.
+(hyperref)                removing `math shift' on input line 1248.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\Psi' on input line 1246.
+(hyperref)                removing `\Psi' on input line 1248.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `subscript' on input line 1246.
+(hyperref)                removing `subscript' on input line 1248.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1246.
+(hyperref)                removing `math shift' on input line 1248.
 
 [85]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1313.
+(hyperref)                removing `math shift' on input line 1315.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\Psi' on input line 1313.
+(hyperref)                removing `\Psi' on input line 1315.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `subscript' on input line 1313.
+(hyperref)                removing `subscript' on input line 1315.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 1313.
+(hyperref)                removing `math shift' on input line 1315.
 
 [86] [87] <img/imgrealtime.png, id=1334, 1927.2pt x 973.6375pt>
 File: img/imgrealtime.png Graphic file (type png)
 
 <use img/imgrealtime.png>
-Package pdftex.def Info: img/imgrealtime.png used on input line 1418.
+Package pdftex.def Info: img/imgrealtime.png used on input line 1420.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
  [88 <./img/imgrealtime.png (PNG copy)>] [89]
 
-LaTeX Warning: Reference `,' on page 90 undefined on input line 1510.
+LaTeX Warning: Reference `,' on page 90 undefined on input line 1512.
 
 [90]) (./app1.tex [91]
 Appendice A.
@@ -1658,7 +1667,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/zapfchan/uzcmi8a.pfb>
-Output written on tesi.pdf (103 pages, 20142818 bytes).
+Output written on tesi.pdf (103 pages, 20142990 bytes).
 PDF statistics:
  1518 PDF objects out of 1728 (max. 8388607)
  1280 compressed objects within 13 object streams
