@@ -301,6 +301,14 @@ Al di fuori del corridoio di gate il potenziale è definito costante ad un valor
 Date queste due mappe, la fusione può essere effettuata tramite una semplice somma pixel a pixel.
 L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max} > 0$ e minimo $p_{\min} < 0$ in modo tale che $p_{\max} > -p_{\min}$ e dalla loro somma risulti ancora una componente repulsiva.
 
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgrealpotentialmap}
+	\caption[Esempio reale di mappa di potenziale]{Esempio reale di mappa di potenziale con gate e ostacoli. Sono inoltre presenti numerose informazioni di debug.\label{imgrealpotentialmap}}
+\end{figure}
+La figura \ref{imgrealpotentialmap} mostra un reale esempio di mappa di potenziale.
+La tonalità di grigio indica l'intensità del potenziale secondo la convenzione di attribuire il bianco al potenziale massimo ed il nero a quello minimo.
+In fucsia è indicato il corridoio definito dai gate, in blu il veicolo ed in giallo il percorso pianificato.
 
 %TODO: metto un immagine reale di mappa di potenziale
 
@@ -1447,6 +1455,15 @@ Il caso più critico, però, è quando il corridoio navigabile è parzialmente o
 Siccome la manovra del sorpasso non è stata prevista per PROUD, alla vettura non è consentito abbandonare la corsia corrente.
 Sebbene fuori dai gate la vettura tenda a fermarsi, può comunque accadere che, se questa procede a velocità sostenuta, si fermi una volta che ha già lasciato il corridoio navigabile.
 Questo comportamento è quindi scorretto, pericoloso, nonché in potenziale violazione del codice stradale.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imggateocclusion}
+	\caption{Occlusione del gate da parte di un ostacolo statico.\label{imggateocclusion}}
+\end{figure}
+La figura \ref{imggateocclusion} mostra un esempio di ostacolo che occlude parzialmente il gate.
+La curva gialla mostra il percorso pianificato dal sistema che esce dal corridoio dei gate.
+
 
 Per trovare una soluzione bisogna considerare come si comporta la vettura in presenza di ostacoli dinamici.
 Questi vengono completamente {\em ignorati} nella fase di pianificazione di percorso, ma portano l'auto a frenare in caso di futura collisione.
