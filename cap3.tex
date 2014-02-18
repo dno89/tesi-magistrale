@@ -310,8 +310,6 @@ La figura \ref{imgrealpotentialmap} mostra un reale esempio di mappa di potenzia
 La tonalità di grigio indica l'intensità del potenziale secondo la convenzione di attribuire il bianco al potenziale massimo ed il nero a quello minimo.
 In fucsia è indicato il corridoio definito dai gate, in blu il veicolo ed in giallo il percorso pianificato.
 
-%TODO: metto un immagine reale di mappa di potenziale
-
 Per quanto riguarda le dimensioni della mappa, è stato scelto di rappresentare una regione di $80m \times 80m$ intorno al veicolo, posizionata in modo tale che la maggior parte di quest'area si trovi di fronte alla macchina.
 Ogni cella della mappa rappresenta invece un quadrato di $12.5cm \times 12.5cm$, risultando quindi in una mappa di $640 \times 640$ pixel.
 La mappa è stata dimensionata in base alle capacità percettive del sistema ed alle necessità di pianificazione per il moto ad elevate velocità.
@@ -1470,8 +1468,6 @@ Questi vengono completamente {\em ignorati} nella fase di pianificazione di perc
 Si noti che questo è esattamente quello che si desidera accada nel caso di gate occluso.
 Inoltre, ai fini del funzionamento, non è richiesto che un ostacolo dinamico abbia effettivamente una velocità non nulla.
 
-%TODO immagine registrata che mostra questo caso
-
 \'E quindi possibile risolvere questo problema con il seguente accorgimento:%{\em work around}: %TODO: ce lo lascio questo ``workaround''????
 se viene rilevato un ostacolo statico che, considerando anche la {\em clearance}, non può essere aggirato rimanendo nella corsia corrente, questo viene posto dinamico con velocità nulla.
 In questo modo la vettura tende a fermarsi ed ad attendere fino a quando la corsia non è sgombra per la navigazione.
@@ -1483,6 +1479,14 @@ La politica per decidere quando trasformare un ostacolo statico in dinamico deve
 	\item larghezza della corsia.
 	\item dimensioni dell'auto.
 \end{itemize}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgdynamicingate}
+	\caption{Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\label{imgdynamicingate}}
+\end{figure}
+La figura \ref{imgdynamicingate} mostra il caso in cui BRAiVE approccia un veicolo fermo in mezzo alla corsia.
+Siccome questo ostacolo non può essere aggirato senza uscire dai gate viene posto dinamico; questo fa si che il sistema si fermi senza tentare di aggirare la vettura: si noti che il percorso pianificato (in giallo) non considera l'ostacolo dinamico.
 
 Questo comportamento si adatta perfettamente anche all'eventualità in cui il sistema approcci una colonna di veicoli fermi nel traffico.
 Data la loro velocità nulla, questi veicoli verranno inizialmente considerati come ostacoli statici.

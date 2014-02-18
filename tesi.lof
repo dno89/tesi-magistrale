@@ -63,4 +63,5 @@
 \contentsline {figure}{\numberline {3.32}{\ignorespaces Funzione che determina la velocit\IeC {\`a} massima in funzione della distanza degli ostacoli.\relax }}{84}{figure.caption.81}
 \contentsline {figure}{\numberline {3.33}{\ignorespaces Tempi di rilascio dei {\em job} nel sistema real-time}}{89}{figure.caption.84}
 \contentsline {figure}{\numberline {3.34}{\ignorespaces Occlusione del gate da parte di un ostacolo statico.\relax }}{90}{figure.caption.85}
+\contentsline {figure}{\numberline {3.35}{\ignorespaces Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\relax }}{91}{figure.caption.86}
 \addvspace {10\p@ }

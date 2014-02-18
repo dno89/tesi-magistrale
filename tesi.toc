@@ -51,10 +51,10 @@
 \contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{88}{subsection.3.3.1}
 \contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{89}{subsection.3.3.2}
 \contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{90}{subsection.3.3.3}
-\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{91}{subsection.3.3.4}
-\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{91}{subsection.3.3.5}
-\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{92}{subsection.3.3.6}
-\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{92}{subsection.3.3.7}
+\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{92}{subsection.3.3.4}
+\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{92}{subsection.3.3.5}
+\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{93}{subsection.3.3.6}
+\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{93}{subsection.3.3.7}
 \contentsline {chapter}{\numberline {A}Esempio di appendice}{94}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{95}{appendix*.86}
-\contentsline {chapter}{Bibliografia}{96}{appendix*.86}
+\contentsline {chapter}{Ringraziamenti}{95}{appendix*.87}
+\contentsline {chapter}{Bibliografia}{96}{appendix*.87}
