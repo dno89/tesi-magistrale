@@ -66,8 +66,11 @@
 \contentsline {figure}{\numberline {3.35}{\ignorespaces Tempi di rilascio dei {\em job} nel sistema real-time}}{91}{figure.caption.86}
 \contentsline {figure}{\numberline {3.36}{\ignorespaces Occlusione del gate da parte di un ostacolo statico.\relax }}{92}{figure.caption.87}
 \contentsline {figure}{\numberline {3.37}{\ignorespaces Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\relax }}{93}{figure.caption.88}
-\contentsline {figure}{\numberline {3.38}{\ignorespaces Ostacolo dinamico duplicato per tener conto della distanza di sicurezza.\relax }}{94}{figure.caption.89}
-\contentsline {figure}{\numberline {3.39}{\ignorespaces Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocit\IeC {\`a} tale da non riuscire a frenare in tempo per evitare l'impatto.\relax }}{95}{figure.caption.90}
-\contentsline {figure}{\numberline {3.40}{\ignorespaces Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\relax }}{96}{figure.caption.91}
-\contentsline {figure}{\numberline {3.41}{\ignorespaces Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verr\IeC {\`a} occupata in futuro dalla sua traiettoria.\relax }}{97}{figure.caption.92}
+\contentsline {figure}{\numberline {3.38}{\ignorespaces Pianificazione in codizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\relax }}{94}{figure.caption.89}
+\contentsline {figure}{\numberline {3.39}{\ignorespaces Ostacolo dinamico duplicato per tener conto della distanza di sicurezza.\relax }}{95}{figure.caption.90}
+\contentsline {figure}{\numberline {3.40}{\ignorespaces Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocit\IeC {\`a} tale da non riuscire a frenare in tempo per evitare l'impatto.\relax }}{96}{figure.caption.91}
+\contentsline {figure}{\numberline {3.41}{\ignorespaces Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\relax }}{97}{figure.caption.92}
+\contentsline {figure}{\numberline {3.42}{\ignorespaces Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verr\IeC {\`a} occupata in futuro dalla sua traiettoria.\relax }}{98}{figure.caption.93}
+\contentsline {figure}{\numberline {3.43}{\ignorespaces Cambiamento dinamico della classe di traiettoria}}{99}{figure.caption.94}
+\addvspace {10\p@ }
 \addvspace {10\p@ }

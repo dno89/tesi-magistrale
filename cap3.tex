@@ -1136,8 +1136,8 @@ Si noti infatti che la complessità di questa fase dipende necessariamente dal n
 Il pianificatore non ha nessun controllo su questo numero quindi, per minimizzare la probabilità di avere {\em deadline miss}, è estremamente importante rendere questo processo il più efficiente possibile mantenendo anche la garanzia di correttezza.
 %TODO: ce lo lascio questo???
 
-Sempre per ragioni di efficienza, è possibile introdurre un ulteriore semplificazione basata sulla seguente osservazione: avendo adottato un modello a velocità costante, un ostacolo che procede nella stessa direzione del veicolo, ma a velocità molto superiore, difficilmente potrà generare una collisione.%non potrà mai generare una collisione nell'orizzonte temporale di 140ms, cioè entro la prossima ripianificazione.
-Fissata quindi un $\Delta v_{th}$ di soglia, è possibile trascurare tutti gli ostacoli aventi una velocità orientate come quella del sistema, ma per cui vale $v_\ca{O} - \;^Vv > \Delta v_{th}$.
+%Sempre per ragioni di efficienza, è possibile introdurre un ulteriore semplificazione basata sulla seguente osservazione: avendo adottato un modello a velocità costante, un ostacolo che procede nella stessa direzione del veicolo, ma a velocità molto superiore, difficilmente potrà generare una collisione.%non potrà mai generare una collisione nell'orizzonte temporale di 140ms, cioè entro la prossima ripianificazione.
+%Fissata quindi un $\Delta v_{th}$ di soglia, è possibile trascurare tutti gli ostacoli aventi una velocità orientate come quella del sistema, ma per cui vale $v_\ca{O} - \;^Vv > \Delta v_{th}$.
 
 Rimane da considerare l'eventualità in cui {\em tutte} le traiettorie possibili risultano in collisione con un ostacolo dinamico.
 In questo caso critico il pianificatore non può fare altro che segnalare la collisione inevitabile e pianificare una brusca frenata d'emergenza per limitare gli eventuali danni. 
@@ -1488,7 +1488,7 @@ Questi vengono completamente {\em ignorati} nella fase di pianificazione di perc
 Si noti che questo è esattamente quello che si desidera accada nel caso di gate occluso.
 Inoltre, ai fini del funzionamento, non è richiesto che un ostacolo dinamico abbia effettivamente una velocità non nulla.
 
-\'E quindi possibile risolvere questo problema con il seguente accorgimento:%{\em work around}: %TODO: ce lo lascio questo ``workaround''????
+\'E quindi possibile risolvere questo problema con il seguente accorgimento:%{\em work around}:
 se viene rilevato un ostacolo statico che, considerando anche la {\em clearance}, non può essere aggirato rimanendo nella corsia corrente, questo viene posto dinamico con velocità nulla.
 In questo modo la vettura tende a fermarsi ed ad attendere fino a quando la corsia non è sgombra per la navigazione.
 
@@ -1505,12 +1505,26 @@ La politica per decidere quando trasformare un ostacolo statico in dinamico deve
 	\includegraphics[width=0.4\textwidth]{imgdynamicingate}
 	\caption{Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\label{imgdynamicingate}}
 \end{figure}
-La figura \ref{imgdynamicingate} mostra il caso in cui BRAiVE approccia un veicolo fermo in mezzo alla corsia.
+La figura \ref{imgdynamicingate} mostra il risultato della pianificazione in un caso di quasi totale ostruzione del gate.
 Siccome questo ostacolo non può essere aggirato senza uscire dai gate viene posto dinamico; questo fa si che il sistema si fermi senza tentare di aggirare la vettura: si noti che il percorso pianificato (in giallo) non considera l'ostacolo dinamico.
 
 Questo comportamento si adatta perfettamente anche all'eventualità in cui il sistema approcci una colonna di veicoli fermi nel traffico.
 Data la loro velocità nulla, questi veicoli verranno inizialmente considerati come ostacoli statici.
-Ovviamente non è auspicabile che il sistema tenti di sorpassare l'auto che precede, ma si desidera che la velocità venga regolata in modo da arrestarsi senza tamponare, rimanendo però sempre all'interno della corsia.
+Ovviamente non è auspicabile che il sistema tenti di sorpassare l'auto che precede, ma si desidera che la velocità venga regolata in modo da arrestare l'auto senza tamponare, rimanendo però sempre all'interno della corsia.
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.417\textwidth}
+	     \includegraphics[width=\textwidth]{imggateobstruction1}
+	     \caption{\label{imggateobstruction1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imggateobstruction2}
+		\caption{\label{imggateobstruction2}}
+	\end{subfigure}
+	\caption{Pianificazione in codizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\label{imggateobstruction}}
+\end{figure}
+La figura \ref{imggateobstruction} mostra un ulteriore esempio in uno scenario dove un veicolo fermo occupa quasi totalmente la corsia corrente.
 
 Con la modifica introdotta il sistema esibisce un corretto comportamento in entrambi questi casi problematici.
 
@@ -1610,7 +1624,20 @@ Quello che accade è che si instaura un meccanismo di retroazione nel seguente m
 Il veicolo approccia una curva troppo stretta per essere eseguita alla velocità corrente; la pianificazione di percorso restituisce il percorso ottimo, ovvero quello che tenta per quanto possibile di rimanere nella corsia, ma inevitabilmente questo esce dal corridoio dei gate.
 Su questo percorso l'elevata curvatura, ma sopratutto il limite di velocità nullo fuori dai gate, portano il veicolo a frenare.
 A sua volta la frenata provoca gradualmente un rallentamento dell'auto ed un cambio di classe di percorso, fino a quando la curva diventa negoziabile o fino ad arrestare il veicolo nel caso non lo sia.
-%TODO: inserisco l'immagine del cambio di classe!
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgclasschange1}
+	     \caption{\label{imgclasschange1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgclasschange2}
+		\caption{\label{imgclasschange2}}
+	\end{subfigure}
+	\caption[Cambiamento dinamico della classe di traiettoria]{Sequenza in cui il sistema, rilveando l'impossibilità di eseguire correttamente la curva, riduce la velocità per aumentare la manovrabilità del veicolo.\label{imgclasschange}}
+\end{figure}
+La figura \ref{imgclasschange} mostra una sequenza in cui il veicolo è costretto a frenare per negoziare una difficile curva a gomito.
 
 
 
