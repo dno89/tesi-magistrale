@@ -47,22 +47,27 @@
 \contentsline {figure}{\numberline {3.14}{\ignorespaces Punti utilizzati per campionare il potenziale.\relax }}{57}{figure.caption.58}
 \contentsline {figure}{\numberline {3.15}{\ignorespaces Allineamento della fiancata del veicolo sul centro del gate.\relax }}{58}{figure.caption.59}
 \contentsline {figure}{\numberline {3.16}{\ignorespaces Nodi, punti di controllo e relative spline.\relax }}{60}{figure.caption.60}
-\contentsline {figure}{\numberline {3.17}{\ignorespaces Spline di curvatura e relativo percorso}}{61}{figure.caption.61}
-\contentsline {figure}{\numberline {3.20}{\ignorespaces Relazione tra la curvatura ed il raggio di curvatura.\relax }}{67}{figure.caption.66}
-\contentsline {figure}{\numberline {3.21}{\ignorespaces Determinazione $\alpha $.\relax }}{68}{figure.caption.67}
-\contentsline {figure}{\numberline {3.22}{\ignorespaces La funzione $\Gamma $}}{69}{figure.caption.68}
-\contentsline {figure}{\numberline {3.23}{\ignorespaces La funzione $\Gamma ^{-1}$}}{70}{figure.caption.69}
-\contentsline {figure}{\numberline {3.24}{\ignorespaces Percorsi precalcolati per curvatura $\kappa _0 = 0$ e classe (a) A, (b) B, (c) C e (d) D. \relax }}{71}{figure.caption.70}
-\contentsline {figure}{\numberline {3.25}{\ignorespaces Percorsi di classe A precalcolati per $\kappa _0 = 0.2$.\relax }}{72}{figure.caption.71}
-\contentsline {figure}{\numberline {3.26}{\ignorespaces Schematizzazione del funzionamento della fase di pianificazione dell'accelerazione.\relax }}{73}{figure.caption.72}
-\contentsline {figure}{\numberline {3.27}{\ignorespaces Funzione a gradino con accelerazione costante per $\Delta t_a$ secondi.\relax }}{75}{figure.caption.73}
-\contentsline {figure}{\numberline {3.28}{\ignorespaces Traiettoria simulata ostacolo dinamico}}{77}{figure.caption.75}
-\contentsline {figure}{\numberline {3.29}{\ignorespaces Rappresentazione grafica del processo di costruzione di $\ensuremath {\mathcal {Y}}_{obs_i}$}}{78}{figure.caption.76}
-\contentsline {figure}{\numberline {3.30}{\ignorespaces Porzione di $\ensuremath {\mathcal {Y}}_{obs_i}$ generata dalla collisione in immagine \ref {imgregionbuild}.\relax }}{79}{figure.caption.77}
-\contentsline {figure}{\numberline {3.31}{\ignorespaces Esempi di ostacoli dinamici (a) e (c) e relative regioni di collisione (b) e (d).\relax }}{80}{figure.caption.78}
-\contentsline {figure}{\numberline {3.32}{\ignorespaces Errore di simulazione.\relax }}{81}{figure.caption.79}
-\contentsline {figure}{\numberline {3.33}{\ignorespaces Funzione che determina la velocit\IeC {\`a} massima in funzione della distanza degli ostacoli.\relax }}{84}{figure.caption.82}
-\contentsline {figure}{\numberline {3.34}{\ignorespaces Tempi di rilascio dei {\em job} nel sistema real-time}}{89}{figure.caption.85}
-\contentsline {figure}{\numberline {3.35}{\ignorespaces Occlusione del gate da parte di un ostacolo statico.\relax }}{90}{figure.caption.86}
-\contentsline {figure}{\numberline {3.36}{\ignorespaces Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\relax }}{91}{figure.caption.87}
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Spline di curvatura e relativo percorso}}{62}{figure.caption.61}
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Vettori di nodi per la curvatura.\relax }}{65}{figure.caption.64}
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Relazione tra la curvatura ed il raggio di curvatura.\relax }}{68}{figure.caption.67}
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Determinazione $\alpha $.\relax }}{69}{figure.caption.68}
+\contentsline {figure}{\numberline {3.23}{\ignorespaces La funzione $\Gamma $}}{71}{figure.caption.69}
+\contentsline {figure}{\numberline {3.24}{\ignorespaces La funzione $\Gamma ^{-1}$}}{72}{figure.caption.70}
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Percorsi precalcolati per curvatura $\kappa _0 = 0$ e classe (a) A, (b) B, (c) C e (d) D. \relax }}{73}{figure.caption.71}
+\contentsline {figure}{\numberline {3.26}{\ignorespaces Percorsi di classe A precalcolati per $\kappa _0 = 0.2$.\relax }}{74}{figure.caption.72}
+\contentsline {figure}{\numberline {3.27}{\ignorespaces Schematizzazione del funzionamento della fase di pianificazione dell'accelerazione.\relax }}{75}{figure.caption.73}
+\contentsline {figure}{\numberline {3.28}{\ignorespaces Funzione a gradino con accelerazione costante per $\Delta t_a$ secondi.\relax }}{77}{figure.caption.74}
+\contentsline {figure}{\numberline {3.29}{\ignorespaces Traiettoria simulata ostacolo dinamico}}{79}{figure.caption.76}
+\contentsline {figure}{\numberline {3.30}{\ignorespaces Rappresentazione grafica del processo di costruzione di $\ensuremath {\mathcal {Y}}_{obs_i}$}}{80}{figure.caption.77}
+\contentsline {figure}{\numberline {3.31}{\ignorespaces Porzione di $\ensuremath {\mathcal {Y}}_{obs_i}$ generata dalla collisione in immagine \ref {imgregionbuild}.\relax }}{81}{figure.caption.78}
+\contentsline {figure}{\numberline {3.32}{\ignorespaces Esempi di ostacoli dinamici (a) e (c) e relative regioni di collisione (b) e (d).\relax }}{82}{figure.caption.79}
+\contentsline {figure}{\numberline {3.33}{\ignorespaces Errore di simulazione.\relax }}{83}{figure.caption.80}
+\contentsline {figure}{\numberline {3.34}{\ignorespaces Funzione che determina la velocit\IeC {\`a} massima in funzione della distanza degli ostacoli.\relax }}{86}{figure.caption.83}
+\contentsline {figure}{\numberline {3.35}{\ignorespaces Tempi di rilascio dei {\em job} nel sistema real-time}}{91}{figure.caption.86}
+\contentsline {figure}{\numberline {3.36}{\ignorespaces Occlusione del gate da parte di un ostacolo statico.\relax }}{92}{figure.caption.87}
+\contentsline {figure}{\numberline {3.37}{\ignorespaces Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\relax }}{93}{figure.caption.88}
+\contentsline {figure}{\numberline {3.38}{\ignorespaces Ostacolo dinamico duplicato per tener conto della distanza di sicurezza.\relax }}{94}{figure.caption.89}
+\contentsline {figure}{\numberline {3.39}{\ignorespaces Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocit\IeC {\`a} tale da non riuscire a frenare in tempo per evitare l'impatto.\relax }}{95}{figure.caption.90}
+\contentsline {figure}{\numberline {3.40}{\ignorespaces Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\relax }}{96}{figure.caption.91}
+\contentsline {figure}{\numberline {3.41}{\ignorespaces Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verr\IeC {\`a} occupata in futuro dalla sua traiettoria.\relax }}{97}{figure.caption.92}
 \addvspace {10\p@ }

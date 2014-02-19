@@ -438,6 +438,7 @@ I coefficienti dei vari polinomi sono scelti in modo che la spline:
 	\item Abbia continuità della derivata $(\beta-1)$-esima in corrispondenza dei nodi.
 \end{enumerate}
 Imposti questi vincoli, al sistema rimangono ancora $\beta-1$ gradi di libertà che possono essere utilizzati per soddisfare alteriori condizioni.
+Il vettore di nodi può essere scelto arbitrariamente, soddisfando la seguente restrizione: il primo nodo deve essere in $s=0$ e l'ultimo in $s=d_{\max}$, la distanza di pianificazione.
 %Un esempio di condizione aggiuntiva è la continuità sulla derivata iniziale, in modo da ottenere una nuova manovra che si integra perfettamente con quella precedente.
 %che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
 
@@ -522,7 +523,13 @@ Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura ch
 Va notato però che i vari $U^\kappa_{d, i}$ sono spazi differenti, quindi è necessario condurre la ricerca in ognuno separatamente.
 Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi non comporta un aumento esponenziale della complessità (a differenza dell'aumento del numero di gradi di libertà) quindi questa soluzione è accettabile. %introdurre $P$ vettori di noti differenti comporta
 
-La figura \ref mostra % % % % % % %
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\textwidth]{imgnodegrids}
+	\caption{Vettori di nodi per la curvatura.\label{imgnodegrids}}
+\end{figure}
+La figura \ref{imgnodegrids} mostra un esempio d'insieme di vettori di nodi.
+Si noti come, pur rispettando il vincolo sul primo e l'ultimo punto, questi vettori forniscano un approssimazione della traslazione dei nodi.
 
 Rimangono da trattare ancora alcuni problemi che, come si vedrà, avranno una soluzione comune.
 
@@ -1518,10 +1525,13 @@ Si presenta quindi il problema di come forzare una distanza di sicurezza rispett
 
 La soluzione a questo problema risiede nel far risultare la zona di sicurezza {\em occupata} dal veicolo stesso.
 Questo può essere fatto aumentando la dimensione dell'ostacolo o, nel caso in cui la circonferenza risultasse troppo grossa (cosa che accade a velocità elevate), aggiungendo una copia dell'ostacolo dinamico avente la stessa velocità, ma posizione traslata di una quantità pari al vettore velocità invertito di segno.
-Così facendo un ``nuovo'' ostacolo viene posizionato dietro al veicolo nella direzione opposta a quella del moto.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgdistanzasicurezza}
+	\caption{Ostacolo dinamico duplicato per tener conto della distanza di sicurezza.\label{imgdistanzasicurezza}}
+\end{figure}
+Così facendo un ``nuovo'' ostacolo viene posizionato dietro al veicolo nella direzione opposta a quella del moto, come mostra l'immagine \ref{imgdistanzasicurezza}.
 La pianificazione di accelerazione scarta quindi tutte le traiettorie che portano l'auto ad avvicinarsi troppo al veicolo di fronte.
-
-%TODO immagine dell'ostacolo dinamico sdoppiato.
 
 In questo modo il sistema mantiene costantemente la corretta distanza di sicurezza dai veicoli che lo precedono.
 
@@ -1531,10 +1541,17 @@ In questo modo il sistema mantiene costantemente la corretta distanza di sicurez
 Nella sezione \ref{subsecdisaccoppiamento} è stato dichiarato che l'approccio del disaccoppiamento percorso-velocità è, dal punto di vista teorico, sub-ottimo e non completo.
 Questo è legato al fatto che può accadere che, una volta fissato il percorso, il sotto problema di pianificazione di accelerazione non abbia soluzioni prive di collisioni anche per problemi che in generale queste soluzioni le ammettono.
 
-%TODO metto una figura con questo caso disegnato
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgdynamiccollision1}
+	\caption{Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocità tale da non riuscire a frenare in tempo per evitare l'impatto.\label{imgdynamiccollision1}}
+\end{figure}
 Per rendersi conto delle implicazioni di questa limitazione teorica è necessario contestualizzare il problema nell'ambito di applicazione.
 Il risvolto pratico è il seguente: l'auto sopraggiunge ad un ostacolo dinamico ad una velocità tale da non permettere di evitare la collisione semplicemente frenando; non avendo alternative, il sistema chiede una franata d'emergenza e segnala l'imminente impatto.
+La figura \ref{imgdynamiccollision1} mostra un esempio di questa situazione.
 Potrebbe però essere che, con un opportuna manovra evasiva, la collisione si sarebbe potuta evitare.
+Ovviamente si tratta di uno scenario appositamente costruito: la velocità dell'auto deve essere regolata per garantire la sicurezza in funzione delle capacità percettive e di frenata dell'auto.
+Si sostituisca però l'auto lenta con una bicletta che invade improvvisamente la corsia e ci si può rendere conto che questa condizione non è poi così improbabile e deve essere attentamente considerata.
 
 Come si vede, quindi, la non-completezza teorica ha delle ripercussioni pratiche non trascurabili.
 In particolare, per garantire la sicurezza del sistema è necessario gestire correttamente lo scenario descritto.
@@ -1544,17 +1561,27 @@ Il comportamento corretto sarebbe quello di {\em evitare} l'ostacolo e questo è
 Aggiungere però gli ostacoli dinamici alla mappa di potenziale andrebbe ad invalidare completamente l'approccio del disaccoppiamento e risulterebbe in altri comportamenti scorretti: il veicolo sarebbe incapace di navigare in colonna poiché tenterebbe costantemente di ``evitare'' il veicolo che lo precede.
 
 Una possibile soluzione è quindi quella di aggiungere gli ostacoli dinamici alla mappa di potenziale {\em solo} se la pianificazione nominale risulta in una collisione inevitabile.
-Sfruttando inoltre il parallelismo messo a disposizione dalle moderne architetture d'elaborazione, è possibile svolgere queste due pianificazioni in parallelo e scegliere di evitare gli ostacoli dinamici solo in caso di impatto.
 
 Si deve notare, però, che disegnare la posizione {\em corrente} degli ostacoli dinamici sulla mappa è un approccio scorretto che può portare a comportamenti rischiosi.
-%TODO metto una figura in cui l'auto pianifica di sorpassare un auto molto lenta e mettercisi davanti
-Come mostra la figura \ref, il veicolo potrebbe pianificare un percorso d' ``evasione'' che porta il sistema a sorpassare un veicolo molto lento.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgdynamiccollision2}
+	\caption{Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\label{imgdynamiccollision2}}
+\end{figure}
+Come mostra la figura \ref{imgdynamiccollision2}, il veicolo potrebbe pianificare un percorso d' ``evasione'' che porta il sistema a sorpassare un veicolo molto lento.
 Tuttavia, a causa del movimento del veicolo lento, anche questa traiettoria risulta in una collisione.
 Una miglioria che si può dunque apportare è quella di disegnare sulla mappa tutti gli stati predetti per l'ostacolo in un orizzonte temporale prefissato.
-In questo modo il veicolo tende ad evitare l'ostacolo e tutta l'area occupata dalla sua traiettoria.
-%TODO stessa figura di prima, ma con comportamento corretto
+In questo modo il veicolo tende ad evitare l'ostacolo e tutta l'area occupata dalla sua traiettoria (figura \ref{imgdynamicavoidance}).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.3\textwidth]{imgdynamicavoidance}
+	\caption{Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verrà occupata in futuro dalla sua traiettoria.\label{imgdynamicavoidance}}
+\end{figure}
 Un ulteriore accorgimento che si può prendere in base alla seguente osservazione: essendo queste manovre d'evasione d'emergenza, tipicamente si vuole che comunque il veicolo rallenti e, se necessario, si fermi.
 Per garantire che questo accada è possibile eseguire questa fase di pianificazione selezionando un insieme $A$ per $U_d^a$ che contenga solamente accelerazioni negative.
+
+Sfruttando inoltre il parallelismo messo a disposizione dalle moderne architetture d'elaborazione, è possibile svolgere queste due pianificazioni in parallelo.
+Alla pianificazione su mappa con ostacoli dinamici viene attribuita una priorità minore ed i suoi risultati vengono scelti solamente quando è necessario fare {\em avoidance} un ostacolo dinamico non evitabile frenando.
 
 %Questo approccio di utilizzare più mappe può essere generalizzato ed utilizzato anche in altri contesti.
 
