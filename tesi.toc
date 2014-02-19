@@ -35,17 +35,17 @@
 \contentsline {subsubsection}{Accumulazione del potenziale}{57}{section*.57}
 \contentsline {subsection}{\numberline {3.1.4}Generazione Percorsi}{59}{subsection.3.1.4}
 \contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{65}{subsection.3.1.5}
-\contentsline {subsubsection}{Precalcolo percorsi}{66}{section*.64}
+\contentsline {subsubsection}{Precalcolo percorsi}{66}{section*.65}
 \contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{73}{section.3.2}
 \contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{73}{subsection.3.2.1}
 \contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{75}{subsection.3.2.2}
 \contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{76}{subsection.3.2.3}
-\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{76}{section*.73}
-\contentsline {subsubsection}{Verifica traiettorie}{82}{section*.79}
+\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{76}{section*.74}
+\contentsline {subsubsection}{Verifica traiettorie}{82}{section*.80}
 \contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{83}{subsection.3.2.4}
-\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{83}{section*.80}
-\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{85}{section*.82}
-\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{86}{section*.83}
+\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{83}{section*.81}
+\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{85}{section*.83}
+\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{86}{section*.84}
 \contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{87}{subsection.3.2.5}
 \contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{88}{section.3.3}
 \contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{88}{subsection.3.3.1}
@@ -56,5 +56,5 @@
 \contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{93}{subsection.3.3.6}
 \contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{93}{subsection.3.3.7}
 \contentsline {chapter}{\numberline {A}Esempio di appendice}{94}{appendix.A}
-\contentsline {chapter}{Ringraziamenti}{95}{appendix*.87}
-\contentsline {chapter}{Bibliografia}{96}{appendix*.87}
+\contentsline {chapter}{Ringraziamenti}{95}{appendix*.88}
+\contentsline {chapter}{Bibliografia}{96}{appendix*.88}

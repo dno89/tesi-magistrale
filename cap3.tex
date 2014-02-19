@@ -428,33 +428,44 @@ Nella sezione \ref{seckindyn} si è visto che la pianificazione in presenza di v
 \'E anche stato notato che la ricerca in $U^\kappa$ presuppone che ogni elemento di questo spazio sia esprimibile con un numero {\em finito} e {\em limitato} di parametri.
 Questo concetto corrisponde ad una generalizzazione di quello di spazio vettoriale con dimensione finita, in cui ogni elemento è esprimibile con un numero finito di parametri: le coordinate rispetto ad una base dello spazio.
 
-Per assicurare che la curvatura $u_\kappa$ sia continua e {\em smooth}, è possibile scegliere $U_d^\kappa$ come lo spazio delle {\em spline} di secondo grado su un dato vettore di nodi \cite{SPLINE}.
+Per assicurare che la curvatura $u_\kappa$ sia continua %e {\em smooth},
+è possibile scegliere $U_d^\kappa$ come lo spazio delle {\em spline} di grado $\beta$ su un dato vettore di nodi \cite{SPLINE}.
 
-Dato un vettore di $n$ nodi $\left\{s_1, \dots, s_n\right\}$ e $n$ punti di controllo $\left\{\kappa_1, \dots,\kappa_n\right\}$, la relativa spline quadratica è una funzione $f$ di classe $C^1$, definita a tratti su ciascun intervallo $[s_i, s_{i+1}]$ tramite un polinomio di secondo grado.
+Dato un vettore di $n$ nodi $\left\{s_1, \dots, s_n\right\}$ e $n$ punti di controllo $\left\{\kappa_1, \dots,\kappa_n\right\}$, la relativa spline è una funzione $f$ di classe $C^{\beta-1}$, definita a tratti su ciascun intervallo $[s_i, s_{i+1}]$ tramite un polinomio di grado $\beta$.
 I coefficienti dei vari polinomi sono scelti in modo che la spline:
 \begin{enumerate}
 	\item Assuma il valore dei punti di controllo in corrispondenza dei nodi.
-	\item Abbia continuità della derivata prima in corrispondenza dei nodi.
+	\item Abbia continuità della derivata $(\beta-1)$-esima in corrispondenza dei nodi.
 \end{enumerate}
-Imposti questi vincoli, al sistema rimane un ulteriore grado di libertà che può essere utilizzato per soddisfare un altra condizione.
-Un esempio di condizione aggiuntiva è la continuità sulla derivata iniziale, in modo da ottenere una nuova manovra che si integra perfettamente con quella precedente.
+Imposti questi vincoli, al sistema rimangono ancora $\beta-1$ gradi di libertà che possono essere utilizzati per soddisfare alteriori condizioni.
+%Un esempio di condizione aggiuntiva è la continuità sulla derivata iniziale, in modo da ottenere una nuova manovra che si integra perfettamente con quella precedente.
 %che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
 
 \begin{figure}[h]
 	\centering
-	\begin{subfigure}[b]{0.8\textwidth}
+	\includegraphics[width=\textwidth]{imgsplines}
+	\caption{Nodi, punti di controllo e relative spline.\label{imgsplines}}
+\end{figure}
+La figura \ref{imgsplines} mostra un esempio di nodi, punti di controllo e relative spline di grado compreso tra 1 e 3.
+Nonostante le spline di terzo grado garantiscano la migliore continuità, per PROUD è stato scelto di utilizzare quelle di secondo grado.
+Questa scelta è dovuta a ragioni di controllo del veicolo e verrà motivata nel prossimo capitolo.
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{\textwidth}
 	     \includegraphics[width=\textwidth]{imgquadraticcurvature}
 	     \caption{\label{imgquadraticcurvature}}
 	\end{subfigure}
-	\begin{subfigure}[b]{0.8\textwidth}
+	\begin{subfigure}[b]{\textwidth}
 		\includegraphics[width=\textwidth]{imgquadraticcurvaturepath}
 		\caption{\label{imgquadraticcurvaturepath}}
 	\end{subfigure}
-	\caption[Spline di curvatura e relativo percorso]{La figura (a) mostra una spline con i relativi nodi e parametri di controllo. Il vettore di nodi è dato dall'ascissa dei punti verdi, mentre i punti di controllo sono l'ordinata di questi stessi punti. In rosso la spline di curvatura che ne risulta. La figura (b) mostra invece il percorso ottenuto per integrazione della curvatura.}
+	\caption[Spline di curvatura e relativo percorso]{La figura (a) mostra una spline quadratica ($\beta= 2$) con i relativi nodi e parametri di controllo. Il vettore di nodi è dato dall'ascissa dei punti verdi, mentre i punti di controllo sono l'ordinata di questi stessi punti. In rosso la spline di curvatura che ne risulta. La figura (b) mostra invece il percorso ottenuto per integrazione della curvatura.}
 %	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
 \end{figure}
+\FloatBarrier
 
-La figura \ref{imgquadraticcurvature} mostra un esempio di nodi (ascissa dei punti verdi), punti di controllo (ordinata dei punti verdi) e relativa spline (curva rossa).
+La figura \ref{imgquadraticcurvature} mostra una spline di curvatura di secondo grado; l'immagine mostra i nodi (ascissa dei punti verdi), i punti di controllo (ordinata dei punti verdi) e la relativa spline (curva rossa).
 Il percorso della vettura è poi ottenuto per integrazione, con il sistema \eqref{eq:systemonspace}, ed è mostrato in figura \ref{imgquadraticcurvaturepath}.
 
 Per assicurarsi che $u_\kappa \in \overline{U}_d^\kappa$ è sufficiente controllare che la condizione $\kappa \le \;^V\kappa_{\max}$ valga per ogni campione di curvatura.
@@ -509,7 +520,9 @@ U^\kappa_d = \bigcup\limits_i U^\kappa_{d, i}
 \end{center}
 Così facendo si aumenta effettivamente l'insieme delle funzioni di curvatura che è possibile generare e, con una scelta opportuna dei vari vettori di nodi, il problema della traslazione spaziale dei profili di curvatura è {\em approssimativamente} risolto.
 Va notato però che i vari $U^\kappa_{d, i}$ sono spazi differenti, quindi è necessario condurre la ricerca in ognuno separatamente.
-Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi non comporta un aumento esponenziale della complessità (a differenza dell'aumento del numero di gradi di libertà) quindi questa soluzione è accettabile. %introdurre $P$ vettori di noti differenti comporta 
+Dal punto di vista computazionale, l'introduzione dei diversi vettori di nodi non comporta un aumento esponenziale della complessità (a differenza dell'aumento del numero di gradi di libertà) quindi questa soluzione è accettabile. %introdurre $P$ vettori di noti differenti comporta
+
+La figura \ref mostra % % % % % % %
 
 Rimangono da trattare ancora alcuni problemi che, come si vedrà, avranno una soluzione comune.
 
