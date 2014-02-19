@@ -5,30 +5,50 @@ In questo capitolo verranno presentati i risultati ottenuti con l'algoritmo di p
 
 \section{Selezione dei risultati}
 
-Prima di passare all'esposizione vera e propria, è necessario spendere due parole d'introduzione riguardo a {\em cosa} presentare come risultato.
+Prima di passare all'esposizione vera e propria, è necessario spendere due parole d'introduzione riguardo a {\em cosa} è presentato come risultato.
 Per proseguire è infatti necessario rispondere alla domanda: come si valuta un pianificatore?
 
-Nonostante l'apparente semplicità, rispondere a questa domanda non è affatto banale, ma la valutazione di un pianificatore come quello appena introdotto comporta numerose difficoltà.
+Nonostante l'apparente semplicità, rispondere a questa domanda non è affatto banale; la valutazione di un pianificatore come quello appena introdotto comporta numerose difficoltà.
 
 In primo luogo è necessario trovare una {\em metrica} di valutazione, ovvero fissare quali caratteristiche saranno valutate.
-Già a questo punto le opzioni da considerare sono innumerevoli e tutte equamente valide.%non esiste una {\em scelta giusta}.
-Il pianificatore può essere valutato per l'errore laterale rispetto alla traccia di riferimento: questa caratteristica stima quanto bene il sistema riesca a navigare le infrastrutture (strade) pensate per guidatori umani.
+Già a questo punto le opzioni da considerare sono innumerevoli e tutte equamente valide. %non esiste una {\em scelta giusta}.
+Il pianificatore può essere valutato per l'errore laterale rispetto alla traccia di riferimento: questo stima quanto bene il sistema riesca a navigare le infrastrutture (strade) pensate per guidatori umani.
 Un'altra metrica è la distanza totale percorsa: un pianificatore che trova percorsi più brevi, nel rispetto delle leggi stradali, permette di avere, potenzialmente, meno consumi e minore usura del veicolo.
 Tuttavia, trovare la traiettoria più breve significa tipicamente allontanarsi dal centro della corsia.
 %Si possono però valutare le prestazioni anche in funzione della distanza che il pianificore riesce a mantenere dagli ostacoli
-Però anche il tempo di percorrenza influisce sulla qualità del pianificatore: un potenziale utente del veicolo autonomo ha tutto l'interesse a giungere a destinazione rapidamente.
+Anche il tempo di percorrenza influisce sulla qualità del pianificatore: un potenziale utente del veicolo autonomo ha tutto l'interesse a giungere a destinazione rapidamente.
 Guidare velocemente significa però maggiori consumi.
 Potrebbe anche essere che l'utente preferisca un viaggio comodo ad uno veloce: le traiettorie dovrebbero avere accelerazioni longitudinali e laterali il più dolci possibile.
 
 Già da questa breve lista si evince che le alternative sono numerose e sopratutto che sono in contrasto l'una con l'altra, ma nonostante ciò non esiste una scelta {\em corretta}.
 
 In letteratura, alcuni algoritmi di pianificazione vengono valutati per le loro prestazioni nella ricerca di una soluzione a complessi scenari di pianificazione usati come test-case.
-Le prestazioni vengono misurate tramite la quantità di nodi espansi durante la ricerca.
+Le prestazioni vengono misurate tramite la quantità di nodi espansi durante il processo di ricerca.
 Purtroppo neanche questo approccio è adattabile al presente contesto.
 L'algoritmo sviluppato, infatti, non utilizza una tecnica di ricerca, ma affronta un problema di pianificazione formulato in terminimi di ottimizzazione di una funzione costo. %risolve il problema della piani
 Si potrebbe allora pensare di valutare la strategia di ottimizzazione con il numero di iterazioni richieste per ottenere la soluzione ottima.
 Tuttavia questa metrica non avrebbe senso dato che anche la funzione da ottimizzare è stata definita dall'algoritmo.
 
+La difficoltà, però, non è lagata solamente alla selezione della metrica da utilizzare, ma anche alle limitazioni sull'acquisizione di dati. %all'ottenimento degli stessi dati da utilizzare.
+Si ricorda infatti che lo scopo della presente tesi è quello di realizzare un pianificatore di moto che si inserisca nell'architettura di BRAiVE, esposta nella sezione \ref{secbraivearch}.
+Questa architettura prevede una separazione tra gli strati logici e funzionali di:
+\begin{itemize}
+	\item Percezione.
+	\item Pianificazione.
+	\item Attuazione.
+\end{itemize}
+quindi gli sforzi sono stati focalizzati sull'ottenimento di un pianificatore di moto che fosse il più possibile indipendente dallo strato di controllo del veicolo.
+Tuttavia, il funzionamento complessivo del sistema dipende dall'interazione sinergica di tutte le componenti.
+Registrando i dati effettivi del veicolo è difficile isolare la pianificazione dalla percezione dell'ambiente e praticamente impossibile isolarla dall'effetto del controllo.
+Infatti il comportamento dell'auto è fortemente dipendente da quanto bene lo strato di controllo riesca a governare il sistema per inseguire i set-point richiesti.
+
+Per queste ragioni, i risultati {\em quantitativi} verranno forniti solo tramite l'uso di un semplice simulatore.
+Lo scopo di questo simulatore è quello di escludere gli altri {\em layer} dalla valutazione delle prestazioni.
+La percezione viene esclusa supponendo l'assenza di qualsivoglia ostacolo e rendendo {\em perfetta} la localizzazione dell'auto rispetto ai gate forniti dal pianificatore di manovra.
+Il layer di controllo viene invece escluso simulando una vettura che esegue perfettamente le richieste del pianificatore.
+In questo modo verrà presentato il risultato di diverse metriche, rinunciando però alle pretese di dare una valutazione completa e fare un paragone attendibile del sistema con altri algoritmi di pianificazione.
+
+Per il resto verranno presentati alcuni risultati {\em qualitativi} discutendo il comportamento del sistema e le prestazioni avute durante l'evento PROUD.
 
 
 
