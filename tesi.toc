@@ -57,5 +57,7 @@
 \contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{99}{subsection.3.3.7}
 \contentsline {chapter}{\numberline {4}Risultati}{100}{chapter.4}
 \contentsline {section}{\numberline {4.1}Selezione dei risultati}{100}{section.4.1}
-\contentsline {chapter}{Ringraziamenti}{102}{appendix*.95}
-\contentsline {chapter}{Bibliografia}{103}{appendix*.95}
+\contentsline {section}{\numberline {4.2}Obstacle Avoidance}{101}{section.4.2}
+\contentsline {section}{\numberline {4.3}Confronto tra spline di grado differente}{104}{section.4.3}
+\contentsline {chapter}{Ringraziamenti}{109}{appendix*.102}
+\contentsline {chapter}{Bibliografia}{110}{appendix*.102}

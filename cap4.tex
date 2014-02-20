@@ -50,7 +50,92 @@ In questo modo verrà presentato il risultato di diverse metriche, rinunciando p
 
 Per il resto verranno presentati alcuni risultati {\em qualitativi} discutendo il comportamento del sistema e le prestazioni avute durante l'evento PROUD.
 
+\FloatBarrier
+\section{Obstacle Avoidance}
 
+La capacità di evitare le collisioni con ostacoli statici è un requisito funzionale espressamente richiesto (punto \ref{itmavoidance}).
+Con {\em obstacle avoidance} ci si riferisce nello specifico alla capacità di evitare gli ostacoli ``schivandoli'', ovvero pianificando un percorso che eviti esplicitamente la loro posizione, in contrasto con quello che viene fatto per gli ostacoli dinamici che vengono elusi modulando la velocità.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.25\textwidth]{imgavoidance1}
+	\caption{{\em Obstacle avoidance} eseguito a velocità sostenuta.\label{imgavoidance1}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{imgavoidance2}
+	\caption{{\em Obstacle avoidance} in curva: il veicolo stringe verso l'interno per rimanere lontano dall'ostacolo.\label{imgavoidance2}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.25\textwidth]{imgavoidance3}
+	\caption{{\em Obstacle avoidance} a bassa velocità: il veicolo cerca di recuperare subito il centro della corsia.\label{imgavoidance3}}
+\end{figure}
+Questa capacità verrà discussa commentando i risultati di pianificazione in alcuni scenari presi dai test effettuati.
+Le immagini \ref{imgavoidance1}, \ref{imgavoidance2} e \ref{imgavoidance2} mostrano alcuni esempi di {\em avoidance} durante la navigazione della corsia.
+Si noti come le traiettorie siano il risultato di un compromesso tra l'esigenza di rimanere all'interno dei gate e quella di evitare gli ostacoli.
+
+Il comportamento di {\em obstacle avoidance} è determinato da due fattori: la mappa di potenziale e la controllabilità dei percorsi generati.
+L'insieme dei percorsi generabili è sufficientemente vario da coprire le esigenze a tutte le velocità.
+In particolare si notino le differenze tra le figure \ref{imgavoidance1} e \ref{imgavoidance3}.
+Nella prima immagine il veicolo procede a velocità sostenuta, quindi la manovra per evitare l'ostacolo è piuttosto lunga e dolce.
+Viceversa nell'immagine \ref{imgavoidance3} si vede un caso in cui il veicolo si muove a bassa velocità: avendo a disposizione percorsi a curvatura maggiore la manovra di {\em avoidance} è stretta e riporta rapidamente il veicolo al centro del corridoio di gate.
+La mappa di potenziale, dal canto suo, è uno strumento estremamente flessibile.
+Infatti la forma del potenziale attorno all'ostacolo è il fattore che influenza maggiormente il comportamento: variando opportunamente la LUT (quindi la funzione $\gamma_\ca{O}$) è possibile scegliere la {\em clearance} con cui il veicolo approccia gli ostacoli statici.
+
+Nel complesso il sistema esibisce un comportamento consistente di {\em obstacle avoidance}.
+Inoltre, tramite l'opportuna selezione dei parametri di creazione della mappa di potenziale, questo comportamento è altamente personalizzabile e può essere regolato per ottenere le prestazioni desiderate.
+
+\FloatBarrier
+\section{Confronto tra spline di grado differente}
+
+Nella sezione \ref{subsecgenerazioneperc} è stato introdotto lo spazio dei profili di curvatura $U_d^\kappa$ come l'insieme delle spline aventi 4 punti di controllo e grado $\beta \in [1, 3]$.
+Ovviamente lo spazio dei percorsi generati varia in funzione di $\beta$.
+Infatti, a parità di punti di controllo, i profili di curvatura generati sono differenti.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.8\textwidth}
+	     \includegraphics[width=\textwidth]{imgcurvaturediff}
+	     \caption{\label{imgcurvaturediff}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.8\textwidth}
+		\includegraphics[width=\textwidth]{imgpathdiff}
+		\caption{\label{imgpathdiff}}
+	\end{subfigure}
+	\caption{Differenze su curvature e percorso al variare di $\beta$.\label{splinediff}}
+\end{figure}
+La figura \ref{splinediff} mostra le differenze nella curvatura (\ref{imgcurvaturediff}) e nel percorso generato (\ref{imgpathdiff}) usando gli stessi punti di controllo, ma cambiando $\beta$.
+Date queste differenze, anche l'insieme di traiettorie precalcolate inizialmente risulta diverso.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgcache0a1}
+	\caption{Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di primo grado.\label{imgcache0a1}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgcache0a2}
+	\caption{Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di secondo grado.\label{imgcache0a2}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgcache0a3}
+	\caption{Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di terzo grado.\label{imgcache0a3}}
+\end{figure}
+Le figure \ref{imgcache0a1}, \ref{imgcache0a2} e \ref{imgcache0a3} mostrano i percorsi di classe A precalcolati per $\kappa_0 = 0$ rispettivamente con spline di primo, secondo e terzo grado.
+Si osservi che, da una valutazione qualitativa, le spline di secondo grado forniscono la copertura spaziale migliore, distribuendo i percorsi in modo leggermente più uniforme intorno al veicolo.
+Un altra cosa che si nota è che tra i percorsi precalcolati con le spline di terzo grado mancano quelli con curvatura costante pari a $\;^V\kappa_{\max}$.
+Questo è dovuto ai requisiti di continuità della derivata seconda sui nodi: a causa di questi vincoli molto stringenti la spline ha una sorta di ``inerzia'' e questo implica che spesso i punti di controllo vicini alla curvatura massima originano delle curvature invalide perchè la spline ``prosegue'' sforando il limite di curvatura. 
+
+A questo punto verranno presentati alcuni confronti tra le prestazioni del sistema con i 3 diversi tipi di curvatura.
+Come anticipato, questi confronti verranno fatti su dati acquisiti con il simulatore, isolando la pianificazione dalle altre componenti del sistema.
+La simulazione avviene sul tracciato previsto per PROUD, ignorando però la presenza di incroci, rotonde, attraversamenti pedonali e quant'altro: viene considerato solamente il tracciato fisico seguito dalla vettura.
+I risultati che verranno presi in considerazione sono:
+\begin{itemize}
+	\item Valore medio dell'errore laterale rispetto al centro del corridoio di gate.
+	\item Distanza totale percorsa dalla vettura.
+\end{itemize}
+Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità ed il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
+%In particolare viene simulata la percorrenza del tracciato di PROUD
 
 
 
