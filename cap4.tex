@@ -52,6 +52,7 @@ Per il resto verranno presentati alcuni risultati {\em qualitativi} discutendo i
 
 \FloatBarrier
 \section{Obstacle Avoidance}
+\label{secobstacleavoidance}
 
 La capacità di evitare le collisioni con ostacoli statici è un requisito funzionale espressamente richiesto (punto \ref{itmavoidance}).
 Con {\em obstacle avoidance} ci si riferisce nello specifico alla capacità di evitare gli ostacoli ``schivandoli'', ovvero pianificando un percorso che eviti esplicitamente la loro posizione, in contrasto con quello che viene fatto per gli ostacoli dinamici che vengono elusi modulando la velocità.
@@ -165,7 +166,61 @@ Di seguito verranno presentati e commentati alcuni scenari di pianificazione pre
 \end{figure}
 In figura \ref{imgcase0} si vede la vettura che affronta una curva a velocità moderata.
 In questo caso, registrato durante un test reale, l'auto si muove a circa $8 m/s$ e utilizza percorsi di classe B.
+Tra i percorsi precalcolati difficilmente ne esiste uno che ha {\em esattamente} la stessa curvatura di questo particolare segmento di strada, tuttavia tramite l'ottimizzazione il vettore dei parametri $\eta$ viene scelto in modo che l'auto rimanga costantemente al centro del corridoio di gate.
+Trascurando le prestazioni di {\em obstacle avoidance}, già affrontate in \ref{secobstacleavoidance}, l'attenzione verrà focalizzata sulla corretta pianificazione rispetto ai gate forniti dal medio livello.
+Questo significa che il minimo della funzione $\Psi_1$ coincide in modo consistente con il percorso desiderato per questo scenario.
 
+\FloatBarrier
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.35\textwidth}
+	     \includegraphics[width=\textwidth]{imgcase1}
+	     \caption{\label{imgcase1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.6\textwidth}
+		\includegraphics[width=\textwidth]{imgcase2}
+		\caption{\label{imgcase2}}
+	\end{subfigure}
+	\caption{Pianificazione di percorsi complessi.\label{imgcase1-2}}
+\end{figure}
+La figura \ref{imgcase1-2} mostra invece due casi di pianificazione di percorsi ``complessi''.
+In \ref{imgcase1} l'auto affronta una {\em chicane} dalla forma elaborata; anche in questo caso il percorso risulta un ragionevole compromesso tra il mantenere il veicolo al centro del tracciato e minimizzare la curvatura.
+L'immagine \ref{imgcase2} è relativa alla percorrenza di una rotonda particolarmente stretta; questa caratteristica la rende complessa da navigare, ma nonostante questo il sistema pianifica correttamente la manovra.
+
+\FloatBarrier
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgcase3b}
+	     \caption{\label{imgcase3b}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgcase3a}
+		\caption{\label{imgcase3a}}
+	\end{subfigure}
+	\caption{Errore di pianificazione.\label{imgcase3}}
+\end{figure}
+Vi sono anche delle condizioni in cui il sistema trova solamente soluzioni sub-ottime.
+La figura \ref{imgcase3} mostra un esempio di queste situazione.
+Le due immagini sono prese da due frame consecutivi ottenuti col simulatore, utilizzando profili di curvatura con spline cubiche.
+Si nota come in \ref{imgcase3a} il sistema trova correttamente un percorso che sta al centro del corridoio di gate, mentre al passo successivo di pianificazione il percorso generato è chiaramente sub-ottimo.
+Questo problema è precisamente quello esposto in sezione \ref{subsecgenerazioneperc}: non-invarianza dei profili di curvatura rispetto alla traslazione spaziale.
+Nonostante sia stata adottata la tecnica difensiva di prevedere tanti vettori di nodi che simulano la traslazione, può comunque accadere che non esista un vettore di nodi adeguato oppure che il miglior percorso precalcolato appartenga ad un altro vettore.
+Sarebbe più corretto, valutando i percorsi precalcolati, selezionare il migliore per ogni diverso vettore di nodi, ma questo è proibitivo dal punto di vista computazionale.
+
+\FloatBarrier
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgcase3b}
+	     \caption{\label{imgcase3b}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgcase3a}
+		\caption{\label{imgcase3a}}
+	\end{subfigure}
+	\caption{Errore di pianificazione.\label{imgcase3}}
+\end{figure}
 
 
 
