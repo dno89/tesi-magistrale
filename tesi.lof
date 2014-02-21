@@ -77,10 +77,11 @@
 \contentsline {figure}{\numberline {4.2}{\ignorespaces {\em Obstacle avoidance} in curva: il veicolo stringe verso l'interno per rimanere lontano dall'ostacolo.\relax }}{102}{figure.caption.96}
 \contentsline {figure}{\numberline {4.3}{\ignorespaces {\em Obstacle avoidance} a bassa velocit\IeC {\`a}: il veicolo cerca di recuperare subito il centro della corsia.\relax }}{103}{figure.caption.97}
 \contentsline {figure}{\numberline {4.4}{\ignorespaces Differenze su curvature e percorso al variare di $\beta $.\relax }}{104}{figure.caption.98}
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di primo grado.\relax }}{106}{figure.caption.99}
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di secondo grado.\relax }}{107}{figure.caption.100}
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di terzo grado.\relax }}{108}{figure.caption.101}
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Curva a velocit\IeC {\`a} moderata. \relax }}{109}{figure.caption.103}
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Pianificazione di percorsi complessi.\relax }}{110}{figure.caption.104}
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Pianificazione di un percorso sub-ottimo.\relax }}{110}{figure.caption.105}
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Problemi di modellabilit\IeC {\`a} con spline cubiche.\relax }}{111}{figure.caption.106}
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di primo grado.\relax }}{105}{figure.caption.99}
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di secondo grado.\relax }}{106}{figure.caption.100}
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Percorsi di classe A precalcolati per curvatura iniziale nulla con spline di terzo grado.\relax }}{107}{figure.caption.101}
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Distribuzione dell'errore laterale con spline di (a) primo, (b) secondo e (c) terzo grado.\relax }}{110}{figure.caption.103}
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Curva a velocit\IeC {\`a} moderata. \relax }}{111}{figure.caption.104}
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Pianificazione di percorsi complessi.\relax }}{112}{figure.caption.105}
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Pianificazione di un percorso sub-ottimo.\relax }}{112}{figure.caption.106}
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Problemi di modellabilit\IeC {\`a} con spline cubiche.\relax }}{113}{figure.caption.107}
