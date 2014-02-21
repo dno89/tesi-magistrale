@@ -132,10 +132,49 @@ Come anticipato, questi confronti verranno fatti su dati acquisiti con il simula
 La simulazione avviene sul tracciato previsto per PROUD, ignorando però la presenza di incroci, rotonde, attraversamenti pedonali e quant'altro: viene considerato solamente il tracciato fisico seguito dalla vettura.
 I risultati che verranno presi in considerazione sono:
 \begin{itemize}
-	\item Valore medio dell'errore laterale rispetto al centro del corridoio di gate.
+	\item Valore medio dell'errore laterale assoluto rispetto al centro del corridoio di gate.
+	\item Valore medio della curvatura assoluta del veicolo.
 	\item Distanza totale percorsa dalla vettura.
 \end{itemize}
 Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità ed il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
+
+I risultati di simulazione sono:
+\begin{table}[h]
+\centering
+\begin{tabular}{|l||c|c|c|}
+    \hline
+	\bf Grado	&	\bf errore assoluto medio 	&	\bf curvature assoluta media	&	\bf distanza percorsa\\\hline
+    1			&	0.0849476					&	\cellcolor{blue!10}0.00602053	&	\cellcolor{blue!10}12721.4\\\hline
+    2			&	\cellcolor{blue!10}0.077608	&	0.00634853						&	12722.7\\\hline
+    3			&	0.101288					&	0.00610787						&	12722.6\\\hline
+\end{tabular}
+\caption{Risultati di simulazione con i diversi tipi di curvatura.\label{tabcurvatures}}
+\end{table}
+Osservando solamente questi risultati si conclude che le spline di terzo grado non hanno vantaggi evidenti sulle altre.
+Tra quelle di primo e secondo grado i paragoni sono i seguenti:
+\begin{itemize}
+	\item le spline di secondo grado hanno un errore laterale medio lo 0.09\% inferiore rispetto a quelle di primo grado.
+	\item le spline di primo grado hanno una curvatura assoluta media lo 0.05\% inferiore a quelle di secondo grado.
+	\item con le spline di primo grado il veicolo fa un percorso più corto dello $10^{-4}$\% rispetto a quello ottenuto con il secondo grado.
+\end{itemize}
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgterrhisto1}
+	     \caption{\label{imgterrhisto1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgterrhisto2}
+		\caption{\label{imgterrhisto2}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgterrhisto3}
+		\caption{\label{imgterrhisto3}}
+	\end{subfigure}
+	\caption{Differenze su curvature e percorso al variare di $\beta$.\label{splinediff}}
+\end{figure}
+Un ulteriore paragone può essere fatto anche sulla distribuzione dell'errore laterale rispetto alla traccia di gate.
+La 
 
 
 
@@ -198,7 +237,7 @@ L'immagine \ref{imgcase2} è relativa alla percorrenza di una rotonda particolar
 		\includegraphics[width=\textwidth]{imgcase3a}
 		\caption{\label{imgcase3a}}
 	\end{subfigure}
-	\caption{Errore di pianificazione.\label{imgcase3}}
+	\caption{Pianificazione di un percorso sub-ottimo.\label{imgcase3}}
 \end{figure}
 Vi sono anche delle condizioni in cui il sistema trova solamente soluzioni sub-ottime.
 La figura \ref{imgcase3} mostra un esempio di queste situazione.
@@ -207,20 +246,26 @@ Si nota come in \ref{imgcase3a} il sistema trova correttamente un percorso che s
 Questo problema è precisamente quello esposto in sezione \ref{subsecgenerazioneperc}: non-invarianza dei profili di curvatura rispetto alla traslazione spaziale.
 Nonostante sia stata adottata la tecnica difensiva di prevedere tanti vettori di nodi che simulano la traslazione, può comunque accadere che non esista un vettore di nodi adeguato oppure che il miglior percorso precalcolato appartenga ad un altro vettore.
 Sarebbe più corretto, valutando i percorsi precalcolati, selezionare il migliore per ogni diverso vettore di nodi, ma questo è proibitivo dal punto di vista computazionale.
+Fortunatamente questo problema non causa comportamenti pericolosi poiché ad ogni ciclo il percorso viene ripianificato e questa condizione è piuttosto rara.
 
 \FloatBarrier
 \begin{figure}[h]
 	\centering
-	\begin{subfigure}[b]{0.45\textwidth}
-	     \includegraphics[width=\textwidth]{imgcase3b}
-	     \caption{\label{imgcase3b}}
+	\begin{subfigure}[b]{0.35\textwidth}
+	     \includegraphics[width=\textwidth]{imgcase4a}
+	     \caption{\label{imgcase4a}}
 	\end{subfigure}
-	\begin{subfigure}[b]{0.45\textwidth}
-		\includegraphics[width=\textwidth]{imgcase3a}
-		\caption{\label{imgcase3a}}
+	\begin{subfigure}[b]{0.35\textwidth}
+		\includegraphics[width=\textwidth]{imgcase4b}
+		\caption{\label{imgcase4b}}
 	\end{subfigure}
-	\caption{Errore di pianificazione.\label{imgcase3}}
+	\caption{Problemi di modellabilità con spline cubiche.\label{imgcase4}}
 \end{figure}
+Il problema della sub-ottimalità dei percorsi è particolarmente problematico utilizzando le spline cubiche.
+A causa dei requisiti molto stringenti di continuità, infatti, queste spline forniscono talvolta percorsi sub-ottimi anche in contesti di pianificazione relativamente semplici.
+La figura \ref{imgcase4} mostra due esempi di pianificazioni sub-ottime in condizioni di strada rettilinea.
+Questo problema è abbastanza sistematico e si osserva che quando il sistema parte con un una curvatura iniziale non nulla, è impossibile generare un profilo che porti la curvatura ad essere stabile a zero.
+Questo è un effetto direttamente legato al vincolo di imporre la continuità sulla derivata prima e seconda.
 
 
 
