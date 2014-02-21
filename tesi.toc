@@ -59,5 +59,6 @@
 \contentsline {section}{\numberline {4.1}Selezione dei risultati}{100}{section.4.1}
 \contentsline {section}{\numberline {4.2}Obstacle Avoidance}{101}{section.4.2}
 \contentsline {section}{\numberline {4.3}Confronto tra spline di grado differente}{104}{section.4.3}
-\contentsline {chapter}{Ringraziamenti}{109}{appendix*.102}
-\contentsline {chapter}{Bibliografia}{110}{appendix*.102}
+\contentsline {section}{\numberline {4.4}Risultati della minimizzazione}{109}{section.4.4}
+\contentsline {chapter}{Ringraziamenti}{110}{appendix*.102}
+\contentsline {chapter}{Bibliografia}{111}{appendix*.102}

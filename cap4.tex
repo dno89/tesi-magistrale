@@ -135,9 +135,36 @@ I risultati che verranno presi in considerazione sono:
 	\item Distanza totale percorsa dalla vettura.
 \end{itemize}
 Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità ed il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
-%In particolare viene simulata la percorrenza del tracciato di PROUD
 
 
+
+
+
+
+
+
+\FloatBarrier
+\section{Risultati della minimizzazione}
+
+%Alcune considerazioni possono essere fatte anche sul processo di minimizzazione.
+%Com'è già stato detto nell'introduzione del capitolo, non ha senso valutare questo processo in funzione del numero di iterazioni che richiede per trovare l'ottimo della funzione.
+%Questo parametro può tutt'al più essere utilizzato per valutare 
+%Infatti anche la definizione della funzione è parte integrante dell'algoritmo
+Com'è già stato detto nell'introduzione del capitolo, l'algoritmo di pianificazione non può essere valutato tramite le prestazioni del minimizzatore sulla funzione $\Psi$.
+Nel caso di $\Psi_1$, questo fattore può essere usato per stabilire l'adeguatezza del minimizzatore di Nelder-Mead a questo scopo, ma non fornisce un indice di prestazioni per il pianificatore in se.
+La ragione di questo è che anche la definizione della funzione da minimizzare è parte integrante dell'algoritmo.
+
+Quello che si può fare è però fornire delle valutazioni {\em qualitative} sui risultati complessivi del processo.
+In particolare, prendendo in considerazione la pianificazione del percorso, è possibile giudicare le prestazioni osservando quanto bene il percorso pianificato si adatti ai gate ed agli ostacoli.
+Di seguito verranno presentati e commentati alcuni scenari di pianificazione presi dal simulatore e da test reali.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgcase0}
+	\caption{Curva a velocità moderata. \label{imgcase0}}
+\end{figure}
+In figura \ref{imgcase0} si vede la vettura che affronta una curva a velocità moderata.
+In questo caso, registrato durante un test reale, l'auto si muove a circa $8 m/s$ e utilizza percorsi di classe B.
 
 
 
