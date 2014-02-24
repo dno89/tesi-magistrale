@@ -256,7 +256,14 @@ La figura \ref{imgobdt} mostra questo risultato nel caso d'esempio.
 	\includegraphics[width=0.3\textwidth]{imgmultiobdt}
 	\caption{Risultato della {\em Distance Transformation} nel caso di ostacoli multiplo.\label{imgmultiobdt}}
 \end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\textwidth]{imgrealdt}
+	\caption{{\em Distance Transformation} applicata ad una complessa configurazione di ostacoli, indicati in blu.\label{imgrealtdt}}
+\end{figure}
 L'immagine \ref{imgmultiobdt} presenta invece il risultato nel caso di regioni ostacolo multiple.
+In figura \ref{imgmultiobdt} si vede invece il risultato della DT applicata ad una configurazione complessa di ostacoli, con la convenzione che le regioni scure sono quelle più distanti dagli ostacoli.
+
 
 L'immagine così ottenuta non può essere utilizzata direttamente, ma deve subire un ultima trasformazione.
 Si supponga di avere una funzione $\gamma_\ca{O}$ che descriva l'andamento del potenziale in funzione della distanza dagli ostacoli.
@@ -395,6 +402,24 @@ Quindi il requisito per garantire che l'intero percorso sia privo di collisioni 
 \Delta s^\prime \le \frac{d^{\ca{O}}_{\min}}{1 + r_{\max} \;^V\kappa_{\max} }
 \end{equation}
 \end{center}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.45\textwidth}
+	     \includegraphics[width=\textwidth]{imgcompletepotwpath1}
+	     \caption{\label{imgcompletepotwpath1}}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{imgcompletepotwpath2}
+		\caption{\label{imgcompletepotwpath2}}
+	\end{subfigure}
+	\caption{Esempi di valutazione percorsi con gate e ostacoli.\label{imgcompletepotwpath}}
+%	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
+\end{figure}
+
+La figura \ref{imgcompletepotwpath} mostra due concreti esempi di applicazione della mappa di potenziale.
+Queste immagini, ottenute al simulatore, mostrano una mappa di potenziale con gate e ostacoli.
+Inoltre sono disegnati tutti i percorsi valutati dal pianificatore, colorati in base al valore di $\Psi_1$ con la convenzione che i percorsi verdi sono i migliori ed i rossi quelli peggiori.
 
 Complessivamente l'adozione della mappa di potenziale risulta anche computazionalmente efficiente.
 Riprendendo la sezione \ref{subsec:valutazineperc}, la valutazione delle funzioni $\sigma_G$ e $\sigma_d$ avviene a tempo costante.

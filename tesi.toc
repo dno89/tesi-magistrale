@@ -32,33 +32,34 @@
 \contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare: $\Psi _1$}{49}{subsection.3.1.2}
 \contentsline {subsection}{\numberline {3.1.3}Valutazione di percorso}{50}{subsection.3.1.3}
 \contentsline {subsubsection}{Creazione della mappa}{53}{section*.50}
-\contentsline {subsubsection}{Accumulazione del potenziale}{57}{section*.57}
-\contentsline {subsection}{\numberline {3.1.4}Generazione Percorsi}{59}{subsection.3.1.4}
-\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{66}{subsection.3.1.5}
-\contentsline {subsubsection}{Precalcolo percorsi}{68}{section*.66}
-\contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{75}{section.3.2}
-\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{75}{subsection.3.2.1}
-\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{77}{subsection.3.2.2}
-\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{78}{subsection.3.2.3}
-\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{78}{section*.75}
-\contentsline {subsubsection}{Verifica traiettorie}{84}{section*.81}
-\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{85}{subsection.3.2.4}
-\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{85}{section*.82}
-\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{87}{section*.84}
-\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{88}{section*.85}
-\contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{89}{subsection.3.2.5}
-\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{90}{section.3.3}
-\contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{90}{subsection.3.3.1}
-\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{91}{subsection.3.3.2}
-\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{91}{subsection.3.3.3}
-\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{94}{subsection.3.3.4}
-\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{96}{subsection.3.3.5}
-\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{98}{subsection.3.3.6}
-\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{99}{subsection.3.3.7}
-\contentsline {chapter}{\numberline {4}Risultati}{100}{chapter.4}
-\contentsline {section}{\numberline {4.1}Selezione dei risultati}{100}{section.4.1}
-\contentsline {section}{\numberline {4.2}Obstacle Avoidance}{101}{section.4.2}
-\contentsline {section}{\numberline {4.3}Risultati della minimizzazione}{104}{section.4.3}
-\contentsline {section}{\numberline {4.4}Confronto tra spline di grado differente}{106}{section.4.4}
-\contentsline {chapter}{Ringraziamenti}{114}{appendix*.108}
-\contentsline {chapter}{Bibliografia}{115}{appendix*.108}
+\contentsline {subsubsection}{Accumulazione del potenziale}{57}{section*.58}
+\contentsline {subsection}{\numberline {3.1.4}Generazione Percorsi}{60}{subsection.3.1.4}
+\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{67}{subsection.3.1.5}
+\contentsline {subsubsection}{Precalcolo percorsi}{69}{section*.68}
+\contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{76}{section.3.2}
+\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{76}{subsection.3.2.1}
+\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{78}{subsection.3.2.2}
+\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{79}{subsection.3.2.3}
+\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{79}{section*.77}
+\contentsline {subsubsection}{Verifica traiettorie}{85}{section*.83}
+\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{86}{subsection.3.2.4}
+\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{86}{section*.84}
+\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{88}{section*.86}
+\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{89}{section*.87}
+\contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{90}{subsection.3.2.5}
+\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{91}{section.3.3}
+\contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{91}{subsection.3.3.1}
+\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{92}{subsection.3.3.2}
+\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{92}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{95}{subsection.3.3.4}
+\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{97}{subsection.3.3.5}
+\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{99}{subsection.3.3.6}
+\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{100}{subsection.3.3.7}
+\contentsline {chapter}{\numberline {4}Risultati}{101}{chapter.4}
+\contentsline {section}{\numberline {4.1}Selezione dei risultati}{101}{section.4.1}
+\contentsline {section}{\numberline {4.2}Obstacle Avoidance}{102}{section.4.2}
+\contentsline {section}{\numberline {4.3}Risultati della minimizzazione}{105}{section.4.3}
+\contentsline {section}{\numberline {4.4}Confronto tra spline di grado differente}{110}{section.4.4}
+\contentsline {section}{\numberline {4.5}Tempo d'esecuzione}{117}{section.4.5}
+\contentsline {chapter}{Ringraziamenti}{118}{appendix*.114}
+\contentsline {chapter}{Bibliografia}{119}{appendix*.114}

@@ -168,6 +168,35 @@ La figura \ref{imgcase4} mostra due esempi di pianificazioni sub-ottime in condi
 Questo problema è abbastanza sistematico e si osserva che quando il sistema parte con un una curvatura iniziale non nulla, è impossibile generare un profilo che porti la curvatura ad essere stabile a zero.
 Questo è un effetto direttamente legato al vincolo di imporre la continuità sulla derivata prima e seconda.
 
+Un altra considerazione importante che deve essere fatta riguarda la copertura spaziale dei percorsi valutati: per reagire in modo consistente a tutte le possibili situazioni, il pianificatore deve considerare un ampio spettro di manovre.
+Questo è fondamentale per trovare il percorso realmente ottimo e non incappare in un minimo locale di $\Psi_1$.
+Per riuscire in questo compito il pianificatore sfrutta le traiettorie precalcolate: queste sono costruite in modo da coprire rozzamente tutte le possibili manovre; a questo livello, quindi, il veicolo considera in modo approssimato le possibili alternative.
+Selezionata l'opzione di promettente inizia la fase di ottimizzazione vera e propria che porta il percorso a convergere a quello si spera essere l'ottimo globale della funzione.
+Complessivamente questo approccio basato su due fasi permette di ottenere buone prestazioni di ottimizzazione evitando al contempo di rimanere intrappolato in minimi locali.
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgonlyprecomputed}
+	\caption[Il percorsi precalcolati colorati in base al costo]{Il percorsi precalcolati colorati in base al costo. Si attribuisce il colore verde al percorso migliore, rosso al peggiore ed una tonalità intermedia a tutti gli altri.\label{imgonlyprecomputed}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgonlyoptimization}
+	\caption{I percorsi valutati durante l'ottimizzazione a partire dalla soluzione iniziale. \label{imgonlyoptimization}}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{imgprecomputedandoptimization}
+	\caption{Insieme complessivo dei percorsi valutati. \label{imgprecomputedandoptimization}}
+\end{figure}
+La figura \ref{imgonlyprecomputed} mostra l'insieme di percorsi precalcolati, colorati in funzione del valore di $\Psi_1$; in queste immagini si attribuisce il colore verde al percorso migliore, rosso al peggiore ed una tonalità intermedia a tutti gli altri.
+Si noti come questi percorsi coprano molte possibili alternative per il moto del veicolo, seppur in modo approssimato.
+Durante l'ottimizzazione vengono invece valutati i percorsi mostrati in figura \ref{imgonlyoptimization}.
+Partendo dalla soluzione iniziale (percorso verde in figura \ref{imgonlyprecomputed}), l'algoritmo esplora ancora i dintorni di questa soluzione (percorsi in rosso fuori dai gate), ma converge poi verso il percorso ottimo.
+Si noti infatti che la maggior parte di questi percorsi sono concentrati all'interno dei gate.
+L'insieme di {\em tutti} i percorsi valutati è mostrato in figura \ref{imgprecomputedandoptimization}; si vede che questi coprono tutte le possibili manovre, ma sono concentrati nei dintorni del percorso ottimo.
+
+%La valutazione di tanti possibili percorsi è in contrasto con la focalizzazione per trovare quello ottimo, ma è altrettanto importante 
+
 \FloatBarrier
 \section{Confronto tra spline di grado differente}
 
@@ -268,11 +297,47 @@ Le spline di primo grado garantiscono un buon funzionamento del sistema pianific
 D'altra parte le spline cubiche risultano in un esperienza estremamente dolce e confortevole, ma la loro ``eccessiva continuità'' impedisce al veicolo di proseguire in linea retta.
 L'effetto che si osserva in simulazione è infatti amplificato dal rumore sulla localizzazione e dagli errori di controllo, e risulta in un notevole movimento oscillatorio del veicolo.
 
-Le spline quadratiche invece forniscono percorsi corretti che risultano anche confortevoli per i passeggeri.
+Le spline quadratiche invece risultano buone sotto entrambi i punti di vista.
+Limitare la continuità alla derivata prima fa si che il profilo di curvatura sia sufficientemente modellabile e non soffra di oscillazioni, garantendo allo stesso tempo un esperienza di guida confortevole.
+%forniscono percorsi corretti che risultano anche confortevoli per i passeggeri.
 Per questo motivo sono state selezionate per essere utilizzate sul veicolo durante PROUD.
 
+\FloatBarrier
+\section{Tempo d'esecuzione}
 
+Un aspetto importante che rimane da considerare è l'efficienza computazionale del pianificatore.
+Come indica il requisito architetturale \ref{itmrealtime}, il pianificatore deve garantire di terminare l'esecuzione entro un intervallo temporale di $140ms$.
 
+Dovendosi integrare in un sistema real-time, questo requisito è di importanza fondamentale: a nulla servirebbe un ottimo pianificatore se non fosse in grado di fornire i risultati richiesti entro il tempo utile.
+Per questa ragione anche la progettazione del pianificatore ha sempre preso in considerazione la necessità di ottenere un componente efficiente dal punto di vista computazionale e , sopratutto, real-time.
+
+L'aspetto real-time, in particolare, è stato analizzato durante la definizione di tutti gli aspetti del pianificatore ed è risultato che il sistema ha un comportamento perfettamente predicibile, tranne che per la fase di costruzione di $\ca{Y}_{obs}$ durante la pianificazione di accelerazione.
+Si ricorda infatti che questa fase è piuttosto onerosa dal punto di vista computazionale e la complessità dipende intrinsecamente dal numero di ostacoli dinamici percepiti dal sistema.
+Non solo la sua complessità non è predicibile, ma non è nemmeno possibile fissare un estremo superiore per la durata: l'unico modo per farlo sarebbe fissare un numero massimo di ostacoli dinamici che il sistema può percepire, ma essendo l'ambiente totalmente al di fuori di ogni controllo una tale supposizione non avrebbe senso. %ovviamente non ha senso imporre delle restrizioni sulla percezione dell'ambiente
+
+La presenza di un operazione la cui durata non è predicibile invalida tutti gli sforzi fatti per ottenere un comportamento real-time: non è possibile garantire che l'esecuzione termini sempre entro $140ms$.
+Tuttavia quello che è possibile fare è progettare il sistema in modo che i {\em deadline miss} siano eventi estremamente poco probabili.
+Questo può essere fatto rendendo tutte le operazioni estremamente efficienti, così che la tipica esecuzione richieda molto meno del tempo massimo; in questo modo anche prolungamenti anomali del tempo d'esecuzione, dovuti ad esempio ad un elevato numero di ostacoli dinamici, possono usufruire del tempo residuo dell'intervallo, senza compromettere il sistema real-time.
+Per questa ragione molte delle scelte progettuali sono state fatte in nome dell'efficienza computazionale.
+Va notato però che questa tecnica non sostituisce in alcun modo una vera garanzia di funzionamento real-time, ma nella pratica si è osservato che si ottiene il risultato desiderato.
+In particolare, né durante i test né durante la dimostrazione, sono mai stati osservati {\em deadline miss} da parte del pianificatore.
+
+Per quanto riguarda le prestazioni ottenute, la tabella \ref{tabtime} riassume in valori medi e massimi ottenuti durante i test.
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l||c|c|}
+    \hline
+					&	\bf tempo medio [ms] 	&	\bf tempo massimo [ms] \\\hline
+	Pianificazione di percorso	&	40			&	73\\\hline
+	Pianificazione di accelerazione	&	16		&	43\\\hline
+	Elaborazione totale	&	53					&	107\\\hline
+\end{tabular}
+\caption{Prestazioni computazionali del pianificatore.\label{tabtime}}
+\end{table}
+\FloatBarrier
+questi tempi sono stati ottenuti su un processore \spverb|Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz| con 8 core d'elaborazione.
+
+%Molte scelte progettuali sono state fatte 
 
 
 
