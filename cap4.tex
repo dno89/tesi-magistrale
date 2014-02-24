@@ -25,11 +25,11 @@ Già da questa breve lista si evince che le alternative sono numerose e sopratut
 In letteratura, alcuni algoritmi di pianificazione vengono valutati per le loro prestazioni nella ricerca di una soluzione a complessi scenari di pianificazione usati come test-case.
 Le prestazioni vengono misurate tramite la quantità di nodi espansi durante il processo di ricerca.
 Purtroppo neanche questo approccio è adattabile al presente contesto.
-L'algoritmo sviluppato, infatti, non utilizza una tecnica di ricerca, ma affronta un problema di pianificazione formulato in terminimi di ottimizzazione di una funzione costo. %risolve il problema della piani
+L'algoritmo sviluppato, infatti, non utilizza una tecnica di ricerca, ma affronta un problema di pianificazione formulato in termini di ottimizzazione di una funzione costo. %risolve il problema della piani
 Si potrebbe allora pensare di valutare la strategia di ottimizzazione con il numero di iterazioni richieste per ottenere la soluzione ottima.
 Tuttavia questa metrica non avrebbe senso dato che anche la funzione da ottimizzare è stata definita dall'algoritmo.
 
-La difficoltà, però, non è lagata solamente alla selezione della metrica da utilizzare, ma anche alle limitazioni sull'acquisizione di dati. %all'ottenimento degli stessi dati da utilizzare.
+La difficoltà, però, non è legata solamente alla selezione della metrica da utilizzare, ma anche alle limitazioni sull'acquisizione di dati. %all'ottenimento degli stessi dati da utilizzare.
 Si ricorda infatti che lo scopo della presente tesi è quello di realizzare un pianificatore di moto che si inserisca nell'architettura di BRAiVE, esposta nella sezione \ref{secbraivearch}.
 Questa architettura prevede una separazione tra gli strati logici e funzionali di:
 \begin{itemize}
@@ -98,6 +98,9 @@ Quello che si può fare è però fornire delle valutazioni {\em qualitative} sui
 In particolare, prendendo in considerazione la pianificazione del percorso, è possibile giudicare le prestazioni osservando quanto bene il percorso pianificato si adatti ai gate ed agli ostacoli.
 Di seguito verranno presentati e commentati alcuni scenari di pianificazione presi dal simulatore e da test reali.
 
+Trascurando le prestazioni di {\em obstacle avoidance}, già affrontate in \ref{secobstacleavoidance}, l'attenzione verrà focalizzata sulla corretta pianificazione rispetto ai gate forniti dal medio livello.
+Questo significa verificare che il minimo della funzione $\Psi_1$ coincida in modo consistente con il percorso desiderato per gli scenari considerati.
+
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.7\textwidth]{imgcase0}
@@ -105,9 +108,7 @@ Di seguito verranno presentati e commentati alcuni scenari di pianificazione pre
 \end{figure}
 In figura \ref{imgcase0} si vede la vettura che affronta una curva a velocità moderata.
 In questo caso, registrato durante un test reale, l'auto si muove a circa $8 m/s$ e utilizza percorsi di classe B.
-Tra i percorsi precalcolati difficilmente ne esiste uno che ha {\em esattamente} la stessa curvatura di questo particolare segmento di strada, tuttavia tramite l'ottimizzazione il vettore dei parametri $\eta$ viene scelto in modo che l'auto rimanga costantemente al centro del corridoio di gate.
-Trascurando le prestazioni di {\em obstacle avoidance}, già affrontate in \ref{secobstacleavoidance}, l'attenzione verrà focalizzata sulla corretta pianificazione rispetto ai gate forniti dal medio livello.
-Questo significa che il minimo della funzione $\Psi_1$ coincide in modo consistente con il percorso desiderato per questo scenario.
+Tra i percorsi precalcolati difficilmente ne esiste uno che ha {\em esattamente} la stessa curvatura di questo particolare segmento di strada, tuttavia, tramite l'ottimizzazione, il vettore dei parametri $\eta$ viene scelto in modo che l'auto rimanga costantemente al centro del corridoio di gate.
 
 \FloatBarrier
 \begin{figure}[h]
@@ -142,8 +143,8 @@ L'immagine \ref{imgcase2} è relativa alla percorrenza di una rotonda particolar
 Vi sono anche delle condizioni in cui il sistema trova solamente soluzioni sub-ottime.
 La figura \ref{imgcase3} mostra un esempio di queste situazione.
 Le due immagini sono prese da due frame consecutivi ottenuti col simulatore, utilizzando profili di curvatura con spline cubiche.
-Si nota come in \ref{imgcase3a} il sistema trova correttamente un percorso che sta al centro del corridoio di gate, mentre al passo successivo di pianificazione il percorso generato è chiaramente sub-ottimo.
-Questo problema è precisamente quello esposto in sezione \ref{subsecgenerazioneperc}: non-invarianza dei profili di curvatura rispetto alla traslazione spaziale.
+Si nota come in \ref{imgcase3b} il sistema trova correttamente un percorso che sta al centro del corridoio di gate, mentre al passo successivo di pianificazione il percorso generato è chiaramente sub-ottimo.
+Questo problema è precisamente quello esposto in sezione \ref{subsecgenerazioneperc}: la non-invarianza dei profili di curvatura rispetto alla traslazione spaziale.
 Nonostante sia stata adottata la tecnica difensiva di prevedere tanti vettori di nodi che simulano la traslazione, può comunque accadere che non esista un vettore di nodi adeguato oppure che il miglior percorso precalcolato appartenga ad un altro vettore.
 Sarebbe più corretto, valutando i percorsi precalcolati, selezionare il migliore per ogni diverso vettore di nodi, ma questo è proibitivo dal punto di vista computazionale.
 Fortunatamente questo problema non causa comportamenti pericolosi poiché ad ogni ciclo il percorso viene ripianificato e questa condizione è piuttosto rara.
@@ -183,7 +184,7 @@ Infatti, a parità di punti di controllo, i profili di curvatura generati sono d
 		\includegraphics[width=\textwidth]{imgpathdiff}
 		\caption{\label{imgpathdiff}}
 	\end{subfigure}
-	\caption{Differenze su curvature e percorso al variare di $\beta$.\label{splinediff}}
+	\caption{Differenze su curvatura e percorso al variare di $\beta$.\label{splinediff}}
 \end{figure}
 La figura \ref{splinediff} mostra le differenze nella curvatura (\ref{imgcurvaturediff}) e nel percorso generato (\ref{imgpathdiff}) usando gli stessi punti di controllo, ma cambiando $\beta$.
 Date queste differenze, anche l'insieme di traiettorie precalcolate inizialmente risulta diverso.
@@ -206,7 +207,7 @@ Date queste differenze, anche l'insieme di traiettorie precalcolate inizialmente
 Le figure \ref{imgcache0a1}, \ref{imgcache0a2} e \ref{imgcache0a3} mostrano i percorsi di classe A precalcolati per $\kappa_0 = 0$ rispettivamente con spline di primo, secondo e terzo grado.
 Si osservi che, da una valutazione qualitativa, le spline di secondo grado forniscono la copertura spaziale migliore, distribuendo i percorsi in modo leggermente più uniforme intorno al veicolo.
 Un altra cosa che si nota è che tra i percorsi precalcolati con le spline di terzo grado mancano quelli con curvatura costante pari a $\;^V\kappa_{\max}$.
-Questo è dovuto ai requisiti di continuità della derivata seconda sui nodi: a causa di questi vincoli molto stringenti la spline ha una sorta di ``inerzia'' e questo implica che spesso i punti di controllo vicini alla curvatura massima originano delle curvature invalide perchè la spline ``prosegue'' sforando il limite di curvatura. 
+Questo è dovuto ai requisiti di continuità della derivata seconda sui nodi: a causa di questi vincoli molto stringenti la spline ha una sorta di ``inerzia'' e quindi spesso i punti di controllo vicini alla curvatura massima originano delle curvature invalide perché la spline ``prosegue'' sforando il limite di curvatura. 
 
 A questo punto verranno presentati alcuni confronti tra le prestazioni del sistema con i 3 diversi tipi di curvatura.
 Come anticipato, questi confronti verranno fatti su dati acquisiti con il simulatore, isolando la pianificazione dalle altre componenti del sistema.
@@ -220,7 +221,7 @@ I risultati che verranno presi in considerazione sono:
 Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità ed il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
 
 I risultati di simulazione sono:
-\begin{table}[h]
+\begin{table}[h!]
 \centering
 \begin{tabular}{|l||c|c|c|}
     \hline
@@ -231,6 +232,7 @@ I risultati di simulazione sono:
 \end{tabular}
 \caption{Risultati di simulazione con i diversi tipi di curvatura.\label{tabcurvatures}}
 \end{table}
+
 Osservando solamente questi risultati si conclude che le spline di terzo grado non hanno vantaggi evidenti sulle altre.
 Tra quelle di primo e secondo grado i paragoni sono i seguenti:
 \begin{itemize}
@@ -263,8 +265,8 @@ Infatti, testando le varie curvature  sul veicolo reale, si evincono le seguenti
 
 Le spline di primo grado garantiscono un buon funzionamento del sistema pianificando percorsi ragionevolmente corretti; tuttavia l'assenza di continuità sulla derivata prima provoca, saltuariamente, delle brusche inversioni della derivata della curvatura che risultano in manovre poco confortevoli per i passeggeri.
 
-D'altra parte le spline cubiche risultano in un esperienza estremamente dolce e confortevole per i passeggeri, ma la loro ``eccessiva continuità'' impedisce al veicolo di proseguire in linea retta.
-L'effetto che si osserva in simulazinoe è infatti amplificato dal rumore sulla localizzazione e dagli errori di controllo, e risulta in un notevole movimento oscillatorio del veicolo.
+D'altra parte le spline cubiche risultano in un esperienza estremamente dolce e confortevole, ma la loro ``eccessiva continuità'' impedisce al veicolo di proseguire in linea retta.
+L'effetto che si osserva in simulazione è infatti amplificato dal rumore sulla localizzazione e dagli errori di controllo, e risulta in un notevole movimento oscillatorio del veicolo.
 
 Le spline quadratiche invece forniscono percorsi corretti che risultano anche confortevoli per i passeggeri.
 Per questo motivo sono state selezionate per essere utilizzate sul veicolo durante PROUD.
