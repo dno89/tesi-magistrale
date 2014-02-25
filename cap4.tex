@@ -15,7 +15,6 @@ Già a questo punto le opzioni da considerare sono innumerevoli e tutte equament
 Il pianificatore può essere valutato per l'errore laterale rispetto alla traccia di riferimento: questo stima quanto bene il sistema riesca a navigare le infrastrutture (strade) pensate per guidatori umani.
 Un'altra metrica è la distanza totale percorsa: un pianificatore che trova percorsi più brevi, nel rispetto delle leggi stradali, permette di avere, potenzialmente, meno consumi e minore usura del veicolo.
 Tuttavia, trovare la traiettoria più breve significa tipicamente allontanarsi dal centro della corsia.
-%Si possono però valutare le prestazioni anche in funzione della distanza che il pianificore riesce a mantenere dagli ostacoli
 Anche il tempo di percorrenza influisce sulla qualità del pianificatore: un potenziale utente del veicolo autonomo ha tutto l'interesse a giungere a destinazione rapidamente.
 Guidare velocemente significa però maggiori consumi.
 Potrebbe anche essere che l'utente preferisca un viaggio comodo ad uno veloce: le traiettorie dovrebbero avere accelerazioni longitudinali e laterali il più dolci possibile.
@@ -27,7 +26,7 @@ Le prestazioni vengono misurate tramite la quantità di nodi espansi durante il 
 Purtroppo neanche questo approccio è adattabile al presente contesto.
 L'algoritmo sviluppato, infatti, non utilizza una tecnica di ricerca, ma affronta un problema di pianificazione formulato in termini di ottimizzazione di una funzione costo. %risolve il problema della piani
 Si potrebbe allora pensare di valutare la strategia di ottimizzazione con il numero di iterazioni richieste per ottenere la soluzione ottima.
-Tuttavia questa metrica non avrebbe senso dato che anche la funzione da ottimizzare è stata definita dall'algoritmo.
+Tuttavia questa metrica non darebbe un giudizio sul pianificatore dato che anche la funzione da ottimizzare è stata definita dall'algoritmo stesso.
 
 La difficoltà, però, non è legata solamente alla selezione della metrica da utilizzare, ma anche alle limitazioni sull'acquisizione di dati. %all'ottenimento degli stessi dati da utilizzare.
 Si ricorda infatti che lo scopo della presente tesi è quello di realizzare un pianificatore di moto che si inserisca nell'architettura di BRAiVE, esposta nella sezione \ref{secbraivearch}.
@@ -55,7 +54,7 @@ Per il resto verranno presentati alcuni risultati {\em qualitativi} discutendo i
 \label{secobstacleavoidance}
 
 La capacità di evitare le collisioni con ostacoli statici è un requisito funzionale espressamente richiesto (punto \ref{itmavoidance}).
-Con {\em obstacle avoidance} ci si riferisce nello specifico alla capacità di evitare gli ostacoli ``schivandoli'', ovvero pianificando un percorso che eviti esplicitamente la loro posizione, in contrasto con quello che viene fatto per gli ostacoli dinamici che vengono elusi modulando la velocità.
+Con {\em obstacle avoidance} ci si riferisce nello specifico alla capacità di evitare gli ostacoli ``schivandoli'', ovvero pianificando un percorso che eviti esplicitamente la loro posizione, in contrasto a quello che viene fatto per gli ostacoli dinamici che vengono elusi modulando la velocità.
 
 \begin{figure}[h]
 	\centering
@@ -170,9 +169,9 @@ Questo è un effetto direttamente legato al vincolo di imporre la continuità su
 
 Un altra considerazione importante che deve essere fatta riguarda la copertura spaziale dei percorsi valutati: per reagire in modo consistente a tutte le possibili situazioni, il pianificatore deve considerare un ampio spettro di manovre.
 Questo è fondamentale per trovare il percorso realmente ottimo e non incappare in un minimo locale di $\Psi_1$.
-Per riuscire in questo compito il pianificatore sfrutta le traiettorie precalcolate: queste sono costruite in modo da coprire rozzamente tutte le possibili manovre; a questo livello, quindi, il veicolo considera in modo approssimato le possibili alternative.
-Selezionata l'opzione di promettente inizia la fase di ottimizzazione vera e propria che porta il percorso a convergere a quello si spera essere l'ottimo globale della funzione.
-Complessivamente questo approccio basato su due fasi permette di ottenere buone prestazioni di ottimizzazione evitando al contempo di rimanere intrappolato in minimi locali.
+Per riuscire in questo compito il pianificatore sfrutta le traiettorie precalcolate: queste sono costruite in modo da coprire rozzamente tutte le possibili manovre; a questo livello, quindi, il veicolo considera in modo approssimato tutte le possibili alternative.
+Selezionata l'opzione più promettente inizia la fase di ottimizzazione vera e propria che porta il percorso a convergere a quello si spera essere l'ottimo globale della funzione.
+Complessivamente questo approccio basato su due fasi permette di ottenere buone prestazioni di ottimizzazione evitando al contempo di rimanere intrappolati in minimi locali.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.7\textwidth]{imgonlyprecomputed}
@@ -265,9 +264,9 @@ I risultati di simulazione sono:
 Osservando solamente questi risultati si conclude che le spline di terzo grado non hanno vantaggi evidenti sulle altre.
 Tra quelle di primo e secondo grado i paragoni sono i seguenti:
 \begin{itemize}
-	\item le spline di secondo grado hanno un errore laterale medio lo 0.09\% inferiore rispetto a quelle di primo grado.
-	\item le spline di primo grado hanno una curvatura assoluta media lo 0.05\% inferiore a quelle di secondo grado.
-	\item con le spline di primo grado il veicolo fa un percorso più corto dello $10^{-4}$\% rispetto a quello ottenuto con il secondo grado.
+	\item le spline di secondo grado hanno un errore laterale medio il 9\% inferiore rispetto a quelle di primo grado.
+	\item le spline di primo grado hanno una curvatura assoluta media il 5\% inferiore a quelle di secondo grado.
+	\item con le spline di primo grado il veicolo fa un percorso più corto dello 0.01\% rispetto a quello ottenuto con il secondo grado.
 \end{itemize}
 \begin{figure}[h]
 	\centering
@@ -292,10 +291,10 @@ Si osserva che per le spline di secondo grado non solo l'errore medio è più ba
 Complessivamente le spline di secondo grado sono quelle che garantiscono le prestazioni migliori in simulazione, ma anche la pratica da ragione a questo risultato.
 Infatti, testando le varie curvature  sul veicolo reale, si evincono le seguenti osservazioni.
 
-Le spline di primo grado garantiscono un buon funzionamento del sistema pianificando percorsi ragionevolmente corretti; tuttavia l'assenza di continuità sulla derivata prima provoca, saltuariamente, delle brusche inversioni della derivata della curvatura che risultano in manovre poco confortevoli per i passeggeri.
+Le spline di primo grado garantiscono un buon funzionamento del sistema pianificando percorsi ragionevolmente corretti; tuttavia l'assenza di continuità sulla derivata prima provoca, saltuariamente, delle brusche inversioni di questa derivata che risultano in manovre brusche, poco confortevoli per i passeggeri.
 
-D'altra parte le spline cubiche risultano in un esperienza estremamente dolce e confortevole, ma la loro ``eccessiva continuità'' impedisce al veicolo di proseguire in linea retta.
-L'effetto che si osserva in simulazione è infatti amplificato dal rumore sulla localizzazione e dagli errori di controllo, e risulta in un notevole movimento oscillatorio del veicolo.
+D'altra parte le spline cubiche risultano in un'esperienza estremamente dolce e confortevole, ma la loro ``eccessiva continuità'' impedisce al veicolo di proseguire in linea retta.
+L'effetto che si osserva in simulazione è infatti amplificato dal rumore sulla localizzazione e dagli errori di controllo e risulta in un notevole movimento oscillatorio del veicolo.
 
 Le spline quadratiche invece risultano buone sotto entrambi i punti di vista.
 Limitare la continuità alla derivata prima fa si che il profilo di curvatura sia sufficientemente modellabile e non soffra di oscillazioni, garantendo allo stesso tempo un esperienza di guida confortevole.
@@ -350,7 +349,7 @@ Il pianificatore si è dimostrato all'altezza, permettendo la navigazione lungo 
 Incroci, precedenze, attraversamenti pedonali, semafori e rotonde sono stati gestiti correttamente sia grazie alla percezione, sia all'adeguata interazione tra pianificazione di manovra e di moto.
 \begin{figure}
 	\centering
-	\includegraphics[width=\textwidth]{imgproud3}
+	\includegraphics[scale=0.5]{imgproud3}
 	\caption{Fase finale del tracciato eseguita senza operatore al posto di guida (il passeggero dispone comunque del controllo del freno per ragioni di sicurezza).\label{imgproud3}}
 \end{figure}
 La tabella \ref{tabproudres} riassume alcuni indici di prestazione:
@@ -370,7 +369,7 @@ Questo è principalmente dovuto al fatto che questi risultati dipendono dal funz
 Una nota è però necessaria anche sull'{\em affidabilità} dei risultati stessi.
 Questi dati sono ottenuti tramite la localizzazione globale del veicolo che fa uso, principalmente, dell'informazione del GPS.
 Durante PROUD tuttavia il GPS è rimasto in {\em outage}\footnote{Il GPS è considerato in {\em outage} quando la correzione differenziale non è disponibile o quando non ci sono satelliti raggiungibili.} per il 20.7\% del tempo.
-Durante questo lasso temporale la localizzazione globale degrada progressivamente.
+In questo lasso temporale la localizzazione globale degrada progressivamente.
 Mentre l'auto è ancora in grado di navigare grazie alle capacità percettive dell'ambiente, le informazioni utilizzate per fornire i risultati sono affette da un rumore crescente, che può dare luogo ad inconsistenze sempre maggiori.
 Nel calcolo dei risultati il rumore è stato, per quanto possibile, filtrato scartando i campioni evidentemente fuori dai range attendibili.
 

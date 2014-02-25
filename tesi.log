@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  25 FEB 2014 13:30
+This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  25 FEB 2014 15:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1788,7 +1788,7 @@ Capitolo 4.
 File: img/imgavoidance1.png Graphic file (type png)
 
 <use img/imgavoidance1.png>
-Package pdftex.def Info: img/imgavoidance1.png used on input line 62.
+Package pdftex.def Info: img/imgavoidance1.png used on input line 61.
 (pdftex.def)             Requested size: 102.98468pt x 249.17247pt.
 
 
@@ -1798,7 +1798,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 File: img/imgavoidance2.png Graphic file (type png)
 
 <use img/imgavoidance2.png>
-Package pdftex.def Info: img/imgavoidance2.png used on input line 67.
+Package pdftex.def Info: img/imgavoidance2.png used on input line 66.
 (pdftex.def)             Requested size: 205.96938pt x 85.66127pt.
 
 
@@ -1808,7 +1808,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 File: img/imgavoidance3.png Graphic file (type png)
 
 <use img/imgavoidance3.png>
-Package pdftex.def Info: img/imgavoidance3.png used on input line 72.
+Package pdftex.def Info: img/imgavoidance3.png used on input line 71.
 (pdftex.def)             Requested size: 102.98468pt x 281.60153pt.
 
 
@@ -1819,19 +1819,19 @@ opy)>] [104 <./img/imgavoidance3.png (PNG copy)>]
 <img/imgcase0.png, id=1571, 467.7475pt x 344.28625pt>
 File: img/imgcase0.png Graphic file (type png)
  <use img/imgcase0.png>
-Package pdftex.def Info: img/imgcase0.png used on input line 106.
+Package pdftex.def Info: img/imgcase0.png used on input line 105.
 (pdftex.def)             Requested size: 288.35587pt x 212.25224pt.
 
 <img/imgcase1.png, id=1573, 338.26375pt x 393.47pt>
 File: img/imgcase1.png Graphic file (type png)
  <use img/imgcase1.png>
-Package pdftex.def Info: img/imgcase1.png used on input line 117.
+Package pdftex.def Info: img/imgcase1.png used on input line 116.
 (pdftex.def)             Requested size: 144.18108pt x 167.71785pt.
 
 <img/imgcase2.png, id=1574, 350.30875pt x 177.66376pt>
 File: img/imgcase2.png Graphic file (type png)
  <use img/imgcase2.png>
-Package pdftex.def Info: img/imgcase2.png used on input line 121.
+Package pdftex.def Info: img/imgcase2.png used on input line 120.
 (pdftex.def)             Requested size: 247.16577pt x 125.35597pt.
 
 
@@ -1843,25 +1843,25 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 <img/imgcase3b.png, id=1582, 351.3125pt x 190.7125pt>
 File: img/imgcase3b.png Graphic file (type png)
  <use img/imgcase3b.png>
-Package pdftex.def Info: img/imgcase3b.png used on input line 134.
+Package pdftex.def Info: img/imgcase3b.png used on input line 133.
 (pdftex.def)             Requested size: 185.37119pt x 100.6319pt.
 
 <img/imgcase3a.png, id=1583, 351.3125pt x 190.7125pt>
 File: img/imgcase3a.png Graphic file (type png)
  <use img/imgcase3a.png>
-Package pdftex.def Info: img/imgcase3a.png used on input line 138.
+Package pdftex.def Info: img/imgcase3a.png used on input line 137.
 (pdftex.def)             Requested size: 185.37119pt x 100.6319pt.
 
 <img/imgcase4a.png, id=1587, 213.79875pt x 381.425pt>
 File: img/imgcase4a.png Graphic file (type png)
  <use img/imgcase4a.png>
-Package pdftex.def Info: img/imgcase4a.png used on input line 156.
+Package pdftex.def Info: img/imgcase4a.png used on input line 155.
 (pdftex.def)             Requested size: 144.18108pt x 257.22377pt.
 
 <img/imgcase4b.png, id=1588, 210.7875pt x 381.425pt>
 File: img/imgcase4b.png Graphic file (type png)
  <use img/imgcase4b.png>
-Package pdftex.def Info: img/imgcase4b.png used on input line 160.
+Package pdftex.def Info: img/imgcase4b.png used on input line 159.
 (pdftex.def)             Requested size: 144.18108pt x 260.90205pt.
 
 
@@ -1873,14 +1873,14 @@ case3b.png (PNG copy)> <./img/imgcase3a.png (PNG copy)>]
 File: img/imgonlyprecomputed.png Graphic file (type png)
 
 <use img/imgonlyprecomputed.png>
-Package pdftex.def Info: img/imgonlyprecomputed.png used on input line 178.
+Package pdftex.def Info: img/imgonlyprecomputed.png used on input line 177.
 (pdftex.def)             Requested size: 288.35587pt x 221.09354pt.
 
 <img/imgonlyoptimization.png, id=1595, 302.12875pt x 240.9pt>
 File: img/imgonlyoptimization.png Graphic file (type png)
 
 <use img/imgonlyoptimization.png>
-Package pdftex.def Info: img/imgonlyoptimization.png used on input line 183.
+Package pdftex.def Info: img/imgonlyoptimization.png used on input line 182.
 (pdftex.def)             Requested size: 288.35587pt x 229.91968pt.
 
 <img/imgprecomputedandoptimization.png, id=1596, 301.125pt x 230.8625pt>
@@ -1888,7 +1888,7 @@ File: img/imgprecomputedandoptimization.png Graphic file (type png)
 
 <use img/imgprecomputedandoptimization.png>
 Package pdftex.def Info: img/imgprecomputedandoptimization.png used on input li
-ne 188.
+ne 187.
 (pdftex.def)             Requested size: 288.35587pt x 221.09354pt.
 
 
@@ -1907,35 +1907,35 @@ yprecomputed.png (PNG copy)> <./img/imgonlyoptimization.png (PNG copy)>]
 File: img/imgcurvaturediff.png Graphic file (type png)
 
 <use img/imgcurvaturediff.png>
-Package pdftex.def Info: img/imgcurvaturediff.png used on input line 209.
+Package pdftex.def Info: img/imgcurvaturediff.png used on input line 208.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
 
 <img/imgpathdiff.png, id=1617, 1927.2pt x 973.6375pt>
 File: img/imgpathdiff.png Graphic file (type png)
 
 <use img/imgpathdiff.png>
-Package pdftex.def Info: img/imgpathdiff.png used on input line 213.
+Package pdftex.def Info: img/imgpathdiff.png used on input line 212.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
 
 <img/imgcache0a1.png, id=1621, 628.3475pt x 973.6375pt>
 File: img/imgcache0a1.png Graphic file (type png)
 
 <use img/imgcache0a1.png>
-Package pdftex.def Info: img/imgcache0a1.png used on input line 222.
+Package pdftex.def Info: img/imgcache0a1.png used on input line 221.
 (pdftex.def)             Requested size: 288.35587pt x 446.80902pt.
 
 <img/imgcache0a2.png, id=1622, 648.4225pt x 973.6375pt>
 File: img/imgcache0a2.png Graphic file (type png)
 
 <use img/imgcache0a2.png>
-Package pdftex.def Info: img/imgcache0a2.png used on input line 227.
+Package pdftex.def Info: img/imgcache0a2.png used on input line 226.
 (pdftex.def)             Requested size: 288.35587pt x 432.97762pt.
 
 <img/imgcache0a3.png, id=1623, 525.965pt x 973.6375pt>
 File: img/imgcache0a3.png Graphic file (type png)
 
 <use img/imgcache0a3.png>
-Package pdftex.def Info: img/imgcache0a3.png used on input line 232.
+Package pdftex.def Info: img/imgcache0a3.png used on input line 231.
 (pdftex.def)             Requested size: 288.35587pt x 533.80864pt.
 
 
@@ -1952,7 +1952,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
  <./img/imgcurvaturediff.png (PNG copy)> <./img/imgpathdiff.png (PNG copy)>] [1
 11 <./img/imgcache0a1.png (PNG copy)>] [112 <./img/imgcache0a2.png (PNG copy)>]
  [113 <./img/imgcache0a3.png (PNG copy)>]
-Overfull \hbox (3.3678pt too wide) in paragraph at lines 255--262
+Overfull \hbox (3.3678pt too wide) in paragraph at lines 254--261
  [][] 
  []
 
@@ -1960,25 +1960,25 @@ Overfull \hbox (3.3678pt too wide) in paragraph at lines 255--262
 File: img/imgterrhisto1.png Graphic file (type png)
 
 <use img/imgterrhisto1.png>
-Package pdftex.def Info: img/imgterrhisto1.png used on input line 275.
+Package pdftex.def Info: img/imgterrhisto1.png used on input line 274.
 (pdftex.def)             Requested size: 370.74237pt x 187.29579pt.
 
 <img/imgterrhisto2.png, id=1646, 1927.2pt x 973.6375pt>
 File: img/imgterrhisto2.png Graphic file (type png)
 
 <use img/imgterrhisto2.png>
-Package pdftex.def Info: img/imgterrhisto2.png used on input line 279.
+Package pdftex.def Info: img/imgterrhisto2.png used on input line 278.
 (pdftex.def)             Requested size: 370.74237pt x 187.29579pt.
 
 <img/imgterrhisto3.png, id=1647, 1927.2pt x 973.6375pt>
 File: img/imgterrhisto3.png Graphic file (type png)
 
 <use img/imgterrhisto3.png>
-Package pdftex.def Info: img/imgterrhisto3.png used on input line 283.
+Package pdftex.def Info: img/imgterrhisto3.png used on input line 282.
 (pdftex.def)             Requested size: 370.74237pt x 187.29579pt.
 
 
-LaTeX Warning: Float too large for page by 51.49994pt on input line 287.
+LaTeX Warning: Float too large for page by 51.49994pt on input line 286.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
@@ -1987,7 +1987,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 ] [115] [116 <./img/imgterrhisto1.png> <./img/imgterrhisto2.png (PNG copy)> <./
 img/imgterrhisto3.png (PNG copy)>]
-Overfull \hbox (26.69899pt too wide) in paragraph at lines 338--340
+Overfull \hbox (26.69899pt too wide) in paragraph at lines 337--339
 []\OT1/ptm/m/n/10 questi tem-pi so-no sta-ti ot-te-nu-ti su un pro-ces-so-re []
 \OT1/pcr/m/n/10 Intel(R)[] Core(TM)[] i7-3770[] CPU[] @[] 3.40GHz
  []
@@ -1995,26 +1995,29 @@ Overfull \hbox (26.69899pt too wide) in paragraph at lines 338--340
 <img/imgproud3.jpg, id=1665, 481.8pt x 361.35pt>
 File: img/imgproud3.jpg Graphic file (type jpg)
  <use img/imgproud3.jpg>
-Package pdftex.def Info: img/imgproud3.jpg used on input line 353.
-(pdftex.def)             Requested size: 411.93877pt x 308.96298pt.
+Package pdftex.def Info: img/imgproud3.jpg used on input line 352.
+(pdftex.def)             Requested size: 240.8994pt x 180.67456pt.
 
 [117
 
-] [118 <./img/imgproud3.jpg>]
-<img/imgproud1.jpg, id=1677, 1686.3pt x 951.555pt>
-File: img/imgproud1.jpg Graphic file (type jpg)
- <use img/imgproud1.jpg>
-Package pdftex.def Info: img/imgproud1.jpg used on input line 392.
-(pdftex.def)             Requested size: 370.74237pt x 209.19754pt.
+]
 
-<img/imgproud2.jpg, id=1678, 4625.28pt x 3468.96pt>
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[118 <./img/imgproud3.jpg>] <img/imgproud1.jpg, id=1678, 1686.3pt x 951.555pt>
+File: img/imgproud1.jpg Graphic file (type jpg)
+
+<use img/imgproud1.jpg>
+Package pdftex.def Info: img/imgproud1.jpg used on input line 391.
+(pdftex.def)             Requested size: 370.74237pt x 209.19754pt.
+ <img/imgproud2.jpg, id=1679, 4625.28pt x 3468.96pt>
 File: img/imgproud2.jpg Graphic file (type jpg)
- <use img/imgproud2.jpg>
-Package pdftex.def Info: img/imgproud2.jpg used on input line 397.
+
+<use img/imgproud2.jpg>
+Package pdftex.def Info: img/imgproud2.jpg used on input line 396.
 (pdftex.def)             Requested size: 370.74237pt x 278.05179pt.
-)
-(./RINGRAZIAMENTI.tex [119] [120 <./img/imgproud1.jpg> <./img/imgproud2.jpg>])
-[121
+) (./RINGRAZIAMENTI.tex [119] [120 <./img/imgproud1.jpg> <./img/imgproud2.jpg>]
+) [121
 
 ] (./tesi.bbl [122
 
@@ -2050,7 +2053,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/zapfchan/uzcmi8a.pfb>
-Output written on tesi.pdf (132 pages, 29017355 bytes).
+Output written on tesi.pdf (132 pages, 29017301 bytes).
 PDF statistics:
  1859 PDF objects out of 2073 (max. 8388607)
  1543 compressed objects within 16 object streams
