@@ -61,5 +61,6 @@
 \contentsline {section}{\numberline {4.3}Risultati della minimizzazione}{105}{section.4.3}
 \contentsline {section}{\numberline {4.4}Confronto tra spline di grado differente}{110}{section.4.4}
 \contentsline {section}{\numberline {4.5}Tempo d'esecuzione}{117}{section.4.5}
-\contentsline {chapter}{Ringraziamenti}{118}{appendix*.114}
-\contentsline {chapter}{Bibliografia}{119}{appendix*.114}
+\contentsline {section}{\numberline {4.6}PROUD}{117}{section.4.6}
+\contentsline {chapter}{Ringraziamenti}{120}{appendix*.117}
+\contentsline {chapter}{Bibliografia}{121}{appendix*.117}
