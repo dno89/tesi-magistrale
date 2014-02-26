@@ -26,7 +26,27 @@ Ritornando sull'esempio del sorpasso, il pianificatore di medio livello, una vol
 Attribuita una priorità maggiore al sorpasso, questo verrà effettuato solo nel caso in cui il pianificatore di moto restituisca una pianificazione valida; in caso contrario verrà selezionata l'altra opzione, ovvero la navigazione lungo la corsia.
 Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente fruibile.
 
+Un altra importante riflessione deve essere fatta sulla scelta di ripianificare ad ogni ciclo.
+Sostanzialmente il pianificatore implementato è {\em stateless}: non rimane nulla dell'elaborazione effettuata tra un ciclo e quello successivo.
+L'unica dipendenza che si ha è quella dalla velocità, accelerazione e curvatura iniziali del veicolo, ma è lecito chiedersi: la pianificazione non dovrebbe proseguire dai risultati ottenuti al passo precedente?
+Ci si pone quindi il problema del bilanciamento tra {\em replanning} e {\em commitment}, ovvero in che misura aderire a quanto è stato scelto precedentemente e quanto vada invece pianificato di nuovo.
+Chiaramente l'approccio adottato è pesantemente sbilanciato verso la ripianificazione, ma questa non è necessariamente la scelta ottima.
+Questo infatti comporta che, istante per istante, il sistema scelga quello che è attualmente l'opzione migliore; questo non ha nulla a che vedere con il comportamento dei piloti umani che, una volta individuata una buona traiettoria, la mantengono anche a fronte di nuove alternative leggermente migliori.
+La scelta di seguire la traiettoria pianificata in precedenza risulterebbe in un comportamento di guida più naturale ed eviterebbe di avere continui aggiustamenti della traiettoria che possono anche portare ad un esperienza poco confortevole.
 
+Bisogna però fare anche un altra osservazione importante: l'ambiente in cui opera il veicolo è fortemente dinamico, sia per la presenza di ostacoli in movimento, sia per l'imperfezione degli algoritmi di percezione.
+Da questo sorgono nuove domande: {\em che cosa} è realmente possibile riutilizzare della pianificazione precedente, se potenzialmente l'ambiene cambia in modo radicale tra un ciclo e l'altro?
+Quanto deve essere più conveniente, una nuova traiettoria per essere preferita a quella già pianificata?
+Purtroppo queste domande non hanno una risposta semplice, ma la loro investigazione può essere un promettente sviluppo futuro per questo lavoro.
+Tuttavia la questione non si esaurisce qui, rimane ancora una considerazione da fare a questo proposito.
+Per capire la scelta di ripianificare ad ogni ciclo bsiogna considerare anche come si comporta il livello di controllo.
+Nella sezione \ref{secbraivearch}, è stato specificato che il {\em layer} di attuazinoe utilizza la tecnica dell'MPC, {\em Model Predictive Control}.
+Questo paradigma si basa sulla predizione del comportamento futuro del sistema e l'azione che ne deriva è sostanzialmente {\em feed-forward}: il controllore non esegue {\em path tracking}, ma si affida al fatto che la predizione del modello sia corretta.
+Ovviamente le imprecisioni del modello e la presenza di disturbi non modellabili, o non predicibili, fanno sì che il comportamento ottenuto non sia mai precisamente identico a quello desiderato.
+Da qui si originano due problemi: da una parte questi continui errori potrebbero portare lo stato del sistema a divergere, dall'altra il pianificatore non può assumere che il sistema si sia mosso {\em esattamente} com'è stato pianificato.
+A questo punto è evidente che aderire alla traiettoria precedente, avendo il veicolo che si trova in uno stato diverso da quello previsto, è ancora più difficile.%la scelta di aderire alla traiettoria precedentemente pianificata è ancora più difficoltosa perchè il veicolo si trova anche in uno stato iniziale che non era previsto.
+Non solo, ma la totale ripianificazione fornisce anche il {\em feed-back} mancante al livello di controllo.
+Da tutte queste osservazioni emerge che la scelta di ripianificare ad ogni passo, seppur sub-ottima da certi punti di vista, è decisamente giustificata.
 
 
 
