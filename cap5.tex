@@ -13,6 +13,23 @@ In questo caso sarebbe possibile eseguire $n$ DT, una per ogni categoria, e tras
 Per esempio è ragionevole che le biciclette in strada abbiano una {\em clearance} maggiore di quella utilizzata per i veicoli parcheggiati.
 Allo stesso modo, potendo distinguere i veicoli all'interno della corsia, questi possono essere esclusi dalla mappa di potenziale e trattati sempre come ostacoli dinamici nel caso in cui la manovra del sorpasso sia inibita.
 
+Va però notato che la mappa di potenziale non potrà mai avere altro utilizzo se non quello di portare a trovare il percorso più {\em conveniente} rispetto all'ambiente che viene percepito.
+Questo risulta in un comportamento molto {\em reattivo}, nel senso che inibisce qualsiasi ragionamento di livello superiore: una volta fissata la mappa è fissato anche lo scopo della pianificazione di percorso.
+Ad esempio, non è possibile utilizzare la mappa di potenziale per verificare se una manovra di sorpasso risulta conveniente o meno: questo ragionamento di alto livello deve essere fatto durante la pianificazione di manovra.
+L'utilizzo di questa tecnica presuppone quindi che il livello superiore di pianificazione di faccia carico anche di questo onere: la considerazione dei possibili comportamenti alternativi.
+Fortunatamente, nel {\em layer} di pianificazione di BRAiVE è previsto un pianificatore di manovra il cui scopo è precisamente questo.
+
+Spostando però i ragionamenti sulle alternative d'azione ad un livello superiore diventa difficile, per questi pianificatori di medio, livello stabilire {\em se} queste manovre alternative sono fisicamente fattibili.
+Anche in questo caso la flessibilità dell'approccio adottato corre in soccorso.
+Un futura possibilità è infatti quella di generalizzare la pianificazione multimappa, correntemente utilizzata per l'evasione d'emergenza, ed impiegarla per valutare diverse opzioni di guida.
+Ritornando sull'esempio del sorpasso, il pianificatore di medio livello, una volta verificato che sorpassare il veicolo di fronte sia un'azione conveniente, potrebbe fornire due mappe diverse al pianificatore di moto, una delle quali dispone i gate in modo da eseguire questa manovra.
+Attribuita una priorità maggiore al sorpasso, questo verrà effettuato solo nel caso in cui il pianificatore di moto restituisca una pianificazione valida; in caso contrario verrà selezionata l'altra opzione, ovvero la navigazione lungo la corsia.
+Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente fruibile.
+
+
+
+
+
 
 
 
