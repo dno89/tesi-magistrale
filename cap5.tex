@@ -1,0 +1,64 @@
+\chapter{Conclusioni e sviluppi futuri}
+\label{cap5}
+
+Per concludere verranno fatte alcune riflessioni sul lavoro che è stato svolto.
+In particolare saranno analizzati quelli che sono i vantaggi e gli aspetti negativi del pianificatore sviluppato, evidenziando anche alcune proposte per eventuali sviluppi futuri.
+
+Per cominciare si prendano in considerazione gli effetti dell'utilizzo della mappa di potenziale.
+Questo strumento condensa tutte le informazioni della percezione in un'immagine a toni di grigio: in questo modo viene effettivamente eliminata qualsiasi dipendenza dal particolare sensore o algoritmo di percezione utilizzato.
+Così facendo si ottiene un totale disaccoppiamento della pianificazione di moto dal {\em layer} di percezione: le modalità con cui questi ostacoli vengono percepiti sono del tutto irrilevanti e gli algoritmi percettivi possono essere totalmente stravolti senza dover modificare alcunché a livello di pianificazione.
+Ovviamente per ottenere davvero il totale disaccoppiamento è necessario disporre di un componente intermedio che raccolta tutti i dati dalla percezione, ma questo è esplicitamente presente nell'archiettura software di BRAiVE: il WPS.
+La mappa di potenziale è sufficientemente flessibile da poter essere usata anche in previsione di aumentare la semantica associata agli ostacoli; si ipotizzi, ad esempio, di disporre di classificatore che divida gli ostacoli percepiti in diverse categoria, ognuna delle quali richiede differenti attenzioni.
+In questo caso sarebbe possibile eseguire $n$ DT, una per ogni categoria, e trasformare ogni mappa con una LUT che rispecchi le caratteristiche di quella categoria di ostacoli.
+Per esempio è ragionevole che le biciclette in strada abbiano una {\em clearance} maggiore di quella utilizzata per i veicoli parcheggiati.
+Allo stesso modo, potendo distinguere i veicoli all'interno della corsia, questi possono essere esclusi dalla mappa di potenziale e trattati sempre come ostacoli dinamici nel caso in cui la manovra del sorpasso sia inibita.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

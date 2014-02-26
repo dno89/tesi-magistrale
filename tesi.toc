@@ -62,5 +62,6 @@
 \contentsline {section}{\numberline {4.4}Confronto tra spline di grado differente}{110}{section.4.4}
 \contentsline {section}{\numberline {4.5}Tempo d'esecuzione}{117}{section.4.5}
 \contentsline {section}{\numberline {4.6}PROUD}{117}{section.4.6}
-\contentsline {chapter}{Ringraziamenti}{121}{appendix*.119}
-\contentsline {chapter}{Bibliografia}{122}{appendix*.119}
+\contentsline {chapter}{\numberline {5}Conclusioni}{121}{chapter.5}
+\contentsline {chapter}{Ringraziamenti}{122}{appendix*.119}
+\contentsline {chapter}{Bibliografia}{123}{appendix*.119}
