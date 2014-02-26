@@ -9,13 +9,14 @@ In particolare saranno analizzati quelli che sono i vantaggi e gli aspetti negat
 Per cominciare si prendano in considerazione gli effetti dell'utilizzo della mappa di potenziale.
 Questo strumento condensa tutte le informazioni della percezione in un'immagine a toni di grigio: in questo modo viene effettivamente eliminata qualsiasi dipendenza dal particolare sensore o algoritmo di percezione utilizzato.
 Così facendo si ottiene un totale disaccoppiamento della pianificazione di moto dal {\em layer} di percezione: le modalità con cui questi ostacoli vengono percepiti sono del tutto irrilevanti e gli algoritmi percettivi possono essere totalmente stravolti senza dover modificare alcunché a livello di pianificazione.
-Ovviamente per ottenere davvero il totale disaccoppiamento è necessario disporre di un componente intermedio che raccolta tutti i dati dalla percezione, ma questo è esplicitamente presente nell'archiettura software di BRAiVE: il WPS.
-La mappa di potenziale è sufficientemente flessibile da poter essere usata anche in previsione di aumentare la semantica associata agli ostacoli; si ipotizzi, ad esempio, di disporre di classificatore che divida gli ostacoli percepiti in diverse categoria, ognuna delle quali richiede differenti attenzioni.
+Ovviamente, per ottenere davvero il totale disaccoppiamento, è necessario disporre di un componente intermedio che raccolta tutti i dati dalla percezione, ma questo è esplicitamente presente nell'archiettura software di BRAiVE: il WPS.
+
+La mappa di potenziale è sufficientemente flessibile da poter essere usata anche in previsione di aumentare la semantica associata agli ostacoli; si ipotizzi, ad esempio, di disporre di un classificatore che divida gli ostacoli percepiti in diverse categorie, ognuna delle quali richiede differenti attenzioni.
 In questo caso sarebbe possibile eseguire $n$ DT, una per ogni categoria, e trasformare ogni mappa con una LUT che rispecchi le caratteristiche di quella categoria di ostacoli.
-Per esempio è ragionevole che le biciclette in strada abbiano una {\em clearance} maggiore di quella utilizzata per i veicoli parcheggiati.
+Per esempio è ragionevole che le biciclette in strada debbano avere una {\em clearance} maggiore di quella utilizzata per i veicoli parcheggiati.
 Allo stesso modo, potendo distinguere i veicoli all'interno della corsia, questi possono essere esclusi dalla mappa di potenziale e trattati sempre come ostacoli dinamici nel caso in cui la manovra del sorpasso sia inibita.
 
-Va però notato che la mappa di potenziale non potrà mai avere altro utilizzo se non quello di portare a trovare il percorso più {\em conveniente} rispetto all'ambiente che viene percepito.
+Va però notato che la mappa di potenziale non potrà mai avere altro utilizzo se non quello di portare il veicolo a trovare il percorso più {\em conveniente} rispetto all'ambiente che viene percepito.
 Questo risulta in un comportamento molto {\em reattivo}, nel senso che inibisce qualsiasi ragionamento di livello superiore: una volta fissata la mappa è fissato anche lo scopo della pianificazione di percorso.
 Ad esempio, non è possibile utilizzare la mappa di potenziale per verificare se una manovra di sorpasso risulta conveniente o meno: questo ragionamento di alto livello deve essere fatto durante la pianificazione di manovra.
 L'utilizzo di questa tecnica presuppone quindi che il livello superiore di pianificazione di faccia carico anche di questo onere: la considerazione dei possibili comportamenti alternativi.
@@ -26,31 +27,33 @@ Anche in questo caso la flessibilità dell'approccio adottato corre in soccorso.
 Un futura possibilità è infatti quella di generalizzare la pianificazione multimappa, correntemente utilizzata per l'evasione d'emergenza, ed impiegarla per valutare diverse opzioni di guida.
 Ritornando sull'esempio del sorpasso, il pianificatore di medio livello, una volta verificato che sorpassare il veicolo di fronte sia un'azione conveniente, potrebbe fornire due mappe diverse al pianificatore di moto, una delle quali dispone i gate in modo da eseguire questa manovra.
 Attribuita una priorità maggiore al sorpasso, questo verrà effettuato solo nel caso in cui il pianificatore di moto restituisca una pianificazione valida; in caso contrario verrà selezionata l'altra opzione, ovvero la navigazione lungo la corsia.
-Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente fruibile.
+Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente utilizzabile.
 
 \section{Ripianificazione}
 
 Un altra importante riflessione deve essere fatta sulla scelta di ripianificare ad ogni ciclo.
 Sostanzialmente il pianificatore implementato è {\em stateless}: non rimane nulla dell'elaborazione effettuata tra un ciclo e quello successivo.
 L'unica dipendenza che si ha è quella dalla velocità, accelerazione e curvatura iniziali del veicolo, ma è lecito chiedersi: la pianificazione non dovrebbe proseguire dai risultati ottenuti al passo precedente?
+
 Ci si pone quindi il problema del bilanciamento tra {\em replanning} e {\em commitment}, ovvero in che misura aderire a quanto è stato scelto precedentemente e quanto vada invece pianificato di nuovo.
 Chiaramente l'approccio adottato è pesantemente sbilanciato verso la ripianificazione, ma questa non è necessariamente la scelta ottima.
 Questo infatti comporta che, istante per istante, il sistema scelga quello che è attualmente l'opzione migliore; questo non ha nulla a che vedere con il comportamento dei piloti umani che, una volta individuata una buona traiettoria, la mantengono anche a fronte di nuove alternative leggermente migliori.
-La scelta di seguire la traiettoria pianificata in precedenza risulterebbe in un comportamento di guida più naturale ed eviterebbe di avere continui aggiustamenti della traiettoria che possono anche portare ad un esperienza poco confortevole.
+La scelta di seguire la traiettoria pianificata in precedenza risulterebbe in un comportamento di guida più naturale ed eviterebbe di avere continui aggiustamenti della traiettoria, che possono anche portare ad un esperienza poco confortevole.
 
 Bisogna però fare anche un altra osservazione importante: l'ambiente in cui opera il veicolo è fortemente dinamico, sia per la presenza di ostacoli in movimento, sia per l'imperfezione degli algoritmi di percezione.
 Da questo sorgono nuove domande: {\em che cosa} è realmente possibile riutilizzare della pianificazione precedente, se potenzialmente l'ambiene cambia in modo radicale tra un ciclo e l'altro?
 Quanto deve essere più conveniente, una nuova traiettoria per essere preferita a quella già pianificata?
 Purtroppo queste domande non hanno una risposta semplice, ma la loro investigazione può essere un promettente sviluppo futuro per questo lavoro.
 Tuttavia la questione non si esaurisce qui, rimane ancora una considerazione da fare a questo proposito.
+
 Per capire la scelta di ripianificare ad ogni ciclo bsiogna considerare anche come si comporta il livello di controllo.
-Nella sezione \ref{secbraivearch}, è stato specificato che il {\em layer} di attuazinoe utilizza la tecnica dell'MPC, {\em Model Predictive Control}.
+Nella sezione \ref{secbraivearch}, è stato specificato che il {\em layer} di attuazione utilizza la tecnica dell'MPC, {\em Model Predictive Control}.
 Questo paradigma si basa sulla predizione del comportamento futuro del sistema e l'azione che ne deriva è sostanzialmente {\em feed-forward}: il controllore non esegue {\em path tracking}, ma si affida al fatto che la predizione del modello sia corretta.
 Ovviamente le imprecisioni del modello e la presenza di disturbi non modellabili, o non predicibili, fanno sì che il comportamento ottenuto non sia mai precisamente identico a quello desiderato.
 Da qui si originano due problemi: da una parte questi continui errori potrebbero portare lo stato del sistema a divergere, dall'altra il pianificatore non può assumere che il sistema si sia mosso {\em esattamente} com'è stato pianificato.
 A questo punto è evidente che aderire alla traiettoria precedente, avendo il veicolo che si trova in uno stato diverso da quello previsto, è ancora più difficile.%la scelta di aderire alla traiettoria precedentemente pianificata è ancora più difficoltosa perchè il veicolo si trova anche in uno stato iniziale che non era previsto.
 Non solo, ma la continua ripianificazione fornisce anche il {\em feed-back} mancante al livello di controllo.
-Da tutte queste osservazioni emerge che la scelta di ripianificare ad ogni passo, seppur sub-ottima da certi punti di vista, è decisamente giustificata.
+Da tutte queste osservazioni emerge che la scelta di ripianificare ad ogni passo, seppur sub-ottima da certi punti di vista, è a buon diritto giustificata.
 
 \section{Pianificazione di accelerazione}
 
@@ -59,7 +62,8 @@ La scelta di generare tutti i possibili profili e valutarli tramite una combinaz
 %La flessibilità è legata alla possibilità di scegliere i pesi della combinazione lineare.
 Entrambi questi aspetti sono legati alla possibilità/necessità di determinare i pesi della combinazione lineare.
 Questi pesi sono quelli che stabiliscono il comportamento dell'auto e discriminano una guida sportiva ed aggressia da una più blanda e confortevole.
-L'enorme flessibilità deriva dalla possibilità di poter scegliere questi valori in modo che la guida rispecchi le aspettative dell'utente, potendo disporre potenzialmente anche di diverse ``modalità''.
+
+L'enorme flessibilità deriva dalla possibilità di poter scegliere valori della combinazione lineare in modo che la guida rispecchi le aspettative dell'utente, potendo disporre potenzialmente anche di diverse ``modalità''.
 D'altra parte anche il minimo ``errore'' nella loro determinazione può causare comportamenti imprevisti; ad esempio durante i test è capitato che, a causa di un valore troppo elevato, l'auto decidesse di non fermarsi agli stop.
 Tuttavia non è affatto immediato stabilire se e quando un certo valore è ``sbagliato'', dato che non esistono regole precise per la determinazione.
 
@@ -82,6 +86,7 @@ La dipendenza è quindi stata ridotta ad un vettore di parametri che determinano
 Tuttavia è necessario porsi la domanda: quando è lecito disaccoppiare pianificazione e controllo?
 Per rispondere si consideri cosa implica questo disaccoppiamento: significa che il pianificatore pianifica il moto ipotizzando che l'auto ``magicamente'' esegua questi comandi alla perfezione.
 Quindi la risposta può essere: è lecito disaccoppiare pianificazione e controllo quando quest'ultimo espone un sistema ``perfetto''.
+
 Essendo il controllo basato sulla tecnica dell'MPC, il sistema è ``perfetto'' se il modello è esattamente predicibile e completamente controllabile.
 
 Purtroppo, durante la realizzazione del sistema, ci si è dovuti scontrare con la realtà dei fatti: il modello dinamico dell'auto non è sempre predicibile e, in molti casi, non si possono ottenere le dinamiche desiderate.
@@ -115,7 +120,8 @@ Anche la necessità di utilizzare diverse classi di percorso e di pianificare pe
 Fortunatamente queste astuzie hanno consentito di rimediare alla sub-ottimalità di questa tecnica, ma si tratta comunque di provvedimenti ad hoc e ben poco eleganti.
 Eleganza a parte, tutti questi aggiustamenti impongono comunque delle restrizioni sulla tipologia di mavore che possono essere impiegate e, quindi, sulle massime prestazioni che il veicolo può conseguire.
 
-Concludendo, in futuro
+%Concludendo, in futuro la possibilità di adottare l'approccio integrato deve essere necessariamente considerata e 
+Concludendo, in futuro sarà necessario investire tempo e sforzi per approfondire i dettagli dell'approccio integrato e rendere questa opzione effettivamente fruibile per un'implementazione real-time.
 
 
 
