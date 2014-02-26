@@ -4,6 +4,8 @@
 Per concludere verranno fatte alcune riflessioni sul lavoro che è stato svolto.
 In particolare saranno analizzati quelli che sono i vantaggi e gli aspetti negativi del pianificatore sviluppato, evidenziando anche alcune proposte per eventuali sviluppi futuri.
 
+\section{Mappa di potenziale}
+
 Per cominciare si prendano in considerazione gli effetti dell'utilizzo della mappa di potenziale.
 Questo strumento condensa tutte le informazioni della percezione in un'immagine a toni di grigio: in questo modo viene effettivamente eliminata qualsiasi dipendenza dal particolare sensore o algoritmo di percezione utilizzato.
 Così facendo si ottiene un totale disaccoppiamento della pianificazione di moto dal {\em layer} di percezione: le modalità con cui questi ostacoli vengono percepiti sono del tutto irrilevanti e gli algoritmi percettivi possono essere totalmente stravolti senza dover modificare alcunché a livello di pianificazione.
@@ -26,6 +28,8 @@ Ritornando sull'esempio del sorpasso, il pianificatore di medio livello, una vol
 Attribuita una priorità maggiore al sorpasso, questo verrà effettuato solo nel caso in cui il pianificatore di moto restituisca una pianificazione valida; in caso contrario verrà selezionata l'altra opzione, ovvero la navigazione lungo la corsia.
 Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente fruibile.
 
+\section{Ripianificazione}
+
 Un altra importante riflessione deve essere fatta sulla scelta di ripianificare ad ogni ciclo.
 Sostanzialmente il pianificatore implementato è {\em stateless}: non rimane nulla dell'elaborazione effettuata tra un ciclo e quello successivo.
 L'unica dipendenza che si ha è quella dalla velocità, accelerazione e curvatura iniziali del veicolo, ma è lecito chiedersi: la pianificazione non dovrebbe proseguire dai risultati ottenuti al passo precedente?
@@ -45,13 +49,73 @@ Questo paradigma si basa sulla predizione del comportamento futuro del sistema e
 Ovviamente le imprecisioni del modello e la presenza di disturbi non modellabili, o non predicibili, fanno sì che il comportamento ottenuto non sia mai precisamente identico a quello desiderato.
 Da qui si originano due problemi: da una parte questi continui errori potrebbero portare lo stato del sistema a divergere, dall'altra il pianificatore non può assumere che il sistema si sia mosso {\em esattamente} com'è stato pianificato.
 A questo punto è evidente che aderire alla traiettoria precedente, avendo il veicolo che si trova in uno stato diverso da quello previsto, è ancora più difficile.%la scelta di aderire alla traiettoria precedentemente pianificata è ancora più difficoltosa perchè il veicolo si trova anche in uno stato iniziale che non era previsto.
-Non solo, ma la totale ripianificazione fornisce anche il {\em feed-back} mancante al livello di controllo.
+Non solo, ma la continua ripianificazione fornisce anche il {\em feed-back} mancante al livello di controllo.
 Da tutte queste osservazioni emerge che la scelta di ripianificare ad ogni passo, seppur sub-ottima da certi punti di vista, è decisamente giustificata.
 
+\section{Pianificazione di accelerazione}
 
+Qualche commento è necessario anche sulla fase di pianificazione dell'accelerazione.
+La scelta di generare tutti i possibili profili e valutarli tramite una combinazione lineare di diversi fattori, si è dimostrata un arma a doppio taglio: da un lato si ottiene un meccanismo estremamente flessibile, dall'altro l'interazione tra le diverse componenti della valutazione può dare luogo a comportamenti inaspettati e non voluti.
+%La flessibilità è legata alla possibilità di scegliere i pesi della combinazione lineare.
+Entrambi questi aspetti sono legati alla possibilità/necessità di determinare i pesi della combinazione lineare.
+Questi pesi sono quelli che stabiliscono il comportamento dell'auto e discriminano una guida sportiva ed aggressia da una più blanda e confortevole.
+L'enorme flessibilità deriva dalla possibilità di poter scegliere questi valori in modo che la guida rispecchi le aspettative dell'utente, potendo disporre potenzialmente anche di diverse ``modalità''.
+D'altra parte anche il minimo ``errore'' nella loro determinazione può causare comportamenti imprevisti; ad esempio durante i test è capitato che, a causa di un valore troppo elevato, l'auto decidesse di non fermarsi agli stop.
+Tuttavia non è affatto immediato stabilire se e quando un certo valore è ``sbagliato'', dato che non esistono regole precise per la determinazione.
 
+Attualmente i valori sono stati determinati in modo empirico con un ciclo iterativo di tenativi e sessioni di tesing intensivo, con il veicolo fisico, per valutare le prestazioni e assicurarsi che non sorgessero comportamenti inadeguati.
+%Attualmente è stata fatta la determinazione empirica di questi valori, seguita da sessioni di tesing intensivo, con il veicolo fisico, per assicurarsi che non sorgessero comportamenti inadeguati.
+Questo flusso di operazioni si è dimostrato però estremamente inefficiente, sia dal punto di vista del tempo richiesto che del costo necessario.
 
+Ne consegue che per utilizzare in maniera efficace questo meccanismo è necessario disporre di una tecnica sistematica per la determinazione dei pesi della combinazione lineare.
+Più nello specifico serve un simulatore che permetta di testare {\em e valutare} il comportamento della vettura,  con una data configurazione di pesi, in determinate situazioni elette a {\em test case}.
+Disponendo di un tale simulatore, i valori della combinazione possono essere scelti con una tecnica di ottimizzazione multidimensionale in modo che massimizzino una certa metrica di valutazione.
+Purtroppo un tale simulatore non è attualmente disponibile e la sua realizzazione è necessaria per un futuro miglioramento di questo lavoro.
 
+\section{Indipendenza dall'attuazione}
+
+Il pianificatore è stato sviluppato in modo da risultare, per quanto possibile, indipendente dallo strato di controllo.
+Questo obbiettivo è stato raggiunto pianificando il moto in un formato indipendente dal particolare mezzo fisico utilizzato: curvatura {\em del veicolo} e accelerazione.
+Chiaramete una totale indipendenza non è possibile in quanto la pianificazione deve resistuire una traiettoria che sia {\em fattibile} per l'auto.
+La dipendenza è quindi stata ridotta ad un vettore di parametri che determinano i semplici requisiti cinematici e dinamici che vincolano la pianificazione.
+
+Tuttavia è necessario porsi la domanda: quando è lecito disaccoppiare pianificazione e controllo?
+Per rispondere si consideri cosa implica questo disaccoppiamento: significa che il pianificatore pianifica il moto ipotizzando che l'auto ``magicamente'' esegua questi comandi alla perfezione.
+Quindi la risposta può essere: è lecito disaccoppiare pianificazione e controllo quando quest'ultimo espone un sistema ``perfetto''.
+Essendo il controllo basato sulla tecnica dell'MPC, il sistema è ``perfetto'' se il modello è esattamente predicibile e completamente controllabile.
+
+Purtroppo, durante la realizzazione del sistema, ci si è dovuti scontrare con la realtà dei fatti: il modello dinamico dell'auto non è sempre predicibile e, in molti casi, non si possono ottenere le dinamiche desiderate.
+A causa di diverse limitazioni fisiche e la presenza di componenti al di fuori di qualsiasi controllo, la realizzazione del {\em layer} di controllo è stata estremamente difficile, ma sopratutto il sistema che è stato esposto è lungi dall'essere perfetto.
+La parte più critica riguarda la dinamica longitudinale del veicolo, ma fortunatamente il pianificatore è stato progettato in modo da essere robusto rispetto agli errori di inseguimento dell'accelerazione.
+
+Dopo tutte le difficoltà che sono emerse, però, la legittimità di questo disaccoppiamento è stata messa in discussione.
+Nonostante il sistema, complessivamente, abbia delle prestazioni accettabili ed adeguate per le necessità di PROUD, un miglioramento funzionale presuppone un cambiamento di paradigma.
+
+Una possibilità che può essere investigata è quella di pianificare nello spazio dei controlli utilizzando un modello {\em black-box} del sistema.
+Questo corrisponde ad una fusione dello strato di pianificazione di moto e quello di controllo; tuttavia la riusabilità del pianificatore viene preservata in quanto la dipendenza dal veicolo si concentra solamente nel modello impiegato.
+Probabilmente questo preclude la possibilità di effettuare dei pre-calcoli {\em offline} in quanto, tipicamente, questi modelli dipendono da una storia dello stato del sistema il ché renderebbe la dimensione della LUT proibitiva.
+Quindi un altro possibile sviluppo futuro è quello di valutare la realizzabilità computazionale di tale approccio, assieme ovviamente alla definizione di una consistente tecnica di ricerca nello spazio dei controlli.
+
+\section{Disaccoppiamento percorso-velocità}
+
+Infine bisogna ragionare sulle implicazioni dell'approccio del disaccoppiamento percorso-velocità.
+
+I vantaggi di questa tecnica sono evidenti.
+In primo luogo ha permesso di non aumentare la dimensionalità del problema tempo-variante, spezzandolo in due sottoproblemi separatamente trattabili.
+Inoltre, separando la scelta del percorso dalla determinazione della velocità di percorrenza, ha consentito di disporre di un insieme di percorsi precalcolati.
+Questi precalcoli sono fondamentali per fornire una soluzione iniziale al processo di ottimizzazione che sia al tempo stesso efficiente da trovare e permetta di evitare i minimi locali della funzione $\Psi_1$.
+Se si considerano poi i tempi d'esecuzione ottenuti, rispetto al limite massimo di $140ms$, si può concludere che l'adozione di questa tecnica ha reso il problema trattabile dal punto di vista computazionale.
+%Inoltre, anche l'utilizzo stesso della mappa di potenziale è
+
+Tuttavia questo approccio presenta anche alcuni svantaggi.
+Primo tra questi è la sua sub-ottimalità.
+Com'è stato messo in luce nella sezione \ref{subsecostacoliinevitabili}, questa sub-ottimalità ha delle concrete conseguenze ed ha richiesto l'adozione di appositi accorgimenti.
+Tra questi figura la pianificazione con doppia mappa per le schivate d'emergenza e l'introduzione dei ``finti ostacoli dinamici'' all'interno dei gate.
+Anche la necessità di utilizzare diverse classi di percorso e di pianificare per una distanza fissata deriva dal fatto che il percorso viene scelto senza saper nulla a riguardo della velocità.
+Fortunatamente queste astuzie hanno consentito di rimediare alla sub-ottimalità di questa tecnica, ma si tratta comunque di provvedimenti ad hoc e ben poco eleganti.
+Eleganza a parte, tutti questi aggiustamenti impongono comunque delle restrizioni sulla tipologia di mavore che possono essere impiegate e, quindi, sulle massime prestazioni che il veicolo può conseguire.
+
+Concludendo, in futuro
 
 
 
