@@ -19,7 +19,7 @@ Allo stesso modo, potendo distinguere i veicoli all'interno della corsia, questi
 Va però notato che la mappa di potenziale non potrà mai avere altro utilizzo se non quello di portare il veicolo a trovare il percorso più {\em conveniente} rispetto all'ambiente che viene percepito.
 Questo risulta in un comportamento molto {\em reattivo}, nel senso che inibisce qualsiasi ragionamento di livello superiore: una volta fissata la mappa è fissato anche lo scopo della pianificazione di percorso.
 Ad esempio, non è possibile utilizzare la mappa di potenziale per verificare se una manovra di sorpasso risulta conveniente o meno: questo ragionamento di alto livello deve essere fatto durante la pianificazione di manovra.
-L'utilizzo di questa tecnica presuppone quindi che il livello superiore di pianificazione di faccia carico anche di questo onere: la considerazione dei possibili comportamenti alternativi.
+L'utilizzo di questa tecnica presuppone quindi che il livello superiore di pianificazione si faccia carico anche di questo onere: la considerazione dei possibili comportamenti alternativi.
 Fortunatamente, nel {\em layer} di pianificazione di BRAiVE è previsto un pianificatore di manovra il cui scopo è precisamente questo.
 
 Spostando però i ragionamenti sulle alternative d'azione ad un livello superiore diventa difficile, per questi pianificatori di medio, livello stabilire {\em se} queste manovre alternative sono fisicamente fattibili.
@@ -38,20 +38,20 @@ L'unica dipendenza che si ha è quella dalla velocità, accelerazione e curvatur
 Ci si pone quindi il problema del bilanciamento tra {\em replanning} e {\em commitment}, ovvero in che misura aderire a quanto è stato scelto precedentemente e quanto vada invece pianificato di nuovo.
 Chiaramente l'approccio adottato è pesantemente sbilanciato verso la ripianificazione, ma questa non è necessariamente la scelta ottima.
 Questo infatti comporta che, istante per istante, il sistema scelga quello che è attualmente l'opzione migliore; questo non ha nulla a che vedere con il comportamento dei piloti umani che, una volta individuata una buona traiettoria, la mantengono anche a fronte di nuove alternative leggermente migliori.
-La scelta di seguire la traiettoria pianificata in precedenza risulterebbe in un comportamento di guida più naturale ed eviterebbe di avere continui aggiustamenti della traiettoria, che possono anche portare ad un esperienza poco confortevole.
+La scelta di seguire la traiettoria pianificata in precedenza risulterebbe in un comportamento di guida assai più naturale ed eviterebbe di avere continui aggiustamenti della traiettoria, che possono anche portare ad un esperienza poco confortevole.
 
 Bisogna però fare anche un altra osservazione importante: l'ambiente in cui opera il veicolo è fortemente dinamico, sia per la presenza di ostacoli in movimento, sia per l'imperfezione degli algoritmi di percezione.
 Da questo sorgono nuove domande: {\em che cosa} è realmente possibile riutilizzare della pianificazione precedente, se potenzialmente l'ambiene cambia in modo radicale tra un ciclo e l'altro?
-Quanto deve essere più conveniente, una nuova traiettoria per essere preferita a quella già pianificata?
+Quanto deve essere più conveniente una nuova traiettoria per essere preferita a quella già pianificata?
 Purtroppo queste domande non hanno una risposta semplice, ma la loro investigazione può essere un promettente sviluppo futuro per questo lavoro.
 Tuttavia la questione non si esaurisce qui, rimane ancora una considerazione da fare a questo proposito.
 
 Per capire la scelta di ripianificare ad ogni ciclo bsiogna considerare anche come si comporta il livello di controllo.
-Nella sezione \ref{secbraivearch}, è stato specificato che il {\em layer} di attuazione utilizza la tecnica dell'MPC, {\em Model Predictive Control}.
+Nella sezione \ref{secbraivearch} è stato specificato che il {\em layer} di attuazione utilizza la tecnica dell'MPC, {\em Model Predictive Control}.
 Questo paradigma si basa sulla predizione del comportamento futuro del sistema e l'azione che ne deriva è sostanzialmente {\em feed-forward}: il controllore non esegue {\em path tracking}, ma si affida al fatto che la predizione del modello sia corretta.
 Ovviamente le imprecisioni del modello e la presenza di disturbi non modellabili, o non predicibili, fanno sì che il comportamento ottenuto non sia mai precisamente identico a quello desiderato.
 Da qui si originano due problemi: da una parte questi continui errori potrebbero portare lo stato del sistema a divergere, dall'altra il pianificatore non può assumere che il sistema si sia mosso {\em esattamente} com'è stato pianificato.
-A questo punto è evidente che aderire alla traiettoria precedente, avendo il veicolo che si trova in uno stato diverso da quello previsto, è ancora più difficile.%la scelta di aderire alla traiettoria precedentemente pianificata è ancora più difficoltosa perchè il veicolo si trova anche in uno stato iniziale che non era previsto.
+A questo punto è evidente che aderire alla traiettoria precedente, avendo il veicolo che si trova in uno stato diverso da quello previsto, è ancora più difficile.
 Non solo, ma la continua ripianificazione fornisce anche il {\em feed-back} mancante al livello di controllo.
 Da tutte queste osservazioni emerge che la scelta di ripianificare ad ogni passo, seppur sub-ottima da certi punti di vista, è a buon diritto giustificata.
 
@@ -65,7 +65,7 @@ Questi pesi sono quelli che stabiliscono il comportamento dell'auto e discrimina
 
 L'enorme flessibilità deriva dalla possibilità di poter scegliere valori della combinazione lineare in modo che la guida rispecchi le aspettative dell'utente, potendo disporre potenzialmente anche di diverse ``modalità''.
 D'altra parte anche il minimo ``errore'' nella loro determinazione può causare comportamenti imprevisti; ad esempio durante i test è capitato che, a causa di un valore troppo elevato, l'auto decidesse di non fermarsi agli stop.
-Tuttavia non è affatto immediato stabilire se e quando un certo valore è ``sbagliato'', dato che non esistono regole precise per la determinazione.
+Tuttavia non è affatto immediato stabilire se e quando un certo valore sia ``sbagliato'', dato che non esistono regole precise per la determinazione.
 
 Attualmente i valori sono stati determinati in modo empirico con un ciclo iterativo di tenativi e sessioni di tesing intensivo, con il veicolo fisico, per valutare le prestazioni e assicurarsi che non sorgessero comportamenti inadeguati.
 %Attualmente è stata fatta la determinazione empirica di questi valori, seguita da sessioni di tesing intensivo, con il veicolo fisico, per assicurarsi che non sorgessero comportamenti inadeguati.
@@ -94,7 +94,7 @@ A causa di diverse limitazioni fisiche e la presenza di componenti al di fuori d
 La parte più critica riguarda la dinamica longitudinale del veicolo, ma fortunatamente il pianificatore è stato progettato in modo da essere robusto rispetto agli errori di inseguimento dell'accelerazione.
 
 Dopo tutte le difficoltà che sono emerse, però, la legittimità di questo disaccoppiamento è stata messa in discussione.
-Nonostante il sistema, complessivamente, abbia delle prestazioni accettabili ed adeguate per le necessità di PROUD, un miglioramento funzionale presuppone un cambiamento di paradigma.
+Nonostante il sistema, complessivamente, abbia prestazioni accettabili ed adeguate per le necessità di PROUD, un miglioramento funzionale presuppone un cambiamento di paradigma.
 
 Una possibilità che può essere investigata è quella di pianificare nello spazio dei controlli utilizzando un modello {\em black-box} del sistema.
 Questo corrisponde ad una fusione dello strato di pianificazione di moto e quello di controllo; tuttavia la riusabilità del pianificatore viene preservata in quanto la dipendenza dal veicolo si concentra solamente nel modello impiegato.
