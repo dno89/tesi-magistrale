@@ -55,7 +55,7 @@ Sebbene il rischio di errori umani diminuisca, la presenza dell'uomo come pilota
 D'altro canto il campo di ricerca emergente sui veicoli autonomi si propone come un'efficace soluzione al problema dei trasporti mirando a sollevare l'uomo dall'onere della guida.
 In una visione di sviluppo a medio-lungo termine, l'obbiettivo è quello di rendere i veicoli {\em intelligenti}, dotandoli delle capacità sensoriali necessarie a percepire l'ambiente circostante e di unità di elaborazione in grado di prendere decisioni ed agire in modo intelligente in tutte le situazioni.
 
-PROUD (Public ROad Urban Driverless) è stato un test tenutosi a Parma il 12 giugno 2013, in cui VisLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal campus dell'Università di Parma, ha portato la macchina in centro città.
+PROUD (Public ROad Urban Driverless) è stato un test tenutosi a Parma il 12 giugno 2013, in cui VisLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal campus dell'Università degli studi di Parma, ha portato la macchina in centro città.
 \begin{figure}[h]
 	\centering
 	\begin{subfigure}[b]{0.45\textwidth}
@@ -73,9 +73,9 @@ Questa sfida ha comportato diverse difficoltà in quanto il veicolo ha dovuto ges
 
 Lo scopo della presente tesi è stato quello di sviluppare un pianificatore di moto in grado di gestire adeguatamente tutte le situazioni previste da questa dimostrazione.
 %Inoltre, per ragioni architetturali, il processo di pianificazione deve avere garanzie real-time ed un tempo d'esecuzione di al più $140ms$.
-Per ragioni architetturali il {\em layer} di pianificazione deve essere disaccoppiato sia dalla percezione che dal controllo del veicolo; inoltre l'implementazione deve avere un tempo d'esecuzione di al più $140ms$.
+Per ragioni architetturali è richiesto che il {\em layer} di pianificazione sia disaccoppiato sia dalla percezione che dal controllo del veicolo; inoltre l'implementazione deve avere un tempo d'esecuzione di al più $140ms$.
 
-Una delle maggiori difficoltà è legata alla presenza di ostacoli dinamici nell'ambiente.
+Una delle maggiori difficoltà di questo problema di pianificazione è legata alla presenza di ostacoli dinamici nell'ambiente.
 Inserire l'esplicita dipendenza dal tempo implicherebbe l'aumentare della dimensionalità del problema.
 Siccome la complessità scala esponenzialmente con la dimensione, questa tecnica sarebbe inadeguata per un implementazione real-time.
 La soluzione adottata è quella di dividere la pianificazione in due passi: la determinazione del percorso e la selezione della velocità di percorrenza.
@@ -88,7 +88,7 @@ Per ottenere questo risultato è stata utilizzata una mappa di potenziale che cod
 Discretizzando un area circostante al veicolo, questa immagine attribuisce a ciascuna casella un costo di attraversamento.
 In questa mappa compaiono i contributi repulsivi degli ostacoli e quelli attrattivi che marcano la regione in cui il veicolo dovrebbe passare.
 Grazie a questo strumento, ogni percorso viene valutato sulla base del valore di potenziale accumulato da tutti gli stati che lo compongono.
-Il percorso ottimo viene determinato tramite un ottimizzatore che genera diversi profili di curvatura per il veicolo e li valuta sulla mappa di potenziale, scegliendo quello avente il minor costo di percorrenza.
+Il percorso ottimo viene determinato tramite un ottimizzatore che genera diversi profili di curvatura per il veicolo e li valuta sulla mappa di potenziale, tentando di minimizzare il costo di percorrenza.
 
 A questo punto l'algoritmo applica la seconda fase: la pianificazione di accelerazione.
 Avendo fissato il percorso nella prima fase, viene ricercato un profilo di accelerazione che soddisfi una serie di complessi criteri.
@@ -102,7 +102,7 @@ L'indipendenza dal controllo viene invece raggiunta pianificando in termini di c
 L'algoritmo così ottenuto consente di gestire correttamente tutti gli scenari di pianificazione richiesti per PROUD, tra cui navigazione in condizioni di traffico, guida in colonna, gestione incroci con precedenza, arresto gli stop, semafori e attraversamenti pedonali.
 Inoltre, seppur mancando di formale garanzia real-time, l'implementazione è sufficientemente efficiente da accomodare eventuali prolungamenti anomali del tempo di esecuzione senza provocare {\em deadline miss}.
 
-L'efficienza computazionale dell'approccio di disaccoppiamento percorso-velocità viene pagata in termini di sub-ottimalità della soluzione trovata.
+L'efficienza computazionale dell'approccio del disaccoppiamento percorso-velocità viene pagata in termini di sub-ottimalità della soluzione trovata.
 La sub-ottimalità è intrinsecamente legata al fatto di determinare il percorso ignorando totalmente l'esistenza di ostacoli dinamici.
 Fortunatamente, grazie ad appositi accorgimenti, questo problema non ha ripercussioni sulla sicurezza del veicolo, ma rappresenta comunque una limitazione alle prestazioni che è possibile ottenere. %di questo approccio.
 
