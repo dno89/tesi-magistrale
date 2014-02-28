@@ -72,20 +72,21 @@ L'importanza di questo evento sta nel fatto che PROUD è stato il primo test al m
 Questa sfida ha comportato diverse difficoltà in quanto il veicolo ha dovuto gestire rotonde, incroci, attraversamenti pedonali, immissioni in tangenziale e semafori, il tutto con il regolare traffico cittadino.
 
 Lo scopo della presente tesi è stato quello di sviluppare un pianificatore di moto in grado di gestire adeguatamente tutte le situazioni previste da questa dimostrazione.
-Inoltre, per ragioni architetturali, il processo di pianificazione deve avere garanzie real-time ed un tempo d'esecuzione di al più $140ms$.
+%Inoltre, per ragioni architetturali, il processo di pianificazione deve avere garanzie real-time ed un tempo d'esecuzione di al più $140ms$.
+Per ragioni architetturali il {\em layer} di pianificazione deve essere disaccoppiato sia dalla percezione che dal controllo del veicolo; inoltre l'implementazione deve avere un tempo d'esecuzione di al più $140ms$.
 
 Una delle maggiori difficoltà è legata alla presenza di ostacoli dinamici nell'ambiente.
 Inserire l'esplicita dipendenza dal tempo implicherebbe l'aumentare della dimensionalità del problema.
 Siccome la complessità scala esponenzialmente con la dimensione, questa tecnica sarebbe inadeguata per un implementazione real-time.
-La soluzione adottata è quella di dividere la pianficazione in due passi: la determinazione del percorso e la selezione della velocità di percorrenza.
+La soluzione adottata è quella di dividere la pianificazione in due passi: la determinazione del percorso e la selezione della velocità di percorrenza.
 Questo approccio, detto del disaccoppiamento percorso-velocità, biseziona il problema tempo-variante in due sotto problemi di pianificazione, risolti ciascuno da una diversa fase dell'algoritmo sviluppato.
 
 La prima fase mira a determinare il percorso del veicolo, ovvero una serie di stati (intesi come posizione ed orientamento dell'auto nel mondo) che permettano la corretta navigazione, sia rispetto alla corsia, sia agli ostacoli statici.
 %Per ottenere questo risultato sono stati utilizzati due componenti principali.
 %Da un lato una mappa di potenziale codifica la percezione discretizzata dell'ambiente attribuendo 
-Per ottenere questo risultato è stata utilizzata una mappa di potenziale che codifica la percezione del mondo.
+Per ottenere questo risultato è stata utilizzata una mappa di potenziale che codifica la percezione del mondo in una matrice di pixel.
 Discretizzando un area circostante al veicolo, questa immagine attribuisce a ciascuna casella un costo di attraversamento.
-In questa mappa compaiono i contributi repulsivi degli ostcoli e quelli attrattivi che marcano la regione in cui il veicolo dovrebbe passare.
+In questa mappa compaiono i contributi repulsivi degli ostacoli e quelli attrattivi che marcano la regione in cui il veicolo dovrebbe passare.
 Grazie a questo strumento, ogni percorso viene valutato sulla base del valore di potenziale accumulato da tutti gli stati che lo compongono.
 Il percorso ottimo viene determinato tramite un ottimizzatore che genera diversi profili di curvatura per il veicolo e li valuta sulla mappa di potenziale, scegliendo quello avente il minor costo di percorrenza.
 
@@ -95,8 +96,20 @@ In primo luogo viene richiesto che il veicolo, muovendosi sul percorso fissato c
 Inoltre viene valutato quanto il profilo di velocità rispetti i limiti imposti dalla legge e consenta un esperienza di guida sufficientemente confortevole.
 Viene generato un insieme sufficientemente ampio di possibili profili e viene selezionato quello che massimizza la metrica di valutazione.
 
-L'algoritmo così ottenuto consente di gestire correttamente tutti gli scenari di pianificazione richiesti per PROUD, tra cui navigazione in condizioni di traffico, guida in colonna, arresto gli stop, semafori e attraversamenti pedonali 
- 
+Complessivamente l'impiego della mappa di potenziale disaccoppia la pianificazione dagli algoritmi di percezione.
+L'indipendenza dal controllo viene invece raggiunta pianificando in termini di curvatura e accelerazione del veicolo.
+
+L'algoritmo così ottenuto consente di gestire correttamente tutti gli scenari di pianificazione richiesti per PROUD, tra cui navigazione in condizioni di traffico, guida in colonna, gestione incroci con precedenza, arresto gli stop, semafori e attraversamenti pedonali.
+Inoltre, seppur mancando di formale garanzia real-time, l'implementazione è sufficientemente efficiente da accomodare eventuali prolungamenti anomali del tempo di esecuzione senza provocare {\em deadline miss}.
+
+L'efficienza computazionale dell'approccio di disaccoppiamento percorso-velocità viene pagata in termini di sub-ottimalità della soluzione trovata.
+La sub-ottimalità è intrinsecamente legata al fatto di determinare il percorso ignorando totalmente l'esistenza di ostacoli dinamici.
+Fortunatamente, grazie ad appositi accorgimenti, questo problema non ha ripercussioni sulla sicurezza del veicolo, ma rappresenta comunque una limitazione alle prestazioni che è possibile ottenere. %di questo approccio.
+
+Inoltre la totale indipendenza di pianificazione e controllo comporta alcuni problemi.
+Questi sono legati alla difficoltà di conoscere e predire il complesso sistema dinamico del veicolo, altro fattore che va a limitare le prestazioni del sistema.
+
+Concludendo quindi, è stato sviluppato un pianificatore con buone prestazioni ed adeguato all'impiego per PROUD, ma c'è ampio spazio per futuri miglioramenti e la sperimentazione di paradigmi alternativi.
 
 
 \end{document} 
