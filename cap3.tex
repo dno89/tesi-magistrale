@@ -190,7 +190,7 @@ Prendendo come riferimento il corridoio costruito congiungendo gli estremi dei g
 		\includegraphics[width=\textwidth]{imgobpot}
 		\caption{\label{imgobpot}}
 	\end{subfigure}
-	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
+	\caption[Esempi di potenziale]{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
 \end{figure}
 La figura \ref{imggatepot} mostra un possibile esempio di potenziale interno ai gate con la convenzione che le zone scure corrispondono a potenziale basso e quelle chiare a potenziale alto.
 In figura \ref{imgobpot} si vede invece il potenziale generato da un ostacolo ellittico seguendo la stessa convenzione.
@@ -259,7 +259,7 @@ La figura \ref{imgobdt} mostra questo risultato nel caso d'esempio.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.4\textwidth]{imgrealdt}
-	\caption{{\em Distance Transformation} applicata ad una complessa configurazione di ostacoli, indicati in blu.\label{imgrealtdt}}
+	\caption[{\em Distance Transformation} applicata ad una complessa configurazione di ostacoli]{{\em Distance Transformation} applicata ad una complessa configurazione di ostacoli, indicati in blu.\label{imgrealtdt}}
 \end{figure}
 L'immagine \ref{imgmultiobdt} presenta invece il risultato nel caso di regioni ostacolo multiple.
 In figura \ref{imgmultiobdt} si vede invece il risultato della DT applicata ad una configurazione complessa di ostacoli, con la convenzione che le regioni scure sono quelle più distanti dagli ostacoli.
@@ -830,7 +830,7 @@ Cambiando la strategia di campionamento è possibile generare {\em cache} che di
 		\includegraphics[width=\textwidth]{imgprecomputedd0}
 		\caption{\label{imgprecomputedd0}}
 	\end{subfigure}
-	\caption{Percorsi precalcolati per curvatura $\kappa_0 = 0$ e classe (a) A, (b) B, (c) C e (d) D. \label{imgprecomputed0}}
+	\caption[Percorsi precalcolati per curvatura $\kappa_0 = 0$]{Percorsi precalcolati per curvatura $\kappa_0 = 0$ e classe (a) A, (b) B, (c) C e (d) D. \label{imgprecomputed0}}
 \end{figure}
 Prendendo come esempio una {\em cache} utilizzata in fase di test, la figura \ref{imgprecomputed0} mostra i percorsi precalcolati per la curvatura iniziale $\kappa_0 = 0$ e le varie classi di percorso.
 Si noti come i percorsi sono sempre più dolci all'aumentare della velocità (quindi della classe).
@@ -1089,7 +1089,7 @@ In particolare la regione mostrata in figura \ref{imgcollisionregion1} è quella
 		\includegraphics[width=\textwidth]{imgcollisionregion2}
 		\caption{\label{imgcollisionregion2}}
 	\end{subfigure}
-	\caption{Esempi di ostacoli dinamici (a) e (c) e relative regioni di collisione (b) e (d).\label{imgdynamicexamples}}
+	\caption[Esempi di ostacoli dinamici e relative regioni di collisione]{Esempi di ostacoli dinamici (a) e (c) e relative regioni di collisione (b) e (d).\label{imgdynamicexamples}}
 \end{figure}
 
 La regione $\ca{Y}_{obs}$ complessiva viene ottenuta ripetendo questo passaggio per tutti gli ostacoli dinamici $O_{d, i}$ e prendendo l'unione delle regioni risultanti:
@@ -1528,7 +1528,7 @@ La politica per decidere quando trasformare un ostacolo statico in dinamico deve
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.4\textwidth]{imgdynamicingate}
-	\caption{Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\label{imgdynamicingate}}
+	\caption[Ostacolo dinamico nei gate]{Il fatto che l'ostacolo sia dinamico costringe la vettura a fermarsi senza tentare di sorpassarlo, manovra che avrebbe portato la vettura fuori dalla corsia.\label{imgdynamicingate}}
 \end{figure}
 La figura \ref{imgdynamicingate} mostra il risultato della pianificazione in un caso di quasi totale ostruzione del gate.
 Siccome questo ostacolo non può essere aggirato senza uscire dai gate viene posto dinamico; questo fa si che il sistema si fermi senza tentare di aggirare la vettura: si noti che il percorso pianificato (in giallo) non considera l'ostacolo dinamico.
@@ -1547,7 +1547,7 @@ Ovviamente non è auspicabile che il sistema tenti di sorpassare l'auto che prec
 		\includegraphics[width=\textwidth]{imggateobstruction2}
 		\caption{\label{imggateobstruction2}}
 	\end{subfigure}
-	\caption{Pianificazione in condizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\label{imggateobstruction}}
+	\caption[Pianificazione in condizioni di ostruzione del gate]{Pianificazione in condizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\label{imggateobstruction}}
 \end{figure}
 La figura \ref{imggateobstruction} mostra un ulteriore esempio in uno scenario dove un veicolo fermo occupa quasi totalmente la corsia corrente.
 
@@ -1584,7 +1584,7 @@ Questo è legato al fatto che può accadere che, una volta fissato il percorso, 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.3\textwidth]{imgdynamiccollision1}
-	\caption{Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocità tale da non riuscire a frenare in tempo per evitare l'impatto.\label{imgdynamiccollision1}}
+	\caption[Collisione con un ostacolo dinamico lento]{Collisione con un ostacolo dinamico lento: BRAiVE sopraggiunge ad una velocità tale da non riuscire a frenare in tempo per evitare l'impatto.\label{imgdynamiccollision1}}
 \end{figure}
 Per rendersi conto delle implicazioni di questa limitazione teorica è necessario contestualizzare il problema nell'ambito di applicazione.
 Il risvolto pratico è il seguente: l'auto sopraggiunge ad un ostacolo dinamico ad una velocità tale da non permettere di evitare la collisione semplicemente frenando; non avendo alternative, il sistema chiede una franata d'emergenza e segnala l'imminente impatto.
@@ -1606,7 +1606,7 @@ Si deve notare, però, che disegnare la posizione {\em corrente} degli ostacoli 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.3\textwidth]{imgdynamiccollision2}
-	\caption{Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\label{imgdynamiccollision2}}
+	\caption[Errato {\em avoidance} dell'ostacolo dinamico]{Errato {\em avoidance} dell'ostacolo dinamico. Non tenere conto della sua posizione futura risulta in una nuova traiettoria in collisione.\label{imgdynamiccollision2}}
 \end{figure}
 Come mostra la figura \ref{imgdynamiccollision2}, il veicolo potrebbe pianificare un percorso d' ``evasione'' che porta il sistema a sorpassare un veicolo molto lento.
 Tuttavia, a causa del movimento del veicolo lento, anche questa traiettoria risulta in una collisione.
@@ -1615,7 +1615,7 @@ In questo modo il veicolo tende ad evitare l'ostacolo e tutta l'area occupata da
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.3\textwidth]{imgdynamicavoidance}
-	\caption{Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verrà occupata in futuro dalla sua traiettoria.\label{imgdynamicavoidance}}
+	\caption[Comportamento corretto di avoidance ostacolo dinamico]{Comportamento corretto in cui il sistema evita l'ostacolo dinamico e l'area che verrà occupata in futuro dalla sua traiettoria.\label{imgdynamicavoidance}}
 \end{figure}
 Un ulteriore accorgimento che si può prendere in base alla seguente osservazione: essendo queste manovre d'evasione d'emergenza, tipicamente si vuole che comunque il veicolo rallenti e, se necessario, si fermi.
 Per garantire che questo accada è possibile eseguire questa fase di pianificazione selezionando un insieme $A$ per $U_d^a$ che contenga solamente accelerazioni negative.
