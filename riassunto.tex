@@ -83,8 +83,20 @@ Questo approccio, detto del disaccoppiamento percorso-velocità, biseziona il pro
 La prima fase mira a determinare il percorso del veicolo, ovvero una serie di stati (intesi come posizione ed orientamento dell'auto nel mondo) che permettano la corretta navigazione, sia rispetto alla corsia, sia agli ostacoli statici.
 %Per ottenere questo risultato sono stati utilizzati due componenti principali.
 %Da un lato una mappa di potenziale codifica la percezione discretizzata dell'ambiente attribuendo 
-Per ottenere questo risultato è stata utilizzata una mappa di potenziale che codifica la percezione discretizzata del mondo attribuendo a ciascun'area, intorno al veicolo, un costo di attraversamento.
+Per ottenere questo risultato è stata utilizzata una mappa di potenziale che codifica la percezione del mondo.
+Discretizzando un area circostante al veicolo, questa immagine attribuisce a ciascuna casella un costo di attraversamento.
 In questa mappa compaiono i contributi repulsivi degli ostcoli e quelli attrattivi che marcano la regione in cui il veicolo dovrebbe passare.
+Grazie a questo strumento, ogni percorso viene valutato sulla base del valore di potenziale accumulato da tutti gli stati che lo compongono.
+Il percorso ottimo viene determinato tramite un ottimizzatore che genera diversi profili di curvatura per il veicolo e li valuta sulla mappa di potenziale, scegliendo quello avente il minor costo di percorrenza.
+
+A questo punto l'algoritmo applica la seconda fase: la pianificazione di accelerazione.
+Avendo fissato il percorso nella prima fase, viene ricercato un profilo di accelerazione che soddisfi una serie di complessi criteri.
+In primo luogo viene richiesto che il veicolo, muovendosi sul percorso fissato con quella data velocità, non collida con gli ostacoli dinamici percepiti.
+Inoltre viene valutato quanto il profilo di velocità rispetti i limiti imposti dalla legge e consenta un esperienza di guida sufficientemente confortevole.
+Viene generato un insieme sufficientemente ampio di possibili profili e viene selezionato quello che massimizza la metrica di valutazione.
+
+L'algoritmo così ottenuto consente di gestire correttamente tutti gli scenari di pianificazione richiesti per PROUD, tra cui navigazione in condizioni di traffico, guida in colonna, arresto gli stop, semafori e attraversamenti pedonali 
+ 
 
 
 \end{document} 
