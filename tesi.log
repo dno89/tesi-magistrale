@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  27 FEB 2014 10:55
+This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian) (format=pdflatex 2014.2.6)  28 FEB 2014 13:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -435,6 +435,9 @@ Package caption3 Info: TeX engine: e-TeX on input line 57.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 )
+(/usr/share/texlive/texmf-dist/tex/latex/lastpage/lastpage.sty
+Package: lastpage 2013/01/28 v1.2l Refers to last page's name (HMM; JPG)
+)
 (/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2013/02/03 v1.1-62 Sub-captions (AR)
 \c@subfigure=\count123
@@ -660,7 +663,7 @@ Now handling font encoding PD1 ...
    defining Unicode char U+2423 (decimal 9251)
 ))
 \colveccount=\count125
-LaTeX Info: Redefining \atan2 on input line 57.
+LaTeX Info: Redefining \atan2 on input line 58.
 
 
 LaTeX Warning: Unused global option(s):
@@ -669,21 +672,21 @@ LaTeX Warning: Unused global option(s):
 (./tesi.aux)
 \openout1 = `tesi.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Try loading font information for OT1+ptm on input line 72.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Try loading font information for OT1+ptm on input line 73.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
@@ -716,7 +719,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 \AtBeginShipoutBox=\box34
-Package hyperref Info: Link coloring ON on input line 72.
+Package hyperref Info: Link coloring ON on input line 73.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2012/10/27 v2.43 Cross-referencing by name of section
@@ -726,9 +729,9 @@ Package: gettitlestring 2010/12/03 v1.4 Cleanup title references (HO)
 )
 \c@section@level=\count132
 )
-LaTeX Info: Redefining \ref on input line 72.
-LaTeX Info: Redefining \pageref on input line 72.
-LaTeX Info: Redefining \nameref on input line 72.
+LaTeX Info: Redefining \ref on input line 73.
+LaTeX Info: Redefining \pageref on input line 73.
+LaTeX Info: Redefining \nameref on input line 73.
 
 (./tesi.out) (./tesi.out)
 \@outlinefile=\write4
@@ -737,46 +740,53 @@ LaTeX Info: Redefining \nameref on input line 72.
 \c@lstlisting=\count133
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
- <img/unipr.png, id=288, 671.50874pt x 671.50874pt>
+Package lastpage Info: Please have a look at the pageslts package at
+(lastpage)             http://www.ctan.org/tex-archive/ 
+(lastpage)             macros/latex/contrib/pageslts/ 
+(lastpage)             or
+(lastpage)             http://www.ctan.org/tex-archive/ 
+(lastpage)             install/macros/latex/contrib/pageslts.tds.zip
+(lastpage)             ! on input line 73.
+ <img/unipr.png, id=289, 671.50874pt x 671.50874pt>
 File: img/unipr.png Graphic file (type png)
 
 <use img/unipr.png>
-Package pdftex.def Info: img/unipr.png used on input line 89.
+Package pdftex.def Info: img/unipr.png used on input line 90.
 (pdftex.def)             Requested size: 142.2608pt x 142.26378pt.
-LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 89
+LaTeX Font Info:    Try loading font information for OT1+ptmcm on input line 90
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptmcm.fd
 File: ot1ptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 89
+LaTeX Font Info:    Try loading font information for OML+ptmcm on input line 90
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlptmcm.fd
 File: omlptmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ptmcm.
 )
-LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 89
+LaTeX Font Info:    Try loading font information for OMS+pzccm on input line 90
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omspzccm.fd
 File: omspzccm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/pzccm.
 )
-LaTeX Font Info:    Try loading font information for OMX+psycm on input line 89
+LaTeX Font Info:    Try loading font information for OMX+psycm on input line 90
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxpsycm.fd
 File: omxpsycm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/psycm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 89.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 90.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 89.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 90.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 89.
-LaTeX Font Info:    Try loading font information for U+msa on input line 89.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 90.
+LaTeX Font Info:    Try loading font information for U+msa on input line 90.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Try loading font information for U+msb on input line 89.
+LaTeX Font Info:    Try loading font information for U+msb on input line 90.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -788,58 +798,63 @@ aziamenti.tex)
 
 ]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24.88> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 95.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 96.
  (./tesi.toc [2
 
-])
+] [3])
 \tf@toc=\write5
 \openout5 = `tesi.toc'.
 
- [3] (./tesi.lof [4
+ [4] (./tesi.lof [5
 
-] [5])
+] [6])
 \tf@lof=\write6
 \openout6 = `tesi.lof'.
 
- [6] (./tesi.lot)
+ [7] (./tesi.lot)
 \tf@lot=\write7
 \openout7 = `tesi.lot'.
 
- [7
+ [8
 
 ]
 (./introd.tex
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <14.4> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 20.
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.33 
+      [1
+
+
+
+]
 LaTeX Font Info:    Try loading font information for OMS+ptm on input line 37.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsptm.fd
 File: omsptm.fd 
 )
 LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <10> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 37.
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.41 	\item {
-             \em Intelligent Speed Adaption} [1
 
-
-
-]
-<img/imgbraive.jpg, id=629, 401.5pt x 248.93pt>
+<img/imgbraive.jpg, id=634, 401.5pt x 248.93pt>
 File: img/imgbraive.jpg Graphic file (type jpg)
  <use img/imgbraive.jpg>
 Package pdftex.def Info: img/imgbraive.jpg used on input line 67.
 (pdftex.def)             Requested size: 200.7495pt x 124.46469pt.
 
-<img/imgproudtrack.png, id=630, 850.17625pt x 663.47874pt>
+<img/imgproudtrack.png, id=635, 850.17625pt x 663.47874pt>
 File: img/imgproudtrack.png Graphic file (type png)
 
 <use img/imgproudtrack.png>
 Package pdftex.def Info: img/imgproudtrack.png used on input line 75.
 (pdftex.def)             Requested size: 411.93877pt x 321.48308pt.
- [2 <./img/imgbraive.jpg>]) (./cap1.tex [3 <./img/imgproudtrack.png>]
+ [2]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./cap1.tex [3 <./img/imgbraive.jpg>] [4 <./img/imgproudtrack.png>]
 Capitolo 1.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20.74> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
@@ -847,7 +862,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 13.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 13.
-<img/imgdarpagc04.jpg, id=644, 1199.48125pt x 988.69376pt>
+<img/imgdarpagc04.jpg, id=655, 1199.48125pt x 988.69376pt>
 File: img/imgdarpagc04.jpg Graphic file (type jpg)
 
 <use img/imgdarpagc04.jpg>
@@ -857,7 +872,7 @@ Package pdftex.def Info: img/imgdarpagc04.jpg used on input line 22.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgbeerbottlepass.jpg, id=647, 1927.2pt x 1255.69125pt>
+<img/imgbeerbottlepass.jpg, id=658, 1927.2pt x 1255.69125pt>
 File: img/imgbeerbottlepass.jpg Graphic file (type jpg)
 
 <use img/imgbeerbottlepass.jpg>
@@ -867,19 +882,21 @@ Package pdftex.def Info: img/imgbeerbottlepass.jpg used on input line 32.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgdarpauc.jpg, id=649, 3517.14pt x 2344.76pt>
+[5
+
+] <img/imgdarpauc.jpg, id=667, 3517.14pt x 2344.76pt>
 File: img/imgdarpauc.jpg Graphic file (type jpg)
- <use img/imgdarpauc.jpg>
+
+<use img/imgdarpauc.jpg>
 Package pdftex.def Info: img/imgdarpauc.jpg used on input line 47.
 (pdftex.def)             Requested size: 411.93877pt x 274.597pt.
 
-[4
-
-]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+[6 <./img/imgdarpagc04.jpg>]
 LaTeX Font Info:    Try loading font information for OT1+pcr on input line 56.
+
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
@@ -888,11 +905,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 56--56
 google / self-[]driving-[]car-[]test-[]steve-[]mahan .
  []
 
-[5 <./img/imgdarpagc04.jpg>] [6 <./img/imgbeerbottlepass.jpg>]
+[7 <./img/imgbeerbottlepass.jpg>]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 62.
 
-<img/imgstanley.jpg, id=675, 201.53726pt x 134.30568pt>
+<img/imgstanley.jpg, id=686, 201.53726pt x 134.30568pt>
 File: img/imgstanley.jpg Graphic file (type jpg)
 
 <use img/imgstanley.jpg>
@@ -902,7 +919,7 @@ Package pdftex.def Info: img/imgstanley.jpg used on input line 65.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgrddf.png, id=677, 948.54375pt x 1016.79875pt>
+<img/imgrddf.png, id=688, 948.54375pt x 1016.79875pt>
 File: img/imgrddf.png Graphic file (type png)
  <use img/imgrddf.png>
 Package pdftex.def Info: img/imgrddf.png used on input line 82.
@@ -911,8 +928,8 @@ Package pdftex.def Info: img/imgrddf.png used on input line 82.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[7 <./img/imgdarpauc.jpg>] [8 <./img/imgstanley.jpg>]
-<img/imgstanleynudgeswerves.png, id=694, 2002.48125pt x 524.96124pt>
+[8 <./img/imgdarpauc.jpg>] [9 <./img/imgstanley.jpg>] [10 <./img/imgrddf.png>]
+<img/imgstanleynudgeswerves.png, id=713, 2002.48125pt x 524.96124pt>
 File: img/imgstanleynudgeswerves.png Graphic file (type png)
 
 <use img/imgstanleynudgeswerves.png>
@@ -920,45 +937,41 @@ Package pdftex.def Info: img/imgstanleynudgeswerves.png used on input line 137.
 
 (pdftex.def)             Requested size: 200.25986pt x 52.49919pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[9 <./img/imgrddf.png>] [10 <./img/imgstanleynudgeswerves.png>]
-<img/imgjunior.jpg, id=709, 1606.0pt x 1204.5pt>
+<img/imgjunior.jpg, id=715, 1606.0pt x 1204.5pt>
 File: img/imgjunior.jpg Graphic file (type jpg)
  <use img/imgjunior.jpg>
 Package pdftex.def Info: img/imgjunior.jpg used on input line 150.
 (pdftex.def)             Requested size: 411.93877pt x 308.95378pt.
 
-[11 <./img/imgjunior.jpg>] <img/imghsa.png, id=718, 252.945pt x 257.46187pt>
-File: img/imghsa.png Graphic file (type png)
-
-<use img/imghsa.png>
-Package pdftex.def Info: img/imghsa.png used on input line 194.
-(pdftex.def)             Requested size: 123.58289pt x 125.79205pt.
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgjuniorheuristics.png, id=720, 884.55469pt x 755.07094pt>
+[11 <./img/imgstanleynudgeswerves.png>] [12 <./img/imgjunior.jpg>]
+<img/imghsa.png, id=729, 252.945pt x 257.46187pt>
+File: img/imghsa.png Graphic file (type png)
+ <use img/imghsa.png>
+Package pdftex.def Info: img/imghsa.png used on input line 194.
+(pdftex.def)             Requested size: 123.58289pt x 125.79205pt.
+ [13 <./img/imghsa.png>]
+<img/imgjuniorheuristics.png, id=736, 884.55469pt x 755.07094pt>
 File: img/imgjuniorheuristics.png Graphic file (type png)
 
 <use img/imgjuniorheuristics.png>
 Package pdftex.def Info: img/imgjuniorheuristics.png used on input line 210.
 (pdftex.def)             Requested size: 411.93877pt x 351.64586pt.
- [12]
+
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[13 <./img/imghsa.png>] [14 <./img/imgjuniorheuristics.png>]
-<img/imgjuniorstructured.png, id=744, 805.50937pt x 329.73187pt>
+[14] [15 <./img/imgjuniorheuristics.png>]
+<img/imgjuniorstructured.png, id=754, 805.50937pt x 329.73187pt>
 File: img/imgjuniorstructured.png Graphic file (type png)
 
 <use img/imgjuniorstructured.png>
 Package pdftex.def Info: img/imgjuniorstructured.png used on input line 259.
 (pdftex.def)             Requested size: 411.93877pt x 168.6239pt.
 
-<img/imgboss.jpg, id=746, 1266.1704pt x 844.1136pt>
+<img/imgboss.jpg, id=756, 1266.1704pt x 844.1136pt>
 File: img/imgboss.jpg Graphic file (type jpg)
  <use img/imgboss.jpg>
 Package pdftex.def Info: img/imgboss.jpg used on input line 269.
@@ -967,44 +980,47 @@ Package pdftex.def Info: img/imgboss.jpg used on input line 269.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[15 <./img/imgjuniorstructured.png>] [16 <./img/imgboss.jpg>]
-<img/imgbossspeedprofiles.png, id=760, 402.75468pt x 76.78688pt>
+[16 <./img/imgjuniorstructured.png>] [17 <./img/imgboss.jpg>]
+<img/imgbossspeedprofiles.png, id=768, 402.75468pt x 76.78688pt>
 File: img/imgbossspeedprofiles.png Graphic file (type png)
 
 <use img/imgbossspeedprofiles.png>
 Package pdftex.def Info: img/imgbossspeedprofiles.png used on input line 322.
 (pdftex.def)             Requested size: 302.06526pt x 57.59001pt.
 
-<img/imgbosscurvature.png, id=761, 218.31563pt x 94.85437pt>
+<img/imgbosscurvature.png, id=769, 218.31563pt x 94.85437pt>
 File: img/imgbosscurvature.png Graphic file (type png)
 
 <use img/imgbosscurvature.png>
 Package pdftex.def Info: img/imgbosscurvature.png used on input line 330.
 (pdftex.def)             Requested size: 163.7363pt x 71.1406pt.
 
-<img/imgbossmaneuvers.png, id=763, 149.05687pt x 122.70844pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[18 <./img/imgbossspeedprofiles.png>]
+<img/imgbossmaneuvers.png, id=779, 149.05687pt x 122.70844pt>
 File: img/imgbossmaneuvers.png Graphic file (type png)
 
 <use img/imgbossmaneuvers.png>
 Package pdftex.def Info: img/imgbossmaneuvers.png used on input line 351.
 (pdftex.def)             Requested size: 74.52824pt x 61.35406pt.
- [17 <./img/imgbossspeedprofiles.png> <./img/imgbosscurvature.png>] [18 <./img/
-imgbossmaneuvers.png>]
-<img/imgtaxonomy.png, id=777, 928.97063pt x 279.29344pt>
+ [19 <./img/imgbosscurvature.png> <./img/imgbossmaneuvers.png>] [20] <img/imgta
+xonomy.png, id=791, 928.97063pt x 279.29344pt>
 File: img/imgtaxonomy.png Graphic file (type png)
 
 <use img/imgtaxonomy.png>
 Package pdftex.def Info: img/imgtaxonomy.png used on input line 400.
 (pdftex.def)             Requested size: 308.95407pt x 92.88733pt.
 
-<img/imgtaxonomyproud.png, id=782, 203.25937pt x 124.96687pt>
+<img/imgtaxonomyproud.png, id=796, 203.25937pt x 124.96687pt>
 File: img/imgtaxonomyproud.png Graphic file (type png)
 
 <use img/imgtaxonomyproud.png>
 Package pdftex.def Info: img/imgtaxonomyproud.png used on input line 411.
 (pdftex.def)             Requested size: 152.44414pt x 93.72491pt.
 
-<img/imgproudtrack2.png, id=784, 718.685pt x 930.47626pt>
+<img/imgproudtrack2.png, id=798, 718.685pt x 930.47626pt>
 File: img/imgproudtrack2.png Graphic file (type png)
 
 <use img/imgproudtrack2.png>
@@ -1014,55 +1030,64 @@ Package pdftex.def Info: img/imgproudtrack2.png used on input line 420.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[19 <./img/imgtaxonomy.png> <./img/imgtaxonomyproud.png>] [20] [21 <./img/imgpr
-oudtrack2.png>] <img/imgbraivesensors.png, id=812, 445.665pt x 338.76563pt>
+[21 <./img/imgtaxonomy.png> <./img/imgtaxonomyproud.png>] [22] [23 <./img/imgpr
+oudtrack2.png>] <img/imgbraivesensors.png, id=827, 445.665pt x 338.76563pt>
 File: img/imgbraivesensors.png Graphic file (type png)
 
 <use img/imgbraivesensors.png>
 Package pdftex.def Info: img/imgbraivesensors.png used on input line 469.
 (pdftex.def)             Requested size: 222.83195pt x 169.38239pt.
 
-<img/imgbraiveinteriors.png, id=813, 1067.48813pt x 512.66531pt>
+<img/imgbraiveinteriors.png, id=828, 1067.48813pt x 512.66531pt>
 File: img/imgbraiveinteriors.png Graphic file (type png)
 
 <use img/imgbraiveinteriors.png>
 Package pdftex.def Info: img/imgbraiveinteriors.png used on input line 474.
 (pdftex.def)             Requested size: 411.93877pt x 197.83437pt.
- [22
+ [24
 
  <./img/imgbraivesensors.png> <./img/imgbraiveinteriors.png>] <img/imgwps.png, 
-id=819, 585.68813pt x 582.67688pt>
+id=834, 585.68813pt x 582.67688pt>
 File: img/imgwps.png Graphic file (type png)
 
 <use img/imgwps.png>
 Package pdftex.def Info: img/imgwps.png used on input line 504.
 (pdftex.def)             Requested size: 205.96938pt x 204.90907pt.
- [23 <./img/imgwps.png>] [24]
-<img/imgmaneuvers.png, id=845, 1302.36563pt x 459.96844pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[25] [26 <./img/imgwps.png>]
+<img/imgmaneuvers.png, id=858, 1302.36563pt x 459.96844pt>
 File: img/imgmaneuvers.png Graphic file (type png)
 
 <use img/imgmaneuvers.png>
 Package pdftex.def Info: img/imgmaneuvers.png used on input line 555.
 (pdftex.def)             Requested size: 411.93877pt x 145.4874pt.
- [25 <./img/imgmaneuvers.png>]
-<img/imgbraiveswarchitecture.png, id=855, 1412.27625pt x 505.89pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[27] [28 <./img/imgmaneuvers.png>]
+<img/imgbraiveswarchitecture.png, id=875, 1412.27625pt x 505.89pt>
 File: img/imgbraiveswarchitecture.png Graphic file (type png)
 
 <use img/imgbraiveswarchitecture.png>
 Package pdftex.def Info: img/imgbraiveswarchitecture.png used on input line 596
 .
 (pdftex.def)             Requested size: 411.93877pt x 147.56117pt.
- [26 <./img/imgbraiveswarchitecture.png (PNG copy)>]) (./cap2.tex [27]
+ [29 <./img/imgbraiveswarchitecture.png (PNG copy)>]) (./cap2.tex [30]
 Capitolo 2.
-<img/imgfsign.png, id=880, 349.305pt x 295.85532pt>
+[31
+
+] <img/imgfsign.png, id=905, 349.305pt x 295.85532pt>
 File: img/imgfsign.png Graphic file (type png)
- <use img/imgfsign.png>
+
+<use img/imgfsign.png>
 Package pdftex.def Info: img/imgfsign.png used on input line 40.
 (pdftex.def)             Requested size: 82.38649pt x 69.77881pt.
 
-[28
-
-] <img/imgsolidoctagon.png, id=888, 606.76688pt x 421.575pt>
+<img/imgsolidoctagon.png, id=907, 606.76688pt x 421.575pt>
 File: img/imgsolidoctagon.png Graphic file (type png)
 
 <use img/imgsolidoctagon.png>
@@ -1072,8 +1097,8 @@ Package pdftex.def Info: img/imgsolidoctagon.png used on input line 59.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[29 <./img/imgfsign.png>] [30 <./img/imgsolidoctagon.png>] [31]
-<img/imgidentifications.png, id=916, 490.83376pt x 340.27126pt>
+[32 <./img/imgfsign.png>] [33 <./img/imgsolidoctagon.png>] [34] [35]
+<img/imgidentifications.png, id=942, 490.83376pt x 340.27126pt>
 File: img/imgidentifications.png Graphic file (type png)
 
 <use img/imgidentifications.png>
@@ -1083,8 +1108,8 @@ Package pdftex.def Info: img/imgidentifications.png used on input line 222.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[32] [33 <./img/imgidentifications.png>]
-<img/imgcarvehicle.png, id=938, 588.69937pt x 549.55313pt>
+[36] [37 <./img/imgidentifications.png>]
+<img/imgcarvehicle.png, id=961, 588.69937pt x 549.55313pt>
 File: img/imgcarvehicle.png Graphic file (type png)
 
 <use img/imgcarvehicle.png>
@@ -1094,28 +1119,28 @@ Package pdftex.def Info: img/imgcarvehicle.png used on input line 275.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[34] [35 <./img/imgcarvehicle.png>] [36] [37] [38] [39] [40]
-<img/imgdynob1.png, id=1011, 310.15875pt x 255.20343pt>
+[38] [39 <./img/imgcarvehicle.png>] [40] [41] [42] [43] [44] [45] [46]
+<img/imgdynob1.png, id=1045, 310.15875pt x 255.20343pt>
 File: img/imgdynob1.png Graphic file (type png)
 
 <use img/imgdynob1.png>
 Package pdftex.def Info: img/imgdynob1.png used on input line 641.
 (pdftex.def)             Requested size: 92.6856pt x 76.26176pt.
 
-<img/imgdynob2.png, id=1012, 327.47343pt x 297.36093pt>
+<img/imgdynob2.png, id=1046, 327.47343pt x 297.36093pt>
 File: img/imgdynob2.png Graphic file (type png)
 
 <use img/imgdynob2.png>
 Package pdftex.def Info: img/imgdynob2.png used on input line 645.
 (pdftex.def)             Requested size: 92.6856pt x 84.16342pt.
- <img/imgdynob3.png, id=1017, 351.714pt x 317.185pt>
+ <img/imgdynob3.png, id=1051, 351.714pt x 317.185pt>
 File: img/imgdynob3.png Graphic file (type png)
 
 <use img/imgdynob3.png>
 Package pdftex.def Info: img/imgdynob3.png used on input line 656.
 (pdftex.def)             Requested size: 164.77298pt x 148.59781pt.
- [41 <./img/imgdynob1.png> <./img/imgdynob2.png> <./img/imgdynob3.png>] [42] [4
-3]
+ [47 <./img/imgdynob1.png> <./img/imgdynob2.png> <./img/imgdynob3.png>] [48] [4
+9] [50]
 Overfull \hbox (12.77034pt too wide) in paragraph at lines 794--796
 \OT1/ptm/m/n/10 Sia poi $\OT1/ptm/b/n/10 u\OT1/ptmcm/m/n/10 (\OML/ptmcm/m/it/10
  k\OT1/ptmcm/m/n/10 ) = (\OML/ptmcm/m/it/10 u[]\OT1/ptmcm/m/n/10 (\OML/ptmcm/m/
@@ -1125,42 +1150,49 @@ ptmcm/m/it/10 ; [] ; K$\OT1/ptm/m/n/10 , la leg-ge di con-trol-lo tro-va-ta dal
 -l'al-go-rit-mo. Sia-no $[]$
  []
 
-[44]) (./cap3.tex [45]
+[51]) (./cap3.tex [52]
 Capitolo 3.
-<img/imgpathplan.png, id=1076, 627.34375pt x 460.72125pt>
+[53
+
+] <img/imgpathplan.png, id=1119, 627.34375pt x 460.72125pt>
 File: img/imgpathplan.png Graphic file (type png)
 
 <use img/imgpathplan.png>
 Package pdftex.def Info: img/imgpathplan.png used on input line 37.
 (pdftex.def)             Requested size: 205.96938pt x 151.26517pt.
- [46
 
-]
-<img/imgbraivebound.png, id=1087, 280.11627pt x 183.19604pt>
+<img/imgbraivebound.png, id=1123, 280.11627pt x 183.19604pt>
 File: img/imgbraivebound.png Graphic file (type png)
 
 <use img/imgbraivebound.png>
 Package pdftex.def Info: img/imgbraivebound.png used on input line 53.
 (pdftex.def)             Requested size: 329.55226pt x 215.54327pt.
- [47 <./img/imgpathplan.png (PNG copy)> <./img/imgbraivebound.png>] <img/imgbra
-iverefsys.png, id=1096, 225.84375pt x 182.93344pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgbraiverefsys.png, id=1126, 225.84375pt x 182.93344pt>
 File: img/imgbraiverefsys.png Graphic file (type png)
 
 <use img/imgbraiverefsys.png>
 Package pdftex.def Info: img/imgbraiverefsys.png used on input line 64.
 (pdftex.def)             Requested size: 329.55226pt x 266.97173pt.
 
-<img/imgbraivebbpoints.png, id=1097, 200.75pt x 183.887pt>
+<img/imgbraivebbpoints.png, id=1127, 200.75pt x 183.887pt>
 File: img/imgbraivebbpoints.png Graphic file (type png)
 
 <use img/imgbraivebbpoints.png>
 Package pdftex.def Info: img/imgbraivebbpoints.png used on input line 70.
 (pdftex.def)             Requested size: 205.96938pt x 188.6818pt.
+ [54 <./img/imgpathplan.png (PNG copy)>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[48 <./img/imgbraiverefsys.png>]
+[55 <./img/imgbraivebound.png>] [56 <./img/imgbraiverefsys.png> <./img/imgbraiv
+ebbpoints.png>]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 77.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
@@ -1182,30 +1214,33 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 77.
 
-[49 <./img/imgbraivebbpoints.png>]
-<img/imgroad.png, id=1114, 708.52942pt x 615.00352pt>
+[57
+
+] <img/imgroad.png, id=1154, 708.52942pt x 615.00352pt>
 File: img/imgroad.png Graphic file (type png)
- <use img/imgroad.png>
+
+<use img/imgroad.png>
 Package pdftex.def Info: img/imgroad.png used on input line 158.
 (pdftex.def)             Requested size: 205.96938pt x 178.77812pt.
 
-<img/imgroadgates.png, id=1115, 271.69173pt x 601.52548pt>
+<img/imgroadgates.png, id=1155, 271.69173pt x 601.52548pt>
 File: img/imgroadgates.png Graphic file (type png)
 
 <use img/imgroadgates.png>
 Package pdftex.def Info: img/imgroadgates.png used on input line 163.
 (pdftex.def)             Requested size: 102.98468pt x 228.00381pt.
- [50]
+ [58]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imggatepot.png, id=1126, 139.87743pt x 272.29471pt>
+[59 <./img/imgroad.png>]
+<img/imggatepot.png, id=1172, 139.87743pt x 272.29471pt>
 File: img/imggatepot.png Graphic file (type png)
 
 <use img/imggatepot.png>
 Package pdftex.def Info: img/imggatepot.png used on input line 186.
 (pdftex.def)             Requested size: 82.38649pt x 160.37825pt.
- <img/imgobpot.png, id=1127, 218.416pt x 224.037pt>
+ <img/imgobpot.png, id=1173, 218.416pt x 224.037pt>
 File: img/imgobpot.png Graphic file (type png)
 
 <use img/imgobpot.png>
@@ -1215,57 +1250,55 @@ Package pdftex.def Info: img/imgobpot.png used on input line 190.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[51 <./img/imgroad.png>] [52 <./img/imgroadgates.png>]
-<img/imgobingrid.png, id=1142, 403.106pt x 403.106pt>
+[60 <./img/imgroadgates.png>]
+<img/imgobingrid.png, id=1183, 403.106pt x 403.106pt>
 File: img/imgobingrid.png Graphic file (type png)
 
 <use img/imgobingrid.png>
 Package pdftex.def Info: img/imgobingrid.png used on input line 231.
 (pdftex.def)             Requested size: 92.6856pt x 92.68167pt.
 
-<img/imgobrendered.png, id=1143, 353.32pt x 403.106pt>
+<img/imgobrendered.png, id=1184, 353.32pt x 403.106pt>
 File: img/imgobrendered.png Graphic file (type png)
 
 <use img/imgobrendered.png>
 Package pdftex.def Info: img/imgobrendered.png used on input line 235.
 (pdftex.def)             Requested size: 92.6856pt x 105.74617pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<img/imgobdt.png, id=1150, 403.106pt x 403.106pt>
+ [61 <./img/imggatepot.png> <./img/imgobpot.png>]
+<img/imgobdt.png, id=1200, 403.106pt x 403.106pt>
 File: img/imgobdt.png Graphic file (type png)
  <use img/imgobdt.png>
 Package pdftex.def Info: img/imgobdt.png used on input line 251.
 (pdftex.def)             Requested size: 123.58289pt x 123.58376pt.
 
-<img/imgmultiobdt.png, id=1151, 403.106pt x 403.106pt>
+<img/imgmultiobdt.png, id=1201, 403.106pt x 403.106pt>
 File: img/imgmultiobdt.png Graphic file (type png)
 
 <use img/imgmultiobdt.png>
 Package pdftex.def Info: img/imgmultiobdt.png used on input line 256.
 (pdftex.def)             Requested size: 123.58289pt x 123.58376pt.
- <img/imgrealdt.png, id=1152, 337.26pt x 315.1775pt>
+ <img/imgrealdt.png, id=1202, 337.26pt x 315.1775pt>
 File: img/imgrealdt.png Graphic file (type png)
 
 <use img/imgrealdt.png>
 Package pdftex.def Info: img/imgrealdt.png used on input line 261.
 (pdftex.def)             Requested size: 164.77298pt x 153.98625pt.
- [53 <./img/imggatepot.png> <./img/imgobpot.png>]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgfinalmap.png, id=1168, 403.106pt x 403.106pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[62 <./img/imgobingrid.png> <./img/imgobrendered.png> <./img/imgobdt.png>]
+<img/imgfinalmap.png, id=1216, 403.106pt x 403.106pt>
 File: img/imgfinalmap.png Graphic file (type png)
 
 <use img/imgfinalmap.png>
 Package pdftex.def Info: img/imgfinalmap.png used on input line 288.
 (pdftex.def)             Requested size: 123.58289pt x 123.58376pt.
 
-<img/imgstaticobstaclelut.png, id=1170, 1927.2pt x 973.6375pt>
+<img/imgstaticobstaclelut.png, id=1218, 1927.2pt x 973.6375pt>
 File: img/imgstaticobstaclelut.png Graphic file (type png)
 
 <use img/imgstaticobstaclelut.png>
@@ -1278,8 +1311,8 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[54 <./img/imgobingrid.png> <./img/imgobrendered.png> <./img/imgobdt.png>]
-<img/imgrealpotentialmap.png, id=1180, 395.4775pt x 499.8675pt>
+[63 <./img/imgmultiobdt.png> <./img/imgrealdt.png (PNG copy)>]
+<img/imgrealpotentialmap.png, id=1224, 395.4775pt x 499.8675pt>
 File: img/imgrealpotentialmap.png Graphic file (type png)
 
 <use img/imgrealpotentialmap.png>
@@ -1289,37 +1322,33 @@ Package pdftex.def Info: img/imgrealpotentialmap.png used on input line 313.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[55 <./img/imgmultiobdt.png> <./img/imgrealdt.png (PNG copy)>] [56 <./img/imgfi
-nalmap.png> <./img/imgstaticobstaclelut.png (PNG copy)>]
-<img/imgvehiclepoints.png, id=1193, 110.92604pt x 183.19604pt>
+[64 <./img/imgfinalmap.png> <./img/imgstaticobstaclelut.png (PNG copy)>]
+<img/imgvehiclepoints.png, id=1233, 110.92604pt x 183.19604pt>
 File: img/imgvehiclepoints.png Graphic file (type png)
 
 <use img/imgvehiclepoints.png>
 Package pdftex.def Info: img/imgvehiclepoints.png used on input line 344.
 (pdftex.def)             Requested size: 123.58289pt x 204.10472pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<img/img3pointsproblem.png, id=1194, 290.7607pt x 495.80582pt>
+ [65 <./img/imgrealpotentialmap.png (PNG copy)>]
+<img/img3pointsproblem.png, id=1238, 290.7607pt x 495.80582pt>
 File: img/img3pointsproblem.png Graphic file (type png)
 
 <use img/img3pointsproblem.png>
 Package pdftex.def Info: img/img3pointsproblem.png used on input line 363.
 (pdftex.def)             Requested size: 123.58289pt x 210.7336pt.
- [57 <./img/imgrealpotentialmap.png (PNG copy)>]
+
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[58 <./img/imgvehiclepoints.png>]
-<img/imgcompletepotwpath1.png, id=1206, 447.6725pt x 502.87875pt>
+[66 <./img/imgvehiclepoints.png>] [67 <./img/img3pointsproblem.png>]
+<img/imgcompletepotwpath1.png, id=1251, 447.6725pt x 502.87875pt>
 File: img/imgcompletepotwpath1.png Graphic file (type png)
 
 <use img/imgcompletepotwpath1.png>
 Package pdftex.def Info: img/imgcompletepotwpath1.png used on input line 409.
 (pdftex.def)             Requested size: 185.37119pt x 208.2304pt.
 
-<img/imgcompletepotwpath2.png, id=1207, 320.19624pt x 416.55624pt>
+<img/imgcompletepotwpath2.png, id=1252, 320.19624pt x 416.55624pt>
 File: img/imgcompletepotwpath2.png Graphic file (type png)
 
 <use img/imgcompletepotwpath2.png>
@@ -1329,23 +1358,25 @@ Package pdftex.def Info: img/imgcompletepotwpath2.png used on input line 413.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[59 <./img/img3pointsproblem.png>] [60 <./img/imgcompletepotwpath1.png (PNG cop
-y)> <./img/imgcompletepotwpath2.png (PNG copy)>]
-<img/imgsplines.png, id=1228, 1927.2pt x 973.6375pt>
+[68] [69 <./img/imgcompletepotwpath1.png (PNG copy)> <./img/imgcompletepotwpath
+2.png (PNG copy)>] <img/imgsplines.png, id=1271, 1927.2pt x 973.6375pt>
 File: img/imgsplines.png Graphic file (type png)
- <use img/imgsplines.png>
+
+<use img/imgsplines.png>
 Package pdftex.def Info: img/imgsplines.png used on input line 472.
 (pdftex.def)             Requested size: 411.93877pt x 208.10974pt.
 
-[61 <./img/imgsplines.png (PNG copy)>]
-<img/imgquadraticcurvature.png, id=1237, 1927.2pt x 973.6375pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<img/imgquadraticcurvature.png, id=1273, 1927.2pt x 973.6375pt>
 File: img/imgquadraticcurvature.png Graphic file (type png)
 
 <use img/imgquadraticcurvature.png>
 Package pdftex.def Info: img/imgquadraticcurvature.png used on input line 482.
 (pdftex.def)             Requested size: 411.93877pt x 208.10974pt.
 
-<img/imgquadraticcurvaturepath.png, id=1238, 1927.2pt x 973.6375pt>
+<img/imgquadraticcurvaturepath.png, id=1274, 1927.2pt x 973.6375pt>
 File: img/imgquadraticcurvaturepath.png Graphic file (type png)
 
 <use img/imgquadraticcurvaturepath.png>
@@ -1356,30 +1387,30 @@ Package pdftex.def Info: img/imgquadraticcurvaturepath.png used on input line 4
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[62] [63 <./img/imgquadraticcurvature.png (PNG copy)> <./img/imgquadraticcurvat
-urepath.png (PNG copy)>]
-<img/imgspacevar1.png, id=1251, 271.15256pt x 489.08302pt>
+[70] [71 <./img/imgsplines.png (PNG copy)>] [72 <./img/imgquadraticcurvature.pn
+g (PNG copy)> <./img/imgquadraticcurvaturepath.png (PNG copy)>]
+<img/imgspacevar1.png, id=1296, 271.15256pt x 489.08302pt>
 File: img/imgspacevar1.png Graphic file (type png)
 
 <use img/imgspacevar1.png>
 Package pdftex.def Info: img/imgspacevar1.png used on input line 513.
 (pdftex.def)             Requested size: 123.58289pt x 222.90625pt.
 
-<img/imgspacevar2.png, id=1252, 322.69395pt x 275.07419pt>
+<img/imgspacevar2.png, id=1297, 322.69395pt x 275.07419pt>
 File: img/imgspacevar2.png Graphic file (type png)
 
 <use img/imgspacevar2.png>
 Package pdftex.def Info: img/imgspacevar2.png used on input line 517.
 (pdftex.def)             Requested size: 185.37119pt x 158.01532pt.
 
-<img/imgspacevar3.png, id=1255, 271.15256pt x 485.72163pt>
+<img/imgspacevar3.png, id=1300, 271.15256pt x 485.72163pt>
 File: img/imgspacevar3.png Graphic file (type png)
 
 <use img/imgspacevar3.png>
 Package pdftex.def Info: img/imgspacevar3.png used on input line 527.
 (pdftex.def)             Requested size: 123.58289pt x 221.37425pt.
 
-<img/imgspacevar4.png, id=1256, 352.94652pt x 275.07419pt>
+<img/imgspacevar4.png, id=1301, 352.94652pt x 275.07419pt>
 File: img/imgspacevar4.png Graphic file (type png)
 
 <use img/imgspacevar4.png>
@@ -1389,10 +1420,10 @@ Package pdftex.def Info: img/imgspacevar4.png used on input line 531.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[64
+[73
 
  <./img/imgspacevar1.png> <./img/imgspacevar2.png>]
-<img/imgnodegrids.png, id=1266, 1927.2pt x 973.6375pt>
+<img/imgnodegrids.png, id=1311, 1927.2pt x 973.6375pt>
 File: img/imgnodegrids.png Graphic file (type png)
 
 <use img/imgnodegrids.png>
@@ -1402,8 +1433,8 @@ Package pdftex.def Info: img/imgnodegrids.png used on input line 553.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[65 <./img/imgspacevar3.png> <./img/imgspacevar4.png>] [66 <./img/imgnodegrids.
-png (PNG copy)>] [67]
+[74 <./img/imgspacevar3.png> <./img/imgspacevar4.png>] [75 <./img/imgnodegrids.
+png (PNG copy)>] [76] [77]
 Overfull \hbox (4.89624pt too wide) in paragraph at lines 640--663
 []\OT1/ptm/m/n/10 Il fun-zio-na-men-to di que-sto al-go-rit-mo si ba-sa sul-l'u
 -ti-liz-zo del \OT1/ptm/m/it/10 sim-ples-so\OT1/ptm/m/n/10 . Un sim-ples-so $\O
@@ -1418,27 +1449,31 @@ ptmcm/m/it/10 ; v[] \OT1/ptmcm/m/n/10 = [][] \OML/ptmcm/m/it/10 ; v[] \OT1/ptmc
 m/m/n/10 = [][] \OML/ptmcm/m/it/10 ; :::v[] \OT1/ptmcm/m/n/10 =
  []
 
-[68] <img/imgrk.png, id=1303, 1606.74698pt x 776.48233pt>
+[78] <img/imgrk.png, id=1351, 1606.74698pt x 776.48233pt>
 File: img/imgrk.png Graphic file (type png)
  <use img/imgrk.png>
 Package pdftex.def Info: img/imgrk.png used on input line 701.
 (pdftex.def)             Requested size: 411.93877pt x 199.07263pt.
 
-[69 <./img/imgrk.png>]
-<img/imgasynt1.png, id=1310, 1018.50279pt x 824.66232pt>
+[79 <./img/imgrk.png>]
+<img/imgasynt1.png, id=1358, 1018.50279pt x 824.66232pt>
 File: img/imgasynt1.png Graphic file (type png)
 
 <use img/imgasynt1.png>
 Package pdftex.def Info: img/imgasynt1.png used on input line 732.
 (pdftex.def)             Requested size: 288.35587pt x 233.47087pt.
- [70 <./img/imgasynt1.png>]
-<img/imggamma.png, id=1319, 1927.2pt x 973.6375pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[80] [81 <./img/imgasynt1.png>]
+<img/imggamma.png, id=1375, 1927.2pt x 973.6375pt>
 File: img/imggamma.png Graphic file (type png)
  <use img/imggamma.png>
 Package pdftex.def Info: img/imggamma.png used on input line 795.
 (pdftex.def)             Requested size: 411.93877pt x 208.10974pt.
 
-<img/imggammainverse.png, id=1320, 1927.2pt x 973.6375pt>
+<img/imggammainverse.png, id=1376, 1927.2pt x 973.6375pt>
 File: img/imggammainverse.png Graphic file (type png)
 
 <use img/imggammainverse.png>
@@ -1448,31 +1483,29 @@ Package pdftex.def Info: img/imggammainverse.png used on input line 800.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[71] <img/imgprecomputeda0.png, id=1333, 869.2475pt x 973.6375pt>
+[82 <./img/imggamma.png (PNG copy)>]
+<img/imgprecomputeda0.png, id=1385, 869.2475pt x 973.6375pt>
 File: img/imgprecomputeda0.png Graphic file (type png)
 
 <use img/imgprecomputeda0.png>
 Package pdftex.def Info: img/imgprecomputeda0.png used on input line 818.
 (pdftex.def)             Requested size: 185.37119pt x 207.63434pt.
 
-<img/imgprecomputedb0.png, id=1334, 523.9575pt x 973.6375pt>
+<img/imgprecomputedb0.png, id=1386, 523.9575pt x 973.6375pt>
 File: img/imgprecomputedb0.png Graphic file (type png)
 
 <use img/imgprecomputedb0.png>
 Package pdftex.def Info: img/imgprecomputedb0.png used on input line 822.
 (pdftex.def)             Requested size: 185.37119pt x 344.46263pt.
 
-<img/imgprecomputedc0.png, id=1335, 1237.62375pt x 971.63pt>
+<img/imgprecomputedc0.png, id=1387, 1237.62375pt x 971.63pt>
 File: img/imgprecomputedc0.png Graphic file (type png)
 
 <use img/imgprecomputedc0.png>
 Package pdftex.def Info: img/imgprecomputedc0.png used on input line 826.
 (pdftex.def)             Requested size: 185.37119pt x 145.53064pt.
 
-<img/imgprecomputedd0.png, id=1336, 1927.2pt x 973.6375pt>
+<img/imgprecomputedd0.png, id=1388, 1927.2pt x 973.6375pt>
 File: img/imgprecomputedd0.png Graphic file (type png)
 
 <use img/imgprecomputedd0.png>
@@ -1482,7 +1515,7 @@ Package pdftex.def Info: img/imgprecomputedd0.png used on input line 830.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgprecomputeda02.png, id=1338, 1927.2pt x 973.6375pt>
+<img/imgprecomputeda02.png, id=1390, 1927.2pt x 973.6375pt>
 File: img/imgprecomputeda02.png Graphic file (type png)
 
 <use img/imgprecomputeda02.png>
@@ -1492,16 +1525,16 @@ Package pdftex.def Info: img/imgprecomputeda02.png used on input line 839.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[72 <./img/imggamma.png (PNG copy)>] [73 <./img/imggammainverse.png (PNG copy)>
-] [74 <./img/imgprecomputeda0.png (PNG copy)> <./img/imgprecomputedb0.png (PNG 
-copy)> <./img/imgprecomputedc0.png (PNG copy)> <./img/imgprecomputedd0.png (PNG
- copy)>] [75 <./img/imgprecomputeda02.png (PNG copy)>]
+[83 <./img/imggammainverse.png (PNG copy)>] [84] [85 <./img/imgprecomputeda0.pn
+g (PNG copy)> <./img/imgprecomputedb0.png (PNG copy)> <./img/imgprecomputedc0.p
+ng (PNG copy)> <./img/imgprecomputedd0.png (PNG copy)>] [86 <./img/imgprecomput
+eda02.png (PNG copy)>]
 Overfull \hbox (43.03398pt too wide) in paragraph at lines 864--868
 \OT1/ptm/m/n/10 iet-to-ria ot-ti-ma $[][]$. Una tra-iet-to-ria $[]$, co-me an-t
 i-ci-pa-to in [][]3.1[][], []e un in-sie-me di sta-ti $[]$. 
  []
 
-<img/imgaccelerationplan.png, id=1359, 458.71375pt x 442.65375pt>
+<img/imgaccelerationplan.png, id=1411, 458.71375pt x 442.65375pt>
 File: img/imgaccelerationplan.png Graphic file (type png)
 
 <use img/imgaccelerationplan.png>
@@ -1524,16 +1557,20 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 886.
 
-[76
+[87
 
- <./img/imgaccelerationplan.png (PNG copy)>] [77]
-<img/imgstepfunc.png, id=1378, 1537.27814pt x 776.48233pt>
+ <./img/imgaccelerationplan.png (PNG copy)>] [88]
+<img/imgstepfunc.png, id=1430, 1537.27814pt x 776.48233pt>
 File: img/imgstepfunc.png Graphic file (type png)
 
 <use img/imgstepfunc.png>
 Package pdftex.def Info: img/imgstepfunc.png used on input line 955.
 (pdftex.def)             Requested size: 329.55226pt x 166.45467pt.
- [78 <./img/imgstepfunc.png>]
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[89] [90 <./img/imgstepfunc.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1003.
@@ -1562,21 +1599,21 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1014.
 
-[79] <img/imgdynobpath.png, id=1396, 272.56798pt x 369.96497pt>
+[91] <img/imgdynobpath.png, id=1453, 272.56798pt x 369.96497pt>
 File: img/imgdynobpath.png Graphic file (type png)
 
 <use img/imgdynobpath.png>
 Package pdftex.def Info: img/imgdynobpath.png used on input line 1040.
 (pdftex.def)             Requested size: 164.77298pt x 223.65166pt.
- [80 <./img/imgdynobpath.png>]
-<img/imgregionbuild.png, id=1405, 411.77094pt x 419.05396pt>
+ [92 <./img/imgdynobpath.png>]
+<img/imgregionbuild.png, id=1461, 411.77094pt x 419.05396pt>
 File: img/imgregionbuild.png Graphic file (type png)
 
 <use img/imgregionbuild.png>
 Package pdftex.def Info: img/imgregionbuild.png used on input line 1059.
 (pdftex.def)             Requested size: 329.55226pt x 335.39706pt.
 
-<img/imgcollisionregionslice.png, id=1406, 454.90884pt x 336.69977pt>
+<img/imgcollisionregionslice.png, id=1462, 454.90884pt x 336.69977pt>
 File: img/imgcollisionregionslice.png Graphic file (type png)
 
 <use img/imgcollisionregionslice.png>
@@ -1587,28 +1624,28 @@ Package pdftex.def Info: img/imgcollisionregionslice.png used on input line 106
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgdynamic1.png, id=1413, 110.92604pt x 420.73465pt>
+<img/imgdynamic1.png, id=1469, 110.92604pt x 420.73465pt>
 File: img/imgdynamic1.png Graphic file (type png)
 
 <use img/imgdynamic1.png>
 Package pdftex.def Info: img/imgdynamic1.png used on input line 1077.
 (pdftex.def)             Requested size: 61.7883pt x 234.36433pt.
 
-<img/imgcollisionregion1.png, id=1414, 1927.2pt x 973.6375pt>
+<img/imgcollisionregion1.png, id=1470, 1927.2pt x 973.6375pt>
 File: img/imgcollisionregion1.png Graphic file (type png)
 
 <use img/imgcollisionregion1.png>
 Package pdftex.def Info: img/imgcollisionregion1.png used on input line 1081.
 (pdftex.def)             Requested size: 308.95407pt x 156.0823pt.
 
-<img/imgdynamic2.png, id=1415, 210.0872pt x 420.73465pt>
+<img/imgdynamic2.png, id=1471, 210.0872pt x 420.73465pt>
 File: img/imgdynamic2.png Graphic file (type png)
 
 <use img/imgdynamic2.png>
 Package pdftex.def Info: img/imgdynamic2.png used on input line 1085.
 (pdftex.def)             Requested size: 102.98468pt x 206.23882pt.
 
-<img/imgcollisionregion2.png, id=1416, 1927.2pt x 973.6375pt>
+<img/imgcollisionregion2.png, id=1472, 1927.2pt x 973.6375pt>
 File: img/imgcollisionregion2.png Graphic file (type png)
 
 <use img/imgcollisionregion2.png>
@@ -1618,8 +1655,8 @@ Package pdftex.def Info: img/imgcollisionregion2.png used on input line 1089.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[81 <./img/imgregionbuild.png>]
-<img/imgdynobsimulationerror.png, id=1423, 119.65231pt x 117.73788pt>
+[93 <./img/imgregionbuild.png>]
+<img/imgdynobsimulationerror.png, id=1479, 119.65231pt x 117.73788pt>
 File: img/imgdynobsimulationerror.png Graphic file (type png)
 
 <use img/imgdynobsimulationerror.png>
@@ -1630,9 +1667,11 @@ Package pdftex.def Info: img/imgdynobsimulationerror.png used on input line 110
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[82 <./img/imgcollisionregionslice.png>] [83 <./img/imgdynamic1.png> <./img/img
+[94 <./img/imgcollisionregionslice.png>] [95 <./img/imgdynamic1.png> <./img/img
 collisionregion1.png (PNG copy)> <./img/imgdynamic2.png> <./img/imgcollisionreg
-ion2.png (PNG copy)>] [84 <./img/imgdynobsimulationerror.png>]
+ion2.png (PNG copy)>] [96 <./img/imgdynobsimulationerror.png>] [97
+
+]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1173.
@@ -1649,15 +1688,17 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1173.
 
-[85
-
-] [86] <img/imgmaxspeedlut.png, id=1464, 1927.2pt x 973.6375pt>
+[98] <img/imgmaxspeedlut.png, id=1519, 1927.2pt x 973.6375pt>
 File: img/imgmaxspeedlut.png Graphic file (type png)
 
 <use img/imgmaxspeedlut.png>
 Package pdftex.def Info: img/imgmaxspeedlut.png used on input line 1235.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
- [87 <./img/imgmaxspeedlut.png (PNG copy)>]
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[99] [100 <./img/imgmaxspeedlut.png (PNG copy)>]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1302.
@@ -1674,7 +1715,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1302.
 
-[88] [89]
+[101] [102]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1369.
@@ -1691,35 +1732,42 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 1369.
 
-[90] <img/imgrealtime.png, id=1502, 1927.2pt x 973.6375pt>
+[103] [104] <img/imgrealtime.png, id=1567, 1927.2pt x 973.6375pt>
 File: img/imgrealtime.png Graphic file (type png)
 
 <use img/imgrealtime.png>
 Package pdftex.def Info: img/imgrealtime.png used on input line 1474.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
- [91] [92 <./img/imgrealtime.png (PNG copy)>]
-<img/imggateocclusion.png, id=1514, 339.2675pt x 450.68375pt>
+ [105 <./img/imgrealtime.png (PNG copy)>]
+<img/imggateocclusion.png, id=1574, 339.2675pt x 450.68375pt>
 File: img/imggateocclusion.png Graphic file (type png)
 
 <use img/imggateocclusion.png>
 Package pdftex.def Info: img/imggateocclusion.png used on input line 1504.
 (pdftex.def)             Requested size: 164.77298pt x 218.88393pt.
- [93 <./img/imggateocclusion.png (PNG copy)>]
-<img/imgdynamicingate.png, id=1520, 280.04625pt x 377.41pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[106] <img/imgdynamicingate.png, id=1581, 280.04625pt x 377.41pt>
 File: img/imgdynamicingate.png Graphic file (type png)
 
 <use img/imgdynamicingate.png>
 Package pdftex.def Info: img/imgdynamicingate.png used on input line 1530.
 (pdftex.def)             Requested size: 164.77298pt x 222.06529pt.
 
-<img/imggateobstruction1.png, id=1522, 279.0425pt x 495.8525pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[107 <./img/imggateocclusion.png (PNG copy)>]
+<img/imggateobstruction1.png, id=1587, 279.0425pt x 495.8525pt>
 File: img/imggateobstruction1.png Graphic file (type png)
 
 <use img/imggateobstruction1.png>
 Package pdftex.def Info: img/imggateobstruction1.png used on input line 1543.
 (pdftex.def)             Requested size: 171.78152pt x 305.26147pt.
 
-<img/imggateobstruction2.png, id=1523, 296.10625pt x 488.82625pt>
+<img/imggateobstruction2.png, id=1588, 296.10625pt x 488.82625pt>
 File: img/imggateobstruction2.png Graphic file (type png)
 
 <use img/imggateobstruction2.png>
@@ -1729,8 +1777,8 @@ Package pdftex.def Info: img/imggateobstruction2.png used on input line 1547.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[94 <./img/imgdynamicingate.png (PNG copy)>]
-<img/imgdistanzasicurezza.png, id=1529, 249.86372pt x 704.77255pt>
+[108 <./img/imgdynamicingate.png (PNG copy)>]
+<img/imgdistanzasicurezza.png, id=1594, 249.86372pt x 704.77255pt>
 File: img/imgdistanzasicurezza.png Graphic file (type png)
 
 <use img/imgdistanzasicurezza.png>
@@ -1740,23 +1788,27 @@ Package pdftex.def Info: img/imgdistanzasicurezza.png used on input line 1569.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[95 <./img/imggateobstruction1.png (PNG copy)> <./img/imggateobstruction2.png (
-PNG copy)>] [96 <./img/imgdistanzasicurezza.png>]
-<img/imgdynamiccollision1.png, id=1542, 196.08139pt x 528.85953pt>
+[109 <./img/imggateobstruction1.png (PNG copy)> <./img/imggateobstruction2.png 
+(PNG copy)>]
+<img/imgdynamiccollision1.png, id=1601, 196.08139pt x 528.85953pt>
 File: img/imgdynamiccollision1.png Graphic file (type png)
 
 <use img/imgdynamiccollision1.png>
 Package pdftex.def Info: img/imgdynamiccollision1.png used on input line 1586.
 (pdftex.def)             Requested size: 123.58289pt x 333.32045pt.
- [97 <./img/imgdynamiccollision1.png>]
-<img/imgdynamiccollision2.png, id=1549, 215.68953pt x 528.85953pt>
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[110 <./img/imgdistanzasicurezza.png>] [111 <./img/imgdynamiccollision1.png>]
+<img/imgdynamiccollision2.png, id=1613, 215.68953pt x 528.85953pt>
 File: img/imgdynamiccollision2.png Graphic file (type png)
 
 <use img/imgdynamiccollision2.png>
 Package pdftex.def Info: img/imgdynamiccollision2.png used on input line 1608.
 (pdftex.def)             Requested size: 123.58289pt x 303.01859pt.
 
-<img/imgdynamicavoidance.png, id=1552, 196.08139pt x 528.85953pt>
+<img/imgdynamicavoidance.png, id=1616, 196.08139pt x 528.85953pt>
 File: img/imgdynamicavoidance.png Graphic file (type png)
 
 <use img/imgdynamicavoidance.png>
@@ -1766,26 +1818,30 @@ Package pdftex.def Info: img/imgdynamicavoidance.png used on input line 1617.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[98 <./img/imgdynamiccollision2.png>] [99 <./img/imgdynamicavoidance.png>]
-<img/imgclasschange1.png, id=1565, 355.3275pt x 314.17375pt>
+[112 <./img/imgdynamiccollision2.png>] [113 <./img/imgdynamicavoidance.png>]
+<img/imgclasschange1.png, id=1630, 355.3275pt x 314.17375pt>
 File: img/imgclasschange1.png Graphic file (type png)
 
 <use img/imgclasschange1.png>
 Package pdftex.def Info: img/imgclasschange1.png used on input line 1657.
 (pdftex.def)             Requested size: 185.37119pt x 163.9034pt.
 
-<img/imgclasschange2.png, id=1566, 356.33125pt x 312.16624pt>
+<img/imgclasschange2.png, id=1631, 356.33125pt x 312.16624pt>
 File: img/imgclasschange2.png Graphic file (type png)
 
 <use img/imgclasschange2.png>
 Package pdftex.def Info: img/imgclasschange2.png used on input line 1661.
 (pdftex.def)             Requested size: 185.37119pt x 162.39406pt.
-) (./cap4.tex [100 <./img/imgclasschange1.png (PNG copy)> <./img/imgclasschange
-2.png (PNG copy)>]
-Capitolo 4.
-[101
 
-] <img/imgavoidance1.png, id=1579, 205.76875pt x 497.86pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./cap4.tex [114] [115 <./img/imgclasschange1.png (PNG copy)> <./img/imgclass
+change2.png (PNG copy)>]
+Capitolo 4.
+[116
+
+] <img/imgavoidance1.png, id=1648, 205.76875pt x 497.86pt>
 File: img/imgavoidance1.png Graphic file (type png)
 
 <use img/imgavoidance1.png>
@@ -1795,7 +1851,7 @@ Package pdftex.def Info: img/imgavoidance1.png used on input line 61.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgavoidance2.png, id=1580, 429.605pt x 178.6675pt>
+<img/imgavoidance2.png, id=1649, 429.605pt x 178.6675pt>
 File: img/imgavoidance2.png Graphic file (type png)
 
 <use img/imgavoidance2.png>
@@ -1805,7 +1861,7 @@ Package pdftex.def Info: img/imgavoidance2.png used on input line 66.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<img/imgavoidance3.png, id=1581, 79.29625pt x 216.81pt>
+<img/imgavoidance3.png, id=1650, 79.29625pt x 216.81pt>
 File: img/imgavoidance3.png Graphic file (type png)
 
 <use img/imgavoidance3.png>
@@ -1815,21 +1871,21 @@ Package pdftex.def Info: img/imgavoidance3.png used on input line 71.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[102] [103 <./img/imgavoidance1.png (PNG copy)> <./img/imgavoidance2.png (PNG c
-opy)>] [104 <./img/imgavoidance3.png (PNG copy)>]
-<img/imgcase0.png, id=1601, 467.7475pt x 344.28625pt>
+[117] [118 <./img/imgavoidance1.png (PNG copy)>] [119 <./img/imgavoidance2.png 
+(PNG copy)> <./img/imgavoidance3.png (PNG copy)>]
+<img/imgcase0.png, id=1671, 467.7475pt x 344.28625pt>
 File: img/imgcase0.png Graphic file (type png)
  <use img/imgcase0.png>
 Package pdftex.def Info: img/imgcase0.png used on input line 105.
 (pdftex.def)             Requested size: 288.35587pt x 212.25224pt.
 
-<img/imgcase1.png, id=1603, 338.26375pt x 393.47pt>
+<img/imgcase1.png, id=1673, 338.26375pt x 393.47pt>
 File: img/imgcase1.png Graphic file (type png)
  <use img/imgcase1.png>
 Package pdftex.def Info: img/imgcase1.png used on input line 116.
 (pdftex.def)             Requested size: 144.18108pt x 167.71785pt.
 
-<img/imgcase2.png, id=1604, 350.30875pt x 177.66376pt>
+<img/imgcase2.png, id=1674, 350.30875pt x 177.66376pt>
 File: img/imgcase2.png Graphic file (type png)
  <use img/imgcase2.png>
 Package pdftex.def Info: img/imgcase2.png used on input line 120.
@@ -1838,101 +1894,94 @@ Package pdftex.def Info: img/imgcase2.png used on input line 120.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[105
+[120
 
  <./img/imgcase0.png (PNG copy)>]
-<img/imgcase3b.png, id=1612, 351.3125pt x 190.7125pt>
+<img/imgcase3b.png, id=1682, 351.3125pt x 190.7125pt>
 File: img/imgcase3b.png Graphic file (type png)
  <use img/imgcase3b.png>
 Package pdftex.def Info: img/imgcase3b.png used on input line 133.
 (pdftex.def)             Requested size: 185.37119pt x 100.6319pt.
 
-<img/imgcase3a.png, id=1613, 351.3125pt x 190.7125pt>
+<img/imgcase3a.png, id=1683, 351.3125pt x 190.7125pt>
 File: img/imgcase3a.png Graphic file (type png)
  <use img/imgcase3a.png>
 Package pdftex.def Info: img/imgcase3a.png used on input line 137.
 (pdftex.def)             Requested size: 185.37119pt x 100.6319pt.
 
-<img/imgcase4a.png, id=1617, 213.79875pt x 381.425pt>
+[121 <./img/imgcase1.png (PNG copy)> <./img/imgcase2.png (PNG copy)> <./img/img
+case3b.png (PNG copy)> <./img/imgcase3a.png (PNG copy)>]
+<img/imgcase4a.png, id=1691, 213.79875pt x 381.425pt>
 File: img/imgcase4a.png Graphic file (type png)
  <use img/imgcase4a.png>
 Package pdftex.def Info: img/imgcase4a.png used on input line 155.
 (pdftex.def)             Requested size: 144.18108pt x 257.22377pt.
 
-<img/imgcase4b.png, id=1618, 210.7875pt x 381.425pt>
+<img/imgcase4b.png, id=1692, 210.7875pt x 381.425pt>
 File: img/imgcase4b.png Graphic file (type png)
  <use img/imgcase4b.png>
 Package pdftex.def Info: img/imgcase4b.png used on input line 159.
 (pdftex.def)             Requested size: 144.18108pt x 260.90205pt.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[106 <./img/imgcase1.png (PNG copy)> <./img/imgcase2.png (PNG copy)> <./img/img
-case3b.png (PNG copy)> <./img/imgcase3a.png (PNG copy)>]
-<img/imgonlyprecomputed.png, id=1624, 301.125pt x 230.8625pt>
+<img/imgonlyprecomputed.png, id=1694, 301.125pt x 230.8625pt>
 File: img/imgonlyprecomputed.png Graphic file (type png)
 
 <use img/imgonlyprecomputed.png>
 Package pdftex.def Info: img/imgonlyprecomputed.png used on input line 177.
 (pdftex.def)             Requested size: 288.35587pt x 221.09354pt.
 
-<img/imgonlyoptimization.png, id=1625, 302.12875pt x 240.9pt>
+<img/imgonlyoptimization.png, id=1695, 302.12875pt x 240.9pt>
 File: img/imgonlyoptimization.png Graphic file (type png)
 
 <use img/imgonlyoptimization.png>
 Package pdftex.def Info: img/imgonlyoptimization.png used on input line 182.
 (pdftex.def)             Requested size: 288.35587pt x 229.91968pt.
 
-<img/imgprecomputedandoptimization.png, id=1626, 301.125pt x 230.8625pt>
+<img/imgprecomputedandoptimization.png, id=1696, 301.125pt x 230.8625pt>
 File: img/imgprecomputedandoptimization.png Graphic file (type png)
 
 <use img/imgprecomputedandoptimization.png>
 Package pdftex.def Info: img/imgprecomputedandoptimization.png used on input li
 ne 187.
 (pdftex.def)             Requested size: 288.35587pt x 221.09354pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+ [122 <./img/imgcase4a.png (PNG copy)> <./img/imgcase4b.png>]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[107 <./img/imgcase4a.png (PNG copy)> <./img/imgcase4b.png>] [108 <./img/imgonl
-yprecomputed.png (PNG copy)> <./img/imgonlyoptimization.png (PNG copy)>]
-[109 <./img/imgprecomputedandoptimization.png (PNG copy)>]
-<img/imgcurvaturediff.png, id=1647, 1927.2pt x 973.6375pt>
+[123 <./img/imgonlyprecomputed.png (PNG copy)>] [124 <./img/imgonlyoptimization
+.png (PNG copy)> <./img/imgprecomputedandoptimization.png (PNG copy)>]
+<img/imgcurvaturediff.png, id=1716, 1927.2pt x 973.6375pt>
 File: img/imgcurvaturediff.png Graphic file (type png)
 
 <use img/imgcurvaturediff.png>
 Package pdftex.def Info: img/imgcurvaturediff.png used on input line 208.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
 
-<img/imgpathdiff.png, id=1648, 1927.2pt x 973.6375pt>
+<img/imgpathdiff.png, id=1717, 1927.2pt x 973.6375pt>
 File: img/imgpathdiff.png Graphic file (type png)
 
 <use img/imgpathdiff.png>
 Package pdftex.def Info: img/imgpathdiff.png used on input line 212.
 (pdftex.def)             Requested size: 329.55226pt x 166.48186pt.
 
-<img/imgcache0a1.png, id=1652, 628.3475pt x 973.6375pt>
+<img/imgcache0a1.png, id=1721, 628.3475pt x 973.6375pt>
 File: img/imgcache0a1.png Graphic file (type png)
 
 <use img/imgcache0a1.png>
 Package pdftex.def Info: img/imgcache0a1.png used on input line 221.
 (pdftex.def)             Requested size: 288.35587pt x 446.80902pt.
 
-<img/imgcache0a2.png, id=1653, 648.4225pt x 973.6375pt>
+<img/imgcache0a2.png, id=1722, 648.4225pt x 973.6375pt>
 File: img/imgcache0a2.png Graphic file (type png)
 
 <use img/imgcache0a2.png>
 Package pdftex.def Info: img/imgcache0a2.png used on input line 226.
 (pdftex.def)             Requested size: 288.35587pt x 432.97762pt.
 
-<img/imgcache0a3.png, id=1654, 525.965pt x 973.6375pt>
+<img/imgcache0a3.png, id=1723, 525.965pt x 973.6375pt>
 File: img/imgcache0a3.png Graphic file (type png)
 
 <use img/imgcache0a3.png>
@@ -1948,30 +1997,30 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[110
+[125
 
  <./img/imgcurvaturediff.png (PNG copy)> <./img/imgpathdiff.png (PNG copy)>] [1
-11 <./img/imgcache0a1.png (PNG copy)>] [112 <./img/imgcache0a2.png (PNG copy)>]
- [113 <./img/imgcache0a3.png (PNG copy)>]
+26 <./img/imgcache0a1.png (PNG copy)>] [127 <./img/imgcache0a2.png (PNG copy)>]
+ [128 <./img/imgcache0a3.png (PNG copy)>]
 Overfull \hbox (3.3678pt too wide) in paragraph at lines 254--261
  [][] 
  []
 
-<img/imgterrhisto1.png, id=1675, 1927.2pt x 973.6375pt>
+<img/imgterrhisto1.png, id=1743, 1927.2pt x 973.6375pt>
 File: img/imgterrhisto1.png Graphic file (type png)
 
 <use img/imgterrhisto1.png>
 Package pdftex.def Info: img/imgterrhisto1.png used on input line 274.
 (pdftex.def)             Requested size: 370.74237pt x 187.29579pt.
 
-<img/imgterrhisto2.png, id=1676, 1927.2pt x 973.6375pt>
+<img/imgterrhisto2.png, id=1744, 1927.2pt x 973.6375pt>
 File: img/imgterrhisto2.png Graphic file (type png)
 
 <use img/imgterrhisto2.png>
 Package pdftex.def Info: img/imgterrhisto2.png used on input line 278.
 (pdftex.def)             Requested size: 370.74237pt x 187.29579pt.
 
-<img/imgterrhisto3.png, id=1677, 1927.2pt x 973.6375pt>
+<img/imgterrhisto3.png, id=1745, 1927.2pt x 973.6375pt>
 File: img/imgterrhisto3.png Graphic file (type png)
 
 <use img/imgterrhisto3.png>
@@ -1984,68 +2033,83 @@ LaTeX Warning: Float too large for page by 51.49994pt on input line 286.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[114
+[129
 
-] [115] [116 <./img/imgterrhisto1.png> <./img/imgterrhisto2.png (PNG copy)> <./
+] [130] [131 <./img/imgterrhisto1.png> <./img/imgterrhisto2.png (PNG copy)> <./
 img/imgterrhisto3.png (PNG copy)>]
 Overfull \hbox (26.69899pt too wide) in paragraph at lines 337--339
 []\OT1/ptm/m/n/10 questi tem-pi so-no sta-ti ot-te-nu-ti su un pro-ces-so-re []
 \OT1/pcr/m/n/10 Intel(R)[] Core(TM)[] i7-3770[] CPU[] @[] 3.40GHz
  []
 
-<img/imgproud3.jpg, id=1695, 481.8pt x 361.35pt>
+[132
+
+] <img/imgproud3.jpg, id=1769, 481.8pt x 361.35pt>
 File: img/imgproud3.jpg Graphic file (type jpg)
  <use img/imgproud3.jpg>
 Package pdftex.def Info: img/imgproud3.jpg used on input line 352.
 (pdftex.def)             Requested size: 240.8994pt x 180.67456pt.
 
-[117
-
-]
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[118 <./img/imgproud3.jpg>] <img/imgproud1.jpg, id=1708, 1686.3pt x 951.555pt>
+[133 <./img/imgproud3.jpg>] <img/imgproud1.jpg, id=1777, 1686.3pt x 951.555pt>
 File: img/imgproud1.jpg Graphic file (type jpg)
 
 <use img/imgproud1.jpg>
 Package pdftex.def Info: img/imgproud1.jpg used on input line 391.
 (pdftex.def)             Requested size: 370.74237pt x 209.19754pt.
- <img/imgproud2.jpg, id=1709, 4625.28pt x 3468.96pt>
+ <img/imgproud2.jpg, id=1778, 4625.28pt x 3468.96pt>
 File: img/imgproud2.jpg Graphic file (type jpg)
 
 <use img/imgproud2.jpg>
 Package pdftex.def Info: img/imgproud2.jpg used on input line 396.
 (pdftex.def)             Requested size: 370.74237pt x 278.05179pt.
-) (./cap5.tex [119] [120 <./img/imgproud1.jpg> <./img/imgproud2.jpg>]
+) (./cap5.tex [134] [135 <./img/imgproud1.jpg> <./img/imgproud2.jpg>]
 Capitolo 5.
-[121
+[136
 
-] [122] [123]) (./RINGRAZIAMENTI.tex [124]) [125
-
-] (./tesi.bbl [126
-
+] [137] [138] [139]) (./RINGRAZIAMENTI.tex [140] [141
 
 ]
-[127])
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 132.
- [128]
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 132.
+<img/imgthanksgooglewiki.jpg, id=1817, 154.176pt x 130.5678pt>
+File: img/imgthanksgooglewiki.jpg Graphic file (type jpg)
+
+<use img/imgthanksgooglewiki.jpg>
+Package pdftex.def Info: img/imgthanksgooglewiki.jpg used on input line 35.
+(pdftex.def)             Requested size: 329.55226pt x 279.1234pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[142
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 52--58
+
+ []
+
+) [143 <./img/imgthanksgooglewiki.jpg>] (./tesi.bbl [144
+
+
+] [145] [146])
+
+AED: lastpage setting LastPage
+[147]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 133.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 133.
  (./tesi.aux)
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 132.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 132.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 133.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 133.
 Package rerunfilecheck Info: File `tesi.out' has not changed.
-(rerunfilecheck)             Checksum: 4AF9661897F449FA21283AA765BD4C2C;5130.
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 132.
+(rerunfilecheck)             Checksum: A6F03852C13AFB9B20F0380F9FF9AD06;5135.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 133.
  ) 
 Here is how much of TeX's memory you used:
- 11863 strings out of 495020
- 175544 string characters out of 6181056
- 267040 words of memory out of 5000000
- 14180 multiletter control sequences out of 15000+600000
- 64875 words of font info for 136 fonts, out of 8000000 for 9000
+ 11919 strings out of 495020
+ 176451 string characters out of 6181056
+ 268145 words of memory out of 5000000
+ 14208 multiletter control sequences out of 15000+600000
+ 65988 words of font info for 137 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 41i,17n,47p,646b,514s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 41i,17n,47p,646b,555s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texlive/texmf-
@@ -2056,12 +2120,13 @@ blic/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 /courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/urw/zapfchan/uzcmi8a.pfb>
-Output written on tesi.pdf (136 pages, 29040343 bytes).
+dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/urw/times/utmri8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zapfchan
+/uzcmi8a.pfb>
+Output written on tesi.pdf (156 pages, 29109336 bytes).
 PDF statistics:
- 1910 PDF objects out of 2073 (max. 8388607)
- 1590 compressed objects within 16 object streams
- 520 named destinations out of 1000 (max. 500000)
- 1144 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2009 PDF objects out of 2073 (max. 8388607)
+ 1666 compressed objects within 17 object streams
+ 542 named destinations out of 1000 (max. 500000)
+ 1149 words of extra memory for PDF output out of 10000 (max. 10000000)
 

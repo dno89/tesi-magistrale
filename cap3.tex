@@ -377,7 +377,7 @@ In questo modo le traiettorie in collisione verranno selezionate solo se non son
 Inoltre, in caso di collisione inevitabile, verrà selezionata la traiettoria che massimizza lo spazio prima dell'impatto, il ché risulta in maggiore tempo per frenare l'auto.
 
 Un ultima considerazione deve essere fatta per quanto riguarda la natura discreta del percorso da valutare.
-Siccome il veicolo si muove in uno spazio continuo e non solo sugli stati $\left\{q_1, \dots, q_K\right\}$, è necessario avere qualche garanzia teorica che permetta di staibilire che {\em tutto} il percorso sia privo di collisioni a partire dall'osservazione degli stati discreti.
+Siccome il veicolo si muove in uno spazio continuo e non solo sugli stati $\left\{q_1, \dots, q_K\right\}$, è necessario avere qualche garanzia teorica che permetta di stabilire che {\em tutto} il percorso sia privo di collisioni a partire dall'osservazione degli stati discreti.
 Si vuole quindi evitare che lo spostamento del modello da $q_i$ a $q_{i+1}$ faccia sì che uno dei punti di campionamento ``salti'' sopra ad un ostacolo senza rilevarlo.
 Gli stati sono posti ad una distanza costante $\Delta s$, ma è possibile ottenere un approssimazione del percorso continuo $q(s)$ tramite interpolazione tra un campione e l'altro.
 La garanzia che tutto il percorso sia privo di collisioni non può essere data controllando tutti gli infiniti stati che compongono il percorso continuo, ma si possono fare alcune considerazioni per rendere il problema trattabile.
@@ -462,7 +462,7 @@ I coefficienti dei vari polinomi sono scelti in modo che la spline:
 	\item Assuma il valore dei punti di controllo in corrispondenza dei nodi.
 	\item Abbia continuità della derivata $(\beta-1)$-esima in corrispondenza dei nodi.
 \end{enumerate}
-Imposti questi vincoli, al sistema rimangono ancora $\beta-1$ gradi di libertà che possono essere utilizzati per soddisfare alteriori condizioni.
+Imposti questi vincoli, al sistema rimangono ancora $\beta-1$ gradi di libertà che possono essere utilizzati per soddisfare ulteriori condizioni.
 Il vettore di nodi può essere scelto arbitrariamente, soddisfando la seguente restrizione: il primo nodo deve essere in $s=0$ e l'ultimo in $s=d_{\max}$, la distanza di pianificazione.
 %Un esempio di condizione aggiuntiva è la continuità sulla derivata iniziale, in modo da ottenere una nuova manovra che si integra perfettamente con quella precedente.
 %che la derivata seconda sull'ultimo nodo sia nulla (la cosiddetta condizione ``naturale'').
@@ -1547,7 +1547,7 @@ Ovviamente non è auspicabile che il sistema tenti di sorpassare l'auto che prec
 		\includegraphics[width=\textwidth]{imggateobstruction2}
 		\caption{\label{imggateobstruction2}}
 	\end{subfigure}
-	\caption{Pianificazione in codizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\label{imggateobstruction}}
+	\caption{Pianificazione in condizioni di ostruzione del gate senza (a) e con (b) l'utilizzo di questa tecnica.\label{imggateobstruction}}
 \end{figure}
 La figura \ref{imggateobstruction} mostra un ulteriore esempio in uno scenario dove un veicolo fermo occupa quasi totalmente la corsia corrente.
 
@@ -1591,7 +1591,7 @@ Il risvolto pratico è il seguente: l'auto sopraggiunge ad un ostacolo dinamico 
 La figura \ref{imgdynamiccollision1} mostra un esempio di questa situazione.
 Potrebbe però essere che, con un opportuna manovra evasiva, la collisione si sarebbe potuta evitare.
 Ovviamente si tratta di uno scenario appositamente costruito: la velocità dell'auto deve essere regolata per garantire la sicurezza in funzione delle capacità percettive e di frenata dell'auto.
-Si sostituisca però l'auto lenta con una bicletta che invade improvvisamente la corsia e ci si può rendere conto che questa condizione non è poi così improbabile e deve essere attentamente considerata.
+Si sostituisca però l'auto lenta con una bicicletta che invade improvvisamente la corsia e ci si può rendere conto che questa condizione non è poi così improbabile e deve essere attentamente considerata.
 
 Come si vede, quindi, la non-completezza teorica ha delle ripercussioni pratiche non trascurabili.
 In particolare, per garantire la sicurezza del sistema è necessario gestire correttamente lo scenario descritto.
@@ -1661,7 +1661,7 @@ A sua volta la frenata provoca gradualmente un rallentamento dell'auto ed un cam
 		\includegraphics[width=\textwidth]{imgclasschange2}
 		\caption{\label{imgclasschange2}}
 	\end{subfigure}
-	\caption[Cambiamento dinamico della classe di traiettoria]{Sequenza in cui il sistema, rilveando l'impossibilità di eseguire correttamente la curva, riduce la velocità per aumentare la manovrabilità del veicolo.\label{imgclasschange}}
+	\caption[Cambiamento dinamico della classe di traiettoria]{Sequenza in cui il sistema, rilevando l'impossibilità di eseguire correttamente la curva, riduce la velocità per aumentare la manovrabilità del veicolo.\label{imgclasschange}}
 \end{figure}
 La figura \ref{imgclasschange} mostra una sequenza in cui il veicolo è costretto a frenare per negoziare una difficile curva a gomito.
 
