@@ -47,13 +47,13 @@
 \noindent
 
 La questione dei trasporti è da sempre di centrale importanza nella società, sopratutto per quanto concerne la sicurezza delle persone in movimento.
-Nella sola Unione Europea si registrano annualmente più di 40000 morti ed un milione di feriti.
+Secondo il report del 2008 dello {\em European Road Safety Observatory}, nella sola Unione Europea si registrano annualmente più di 40000 morti e un milione di feriti.
 Dall'analisi delle cause di questi incidenti risulta che il 95\% dei suddetti è dovuto a fattori umani quali distrazione, sonnolenza ed errata valutazione delle distanze.
 Queste ragioni hanno portato ad un interesse sempre crescente verso la ricerca di sistemi intelligenti che possano mitigare i problemi sopra esposti.
 Un frutto di questa ricerca sono i sistemi {\em ADAS} (Advanced Driver-Assistance Systems) ormai presenti su molte autovetture di fascia medio-alta: questi sistemi forniscono assistenza tramite segnalazioni audiovisive al guidatore o con un parziale intervento sulla vettura.
 Sebbene il rischio di errori umani diminuisca, la presenza dell'uomo come pilota primario lascia intendere che questi sistemi non possono risolvere completamente il problema.
 D'altro canto il campo di ricerca emergente sui veicoli autonomi si propone come un'efficace soluzione al problema dei trasporti mirando a sollevare l'uomo dall'onere della guida.
-In una visione di sviluppo a medio-lungo termine, l'obbiettivo è quello di rendere i veicoli {\em intelligenti}, dotandoli delle capacità sensoriali necessarie a percepire l'ambiente circostante e di unità di elaborazione in grado di prendere decisioni ed agire in modo intelligente in tutte le situazioni.
+In una visione di sviluppo a medio-lungo termine, l'obbiettivo è quello di rendere i veicoli {\em intelligenti}, dotandoli delle capacità sensoriali necessarie a percepire l'ambiente circostante e di unità di elaborazione in grado di prendere decisioni e agire in modo intelligente in tutte le situazioni.
 
 PROUD (Public ROad Urban Driverless) è stato un test tenutosi a Parma il 12 giugno 2013, in cui VisLab ha dimostrato le capacità del proprio veicolo autonomo BRAiVE seguendo un tracciato che, dal campus dell'Università degli studi di Parma, ha portato la macchina in centro città.
 \begin{figure}[h]
@@ -68,7 +68,7 @@ PROUD (Public ROad Urban Driverless) è stato un test tenutosi a Parma il 12 giug
 	\end{subfigure}
 %	\caption{Esempi di potenziale associato ai (a) gate ed agli (b) ostacoli.}
 \end{figure}
-L'importanza di questo evento sta nel fatto che PROUD è stato il primo test al mondo eseguito su strade pubbliche, in condizioni di traffico nominale ed in modo completamente autonomo.
+L'importanza di questo evento sta nel fatto che PROUD è stato il primo test al mondo eseguito su strade pubbliche, in condizioni di traffico nominale e in modo completamente autonomo.
 Questa sfida ha comportato diverse difficoltà in quanto il veicolo ha dovuto gestire rotonde, incroci, attraversamenti pedonali, immissioni in tangenziale e semafori, il tutto con il regolare traffico cittadino.
 
 Lo scopo della presente tesi è stato quello di sviluppare un pianificatore di moto in grado di gestire adeguatamente tutte le situazioni previste da questa dimostrazione.
@@ -81,7 +81,7 @@ Siccome la complessità scala esponenzialmente con la dimensione, questa tecnica 
 La soluzione adottata è quella di dividere la pianificazione in due passi: la determinazione del percorso e la selezione della velocità di percorrenza.
 Questo approccio, detto del disaccoppiamento percorso-velocità, biseziona il problema tempo-variante in due sotto problemi di pianificazione, risolti ciascuno da una diversa fase dell'algoritmo sviluppato.
 
-La prima fase mira a determinare il percorso del veicolo, ovvero una serie di stati (intesi come posizione ed orientamento dell'auto nel mondo) che permettano la corretta navigazione, sia rispetto alla corsia, sia agli ostacoli statici.
+La prima fase mira a determinare il percorso del veicolo, ovvero una serie di stati (intesi come posizione e orientamento dell'auto nel mondo) che permettano la corretta navigazione, sia rispetto alla corsia, sia agli ostacoli statici.
 %Per ottenere questo risultato sono stati utilizzati due componenti principali.
 %Da un lato una mappa di potenziale codifica la percezione discretizzata dell'ambiente attribuendo 
 Per ottenere questo risultato è stata utilizzata una mappa di potenziale che codifica la percezione del mondo in una matrice di pixel.
@@ -95,7 +95,6 @@ Avendo fissato il percorso nella prima fase, viene ricercato un profilo di accel
 In primo luogo viene richiesto che il veicolo, muovendosi sul percorso fissato con quella data velocità, non collida con gli ostacoli dinamici percepiti.
 Inoltre viene valutato quanto il profilo di velocità rispetti i limiti imposti dalla legge e consenta un esperienza di guida sufficientemente confortevole.
 Viene generato un insieme sufficientemente ampio di possibili profili e viene selezionato quello che massimizza la metrica di valutazione.
-
 Complessivamente l'impiego della mappa di potenziale disaccoppia la pianificazione dagli algoritmi di percezione.
 L'indipendenza dal controllo viene invece raggiunta pianificando in termini di curvatura e accelerazione del veicolo.
 
@@ -109,7 +108,7 @@ Fortunatamente, grazie ad appositi accorgimenti, questo problema non ha ripercus
 Inoltre la totale indipendenza di pianificazione e controllo comporta alcuni problemi.
 Questi sono legati alla difficoltà di conoscere e predire il complesso sistema dinamico del veicolo, altro fattore che va a limitare le prestazioni del sistema.
 
-Concludendo quindi, è stato sviluppato un pianificatore con buone prestazioni ed adeguato all'impiego per PROUD, ma c'è ampio spazio per futuri miglioramenti e la sperimentazione di paradigmi alternativi.
+Concludendo quindi, è stato sviluppato un pianificatore con buone prestazioni e adeguato all'impiego per PROUD, ma c'è ampio spazio per futuri miglioramenti e la sperimentazione di paradigmi alternativi.
 
 
 \end{document} 

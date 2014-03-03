@@ -94,7 +94,7 @@ Nel caso di $\Psi_1$, questo fattore può essere usato per stabilire l'adeguatez
 La ragione di questo è che anche la definizione della funzione da minimizzare è parte integrante dell'algoritmo.
 
 Quello che si può fare è però fornire delle valutazioni {\em qualitative} sui risultati complessivi del processo.
-In particolare, prendendo in considerazione la pianificazione del percorso, è possibile giudicare le prestazioni osservando quanto bene il percorso pianificato si adatti ai gate ed agli ostacoli.
+In particolare, prendendo in considerazione la pianificazione del percorso, è possibile giudicare le prestazioni osservando quanto bene il percorso pianificato si adatti ai gate e agli ostacoli.
 Di seguito verranno presentati e commentati alcuni scenari di pianificazione presi dal simulatore e da test reali.
 
 Trascurando le prestazioni di {\em obstacle avoidance}, già affrontate in \ref{secobstacleavoidance}, l'attenzione verrà focalizzata sulla corretta pianificazione rispetto ai gate forniti dal medio livello.
@@ -175,7 +175,7 @@ Complessivamente questo approccio basato su due fasi permette di ottenere buone 
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.7\textwidth]{imgonlyprecomputed}
-	\caption[Il percorsi precalcolati colorati in base al costo]{Il percorsi precalcolati colorati in base al costo. Si attribuisce il colore verde al percorso migliore, rosso al peggiore ed una tonalità intermedia a tutti gli altri.\label{imgonlyprecomputed}}
+	\caption[Il percorsi precalcolati colorati in base al costo]{Il percorsi precalcolati colorati in base al costo. Si attribuisce il colore verde al percorso migliore, rosso al peggiore e una tonalità intermedia a tutti gli altri.\label{imgonlyprecomputed}}
 \end{figure}
 \begin{figure}[h]
 	\centering
@@ -187,7 +187,7 @@ Complessivamente questo approccio basato su due fasi permette di ottenere buone 
 	\includegraphics[width=0.7\textwidth]{imgprecomputedandoptimization}
 	\caption{Insieme complessivo dei percorsi valutati. \label{imgprecomputedandoptimization}}
 \end{figure}
-La figura \ref{imgonlyprecomputed} mostra l'insieme di percorsi precalcolati, colorati in funzione del valore di $\Psi_1$; in queste immagini si attribuisce il colore verde al percorso migliore, rosso al peggiore ed una tonalità intermedia a tutti gli altri.
+La figura \ref{imgonlyprecomputed} mostra l'insieme di percorsi precalcolati, colorati in funzione del valore di $\Psi_1$; in queste immagini si attribuisce il colore verde al percorso migliore, rosso al peggiore e una tonalità intermedia a tutti gli altri.
 Si noti come questi percorsi coprano molte possibili alternative per il moto del veicolo, seppur in modo approssimato.
 Durante l'ottimizzazione vengono invece valutati i percorsi mostrati in figura \ref{imgonlyoptimization}.
 Partendo dalla soluzione iniziale (percorso verde in figura \ref{imgonlyprecomputed}), l'algoritmo esplora ancora i dintorni di questa soluzione (percorsi in rosso fuori dai gate), ma converge poi verso il percorso ottimo.
@@ -246,7 +246,7 @@ I risultati che verranno presi in considerazione sono:
 	\item Valore medio della curvatura assoluta del veicolo.
 	\item Distanza totale percorsa dalla vettura.
 \end{itemize}
-Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità ed il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
+Siccome la parametrizzazione della curvatura influenza solo la prima fase dell'algoritmo, non vengono presi in considerazione la velocità e il tempo di percorrenza totale che dipendono invece dalla seconda fase, quella di pianificazione di accelerazione.
 
 I risultati di simulazione sono:
 \begin{table}[h!]
@@ -345,7 +345,7 @@ Queste affermazioni sono corroborate anche dal compimento dell'evento PROUD, svo
 %L'adeguatezza è stata confermata anche
 
 La dimostrazione si è svolta in totale sicurezza e nel pieno rispetto delle norme stradali.
-Il pianificatore si è dimostrato all'altezza, permettendo la navigazione lungo la strada extraurbana, in tangenziale ed in città.
+Il pianificatore si è dimostrato all'altezza, permettendo la navigazione lungo la strada extraurbana, in tangenziale e in città.
 Incroci, precedenze, attraversamenti pedonali, semafori e rotonde sono stati gestiti correttamente sia grazie alla percezione, sia all'adeguata interazione tra pianificazione di manovra e di moto.
 \begin{figure}
 	\centering

@@ -24,7 +24,7 @@ Fortunatamente, nel {\em layer} di pianificazione di BRAiVE è previsto un piani
 
 Spostando però i ragionamenti sulle alternative d'azione ad un livello superiore diventa difficile, per questi pianificatori di medio, livello stabilire {\em se} queste manovre alternative sono fisicamente fattibili.
 Anche in questo caso la flessibilità dell'approccio adottato corre in soccorso.
-Un futura possibilità è infatti quella di generalizzare la pianificazione multi mappa, correntemente utilizzata per l'evasione d'emergenza, ed impiegarla per valutare diverse opzioni di guida.
+Un futura possibilità è infatti quella di generalizzare la pianificazione multi mappa, correntemente utilizzata per l'evasione d'emergenza, e impiegarla per valutare diverse opzioni di guida.
 Ritornando sull'esempio del sorpasso, il pianificatore di medio livello, una volta verificato che sorpassare il veicolo di fronte sia un'azione conveniente, potrebbe fornire due mappe diverse al pianificatore di moto, una delle quali dispone i gate in modo da eseguire questa manovra.
 Attribuita una priorità maggiore al sorpasso, questo verrà effettuato solo nel caso in cui il pianificatore di moto restituisca una pianificazione valida; in caso contrario verrà selezionata l'altra opzione, ovvero la navigazione lungo la corsia.
 Chiaramente questa tecnica è proposta a livello concettuale e sono necessari ulteriori approfondimenti e test per valutare se sia un opzione realmente utilizzabile.
@@ -61,7 +61,7 @@ Qualche commento è necessario anche sulla fase di pianificazione dell'acceleraz
 La scelta di generare tutti i possibili profili e valutarli tramite una combinazione lineare di diversi fattori, si è dimostrata un arma a doppio taglio: da un lato si ottiene un meccanismo estremamente flessibile, dall'altro l'interazione tra le diverse componenti della valutazione può dare luogo a comportamenti inaspettati e non voluti.
 %La flessibilità è legata alla possibilità di scegliere i pesi della combinazione lineare.
 Entrambi questi aspetti sono legati alla possibilità/necessità di determinare i pesi della combinazione lineare.
-Questi pesi sono quelli che stabiliscono il comportamento dell'auto e discriminano una guida sportiva ed aggressiva da una più blanda e confortevole.
+Questi pesi sono quelli che stabiliscono il comportamento dell'auto e discriminano una guida sportiva e aggressiva da una più blanda e confortevole.
 
 L'enorme flessibilità deriva dalla possibilità di poter scegliere valori della combinazione lineare in modo che la guida rispecchi le aspettative dell'utente, potendo disporre potenzialmente anche di diverse ``modalità''.
 D'altra parte anche il minimo ``errore'' nella loro determinazione può causare comportamenti imprevisti; ad esempio durante i test è capitato che, a causa di un valore troppo elevato, l'auto decidesse di non fermarsi agli stop.
@@ -94,7 +94,7 @@ A causa di diverse limitazioni fisiche e la presenza di componenti al di fuori d
 La parte più critica riguarda la dinamica longitudinale del veicolo, ma fortunatamente il pianificatore è stato progettato in modo da essere robusto rispetto agli errori di inseguimento dell'accelerazione.
 
 Dopo tutte le difficoltà che sono emerse, però, la legittimità di questo disaccoppiamento è stata messa in discussione.
-Nonostante il sistema, complessivamente, abbia prestazioni accettabili ed adeguate per le necessità di PROUD, un miglioramento funzionale presuppone un cambiamento di paradigma.
+Nonostante il sistema, complessivamente, abbia prestazioni accettabili e adeguate per le necessità di PROUD, un miglioramento funzionale presuppone un cambiamento di paradigma.
 
 Una possibilità che può essere investigata è quella di pianificare nello spazio dei controlli utilizzando un modello {\em black-box} del sistema.
 Questo corrisponde ad una fusione dello strato di pianificazione di moto e quello di controllo; tuttavia la riusabilità del pianificatore viene preservata in quanto la dipendenza dal veicolo si concentra solamente nel modello impiegato.
@@ -114,7 +114,7 @@ Se si considerano poi i tempi d'esecuzione ottenuti, rispetto al limite massimo 
 
 Tuttavia questo approccio presenta anche alcuni svantaggi.
 Primo tra questi è la sua sub-ottimalità.
-Com'è stato messo in luce nella sezione \ref{subsecostacoliinevitabili}, questa sub-ottimalità ha delle concrete conseguenze ed ha richiesto l'adozione di appositi accorgimenti.
+Com'è stato messo in luce nella sezione \ref{subsecostacoliinevitabili}, questa sub-ottimalità ha delle concrete conseguenze e ha richiesto l'adozione di appositi accorgimenti.
 Tra questi figura la pianificazione con doppia mappa per le schivate d'emergenza e l'introduzione dei ``finti ostacoli dinamici'' all'interno dei gate.
 Anche la necessità di utilizzare diverse classi di percorso e di pianificare per una distanza fissata deriva dal fatto che il percorso viene scelto senza saper nulla a riguardo della velocità.
 Fortunatamente queste astuzie hanno consentito di rimediare alla sub-ottimalità di questa tecnica, ma si tratta comunque di provvedimenti ad hoc e ben poco eleganti.
