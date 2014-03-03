@@ -1,0 +1,72 @@
+\select@language {italian}
+\contentsline {chapter}{Introduzione}{1}{chapter*.5}
+\contentsline {chapter}{\numberline {1}Panoramica del problema}{5}{chapter.1}
+\contentsline {section}{\numberline {1.1}Stato dell'arte}{5}{section.1.1}
+\contentsline {subsection}{\numberline {1.1.1}Stanley}{8}{subsection.1.1.1}
+\contentsline {subsection}{\numberline {1.1.2}Junior}{11}{subsection.1.1.2}
+\contentsline {subsection}{\numberline {1.1.3}Boss}{16}{subsection.1.1.3}
+\contentsline {section}{\numberline {1.2}Contesto d'applicazione}{20}{section.1.2}
+\contentsline {section}{\numberline {1.3}BRAiVE}{24}{section.1.3}
+\contentsline {section}{\numberline {1.4}Specifiche formali del problema}{29}{section.1.4}
+\contentsline {chapter}{\numberline {2}Prerequisiti Teorici}{31}{chapter.2}
+\contentsline {section}{\numberline {2.1}Definizioni importanti}{31}{section.2.1}
+\contentsline {subsection}{\numberline {2.1.1}Rappresentazione geometrica}{31}{subsection.2.1.1}
+\contentsline {subsubsection}{Rappresentazione a bitmap}{33}{section*.35}
+\contentsline {subsection}{\numberline {2.1.2}Trasformazioni rigide}{34}{subsection.2.1.2}
+\contentsline {subsubsection}{Traslazione}{34}{section*.36}
+\contentsline {subsubsection}{Rotazione}{35}{section*.37}
+\contentsline {subsubsection}{Combinare traslazione e rotazione}{35}{section*.38}
+\contentsline {subsection}{\numberline {2.1.3}Lo spazio delle configurazioni}{36}{subsection.2.1.3}
+\contentsline {subsection}{\numberline {2.1.4}Ostacoli nello spazio delle configurazioni}{37}{subsection.2.1.4}
+\contentsline {section}{\numberline {2.2}Modello del sistema}{38}{section.2.2}
+\contentsline {subsection}{\numberline {2.2.1}Modello e vincoli cinematici}{38}{subsection.2.2.1}
+\contentsline {subsection}{\numberline {2.2.2}Vincoli dinamici}{43}{subsection.2.2.2}
+\contentsline {section}{\numberline {2.3}Pianificazione con vincoli cinematici e dinamici}{44}{section.2.3}
+\contentsline {section}{\numberline {2.4}Tempo varianza}{45}{section.2.4}
+\contentsline {subsection}{\numberline {2.4.1}Disaccoppiamento percorso-velocit\IeC {\`a}}{46}{subsection.2.4.1}
+\contentsline {section}{\numberline {2.5}Applicazione del disaccoppiamento percorso-velocit\IeC {\`a}}{48}{section.2.5}
+\contentsline {section}{\numberline {2.6}Definizione formale del problema di pianificazione}{50}{section.2.6}
+\contentsline {chapter}{\numberline {3}Algoritmo sviluppato}{53}{chapter.3}
+\contentsline {section}{\numberline {3.1}Pianificazione di percorso}{53}{section.3.1}
+\contentsline {subsection}{\numberline {3.1.1}Rappresentazione del veicolo}{54}{subsection.3.1.1}
+\contentsline {subsection}{\numberline {3.1.2}Funzione da minimizzare: $\Psi _1$}{57}{subsection.3.1.2}
+\contentsline {subsection}{\numberline {3.1.3}Valutazione di percorso}{57}{subsection.3.1.3}
+\contentsline {subsubsection}{Creazione della mappa}{61}{section*.50}
+\contentsline {subsubsection}{Accumulazione del potenziale}{65}{section*.58}
+\contentsline {subsection}{\numberline {3.1.4}Generazione Percorsi}{69}{subsection.3.1.4}
+\contentsline {subsection}{\numberline {3.1.5}Ottimizzatore}{77}{subsection.3.1.5}
+\contentsline {subsubsection}{Precalcolo percorsi}{79}{section*.68}
+\contentsline {section}{\numberline {3.2}Pianificazione di accelerazione}{86}{section.3.2}
+\contentsline {subsection}{\numberline {3.2.1}Funzione da minimizzare: $\Psi _2$}{87}{subsection.3.2.1}
+\contentsline {subsection}{\numberline {3.2.2}Generazione traiettorie}{88}{subsection.3.2.2}
+\contentsline {subsection}{\numberline {3.2.3}Valutazione di $\Psi _{2, s}$}{90}{subsection.3.2.3}
+\contentsline {subsubsection}{Creazione di $\ensuremath {\mathcal {Y}}_{obs}$}{90}{section*.77}
+\contentsline {subsubsection}{Verifica traiettorie}{96}{section*.83}
+\contentsline {subsection}{\numberline {3.2.4}Valutazione di $\Psi _{2, v}$}{97}{subsection.3.2.4}
+\contentsline {subsubsection}{Calcolo dei limiti di velocit\IeC {\`a}}{98}{section*.84}
+\contentsline {subsubsection}{Simulazione della velocit\IeC {\`a} sullo spazio}{99}{section*.86}
+\contentsline {subsubsection}{Espressione di $\Psi _{2, v}$}{100}{section*.87}
+\contentsline {subsection}{\numberline {3.2.5}Valutazione di $\Psi _{2, a}$}{102}{subsection.3.2.5}
+\contentsline {section}{\numberline {3.3}Considerazioni sul funzionamento complessivo}{103}{section.3.3}
+\contentsline {subsection}{\numberline {3.3.1}Formato dell'output}{103}{subsection.3.3.1}
+\contentsline {subsection}{\numberline {3.3.2}Proiezione dei dati nel futuro}{104}{subsection.3.3.2}
+\contentsline {subsection}{\numberline {3.3.3}Occlusione del gate}{105}{subsection.3.3.3}
+\contentsline {subsection}{\numberline {3.3.4}Navigazione in colonna}{108}{subsection.3.3.4}
+\contentsline {subsection}{\numberline {3.3.5}Ostacoli dinamici inevitabili}{109}{subsection.3.3.5}
+\contentsline {subsection}{\numberline {3.3.6}Arresto agli stop}{112}{subsection.3.3.6}
+\contentsline {subsection}{\numberline {3.3.7}Cambiamento dinamico della classe di percorso}{113}{subsection.3.3.7}
+\contentsline {chapter}{\numberline {4}Risultati}{115}{chapter.4}
+\contentsline {section}{\numberline {4.1}Selezione dei risultati}{115}{section.4.1}
+\contentsline {section}{\numberline {4.2}Obstacle Avoidance}{116}{section.4.2}
+\contentsline {section}{\numberline {4.3}Risultati della minimizzazione}{119}{section.4.3}
+\contentsline {section}{\numberline {4.4}Confronto tra spline di grado differente}{124}{section.4.4}
+\contentsline {section}{\numberline {4.5}Tempo d'esecuzione}{131}{section.4.5}
+\contentsline {section}{\numberline {4.6}PROUD}{132}{section.4.6}
+\contentsline {chapter}{\numberline {5}Conclusioni e sviluppi futuri}{135}{chapter.5}
+\contentsline {section}{\numberline {5.1}Mappa di potenziale}{135}{section.5.1}
+\contentsline {section}{\numberline {5.2}Ripianificazione}{136}{section.5.2}
+\contentsline {section}{\numberline {5.3}Pianificazione di accelerazione}{137}{section.5.3}
+\contentsline {section}{\numberline {5.4}Indipendenza dall'attuazione}{138}{section.5.4}
+\contentsline {section}{\numberline {5.5}Disaccoppiamento percorso-velocit\IeC {\`a}}{139}{section.5.5}
+\contentsline {chapter}{Ringraziamenti}{140}{appendix*.119}
+\contentsline {chapter}{Bibliografia}{143}{figure.caption.120}
