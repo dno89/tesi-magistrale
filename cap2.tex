@@ -29,7 +29,7 @@ Entrambe queste entità necessitano di una rappresentazione e verranno considera
 
 Sia una regione ostacolo \ca{O} l'insieme di tutti i punti di \ca{W} che cadono sull'area di uno o più ostacoli, quindi $\cal O \subseteq W$.
 Il prossimo passo è definire una rappresentazione di \ca{O} che sia espressiva e computazionalmente facile da manipolare.
-Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso; la sua rappresentazione del contorno può essere data utilizzando gli spigoli ed i vertici del poligono stesso.
+Si ipotizzi momentaneamente che \ca{O} sia un poligono convesso; la sua rappresentazione del contorno può essere data utilizzando gli spigoli e i vertici del poligono stesso.
 L'ostacolo può quindi essere determinato da una lista di punti $\left\{\left(x_1, y_1\right), \dots, \left(x_m, y_m\right) \left| \left(x_i, y_i\right)\in \bb{R}^2 \right.\right\}$, corrispondenti agli $m$ vertici ordinati in senso antiorario.
 Una sua rappresentazione interna può essere invece data come l'intersezione di $m$ semipiani.
 Ogni semipiano corrisponde all'insieme di tutti i punti che giacciono da una parte rispetto alle rette individuate dagli spigoli del poligono.
@@ -263,7 +263,7 @@ Questo valore, legato alla rigidità in curva degli pneumatici, al coefficiente 
 In generale questi vincoli possono essere soddisfatti regolando in modo opportuno la velocità del veicolo.
 Per le scelte che verranno esposte in seguito, il metodo di pianificazione adottato permette di ignorare temporaneamente questi vincoli, considerandoli in una fase successiva.
 
-Infine c'è un ultimo tipo di vincoli: quelli legati alla dinamica degli attuatori ed al motore esotermico della macchina.
+Infine c'è un ultimo tipo di vincoli: quelli legati alla dinamica degli attuatori e al motore esotermico della macchina.
 Questi vincoli sono quelli da cui il pianificatore di moto deve essere il più possibile indipendente: sarà il livello di controllo a impartire comandi che, nel possibile, compensino questa dinamica per eseguire le richieste del pianificatore.
 
 \subsection{Modello e vincoli cinematici}
@@ -331,7 +331,7 @@ si può scrivere:
 \end{center}
 Questo vincolo è nella forma detta di {\em Pfaffin} \cite{ROBOTMOTION}, ovvero lineare rispetto a $\dot{q}$, ipotizzando $q$ noto.
 Il vincolo è soddisfatto per $\dot{x} = \cos\theta$ e $\dot{y} = \sin\theta$.
-Inoltre, essendo un sistema lineare con 2 gradi di libertà ed una sola equazione, ogni multiplo di questa soluzione è anch'esso soluzione.
+Inoltre, essendo un sistema lineare con 2 gradi di libertà e una sola equazione, ogni multiplo di questa soluzione è anch'esso soluzione.
 Il fattore di scala corrisponde esattamente alla velocità dell'automobile: $v$.
 Quindi le prime due funzioni determinate sono:
 \begin{center}
@@ -389,7 +389,7 @@ Il sistema diventa:
 L'equazione \eqref{eqsimplecar} rappresenta il sistema di transizione dello stato per il modello semplice di automobile.
 Si noti che, come spesso accade in robotica, il sistema è sottoposto a vincoli non-olonomi, ovvero non integrabili.
 Questo significa che il sistema in equazione \eqref{eqsimplecar}, riassumibile come $f(q, \dot{q}, u) = 0$ dove $q=(x, y, \theta)$, non può essere integrato ed espresso come $f(q, u) = 0$.
-La conseguenza di tutto ciò è che i vincoli restringono solo l'inseme delle velocità che il veicolo può avere, quindi \ca{C} mantiene 3 gradi di libertà ed il sistema è completamente controllabile anche se è sotto-attuato.
+La conseguenza di tutto ciò è che i vincoli restringono solo l'inseme delle velocità che il veicolo può avere, quindi \ca{C} mantiene 3 gradi di libertà e il sistema è completamente controllabile anche se è sotto-attuato.
 
 Il sistema però non è ancora completo, bisogna infatti determinare $U$: l'insieme dei possibili comandi nella forma $u = (u_v, u_\phi)$.
 
@@ -605,7 +605,7 @@ Per il contesto d'applicazione è inoltre necessario fornire una soluzione real-
 Fortunatamente esiste un approccio alternativo ai problemi tempo-varianti che, come si vedrà più avanti, riesce anche a ridurre la complessità relativa ai vincoli dinamici.
 
 L'approccio è quello del {\em disaccoppiamento temporale}.
-Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sotto problemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, ed un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
+Il funzionamento di base di questa tecnica è il seguente: invece di esplicitare la dipendenza dal tempo, il problema viene separato in due sotto problemi di pianificazione distinti, uno che trova un percorso privo di collisioni rispetto agli ostacoli statici, e un altro che invece ricerca una {\em tempificazione} del percorso per ottenere una traiettoria che non collida con gli ostacoli dinamici.
 
 Nella seguente sezione questo approccio viene formalizzato.
 
@@ -774,7 +774,7 @@ Complessivamente questo approccio limita la dimensionalità del problema, renden
 \section{Definizione formale del problema di pianificazione}
 \label{secformaldef}
 Una volta introdotti tutti i concetti necessari si può procedere con una definizione formale del problema.
-Facendo ricorso alla sezione \ref{secspecifiche} ed alle nozioni di questo capitolo, è possibile formulare il problema di pianificazione in termini di {\em ottimizzazione} di una funzione costo.
+Facendo ricorso alla sezione \ref{secspecifiche} e alle nozioni di questo capitolo, è possibile formulare il problema di pianificazione in termini di {\em ottimizzazione} di una funzione costo.
 In particolare, siano dati:
 \begin{enumerate}
 	\item Un mondo $\ca{W} = \bb{R}^2$.
@@ -810,7 +810,7 @@ In cui $\sigma$ sono opportune funzioni di costo che apportano i seguenti contri
 	\item [$\sigma_L$]: penalità per gli stati che escono dalla corsia corrente.
 	\item [$\sigma_{\xi_j}$]: penalità per la violazione del vincolo $\xi_j$.
 	\item [$\sigma_\kappa$]: penalità assegnata alle traiettorie poco dolci.
-	\item [$\sigma_a$]: penalità che valuta il profilo di accelerazione per comfort, rispetto dei limiti di velocità ed altri fattori.
+	\item [$\sigma_a$]: penalità che valuta il profilo di accelerazione per comfort, rispetto dei limiti di velocità e altri fattori.
 	\item [$\sigma_v$]: funzione che penalizza il muoversi velocemente vicino agli ostacoli dinamici.
 \end{description}
 

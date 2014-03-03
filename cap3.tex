@@ -210,7 +210,7 @@ La stessa cosa deve essere vera per il potenziale attrattivo dei gate.
 Quest'ultimo requisito, apparentemente innocuo, è la maggiore fonte di complessità relativa alla costruzione della mappa.
 Per ottenere un potenziale ``sfumato'' è infatti necessario determinare, in qualche modo, la distanza di ogni punto della mappa dalla regione ostacolo e dai gate.
 
-La soluzione di questo problema avviene tramite la creazione di due mappe distinte, una per gli ostacoli ed una per i gate, che verranno successivamente fuse.
+La soluzione di questo problema avviene tramite la creazione di due mappe distinte, una per gli ostacoli e una per i gate, che verranno successivamente fuse.
 Si consideri la mappa di potenziale relativa agli ostacoli.
 Per ottenere la mappa finale, vengono effettuati i seguenti passaggi:
 \begin{enumerate}
@@ -270,7 +270,7 @@ Si supponga di avere una funzione $\gamma_\ca{O}$ che descriva l'andamento del p
 Una possibile scelta potrebbe essere quella di utilizzare una Gaussiana a media nulla.
 Campionando questa funzione in corrispondenza di valori interi (1, 2, etc.), è possibile sostituire il valore ottenuto dalla DT con il corrispondente campione della funzione.
 Associando al valore di $\gamma_\ca{O}$ un colore nella scala di grigio è possibile visualizzare il risultato in figura \ref{imgfinalmap}.
-La convenzione seguita è sempre quella di associare il bianco al potenziale più alto ed il nero a quello più basso (in contrasto con le immagini precedenti in cui in nero venivano indicati gli ostacoli).
+La convenzione seguita è sempre quella di associare il bianco al potenziale più alto e il nero a quello più basso (in contrasto con le immagini precedenti in cui in nero venivano indicati gli ostacoli).
 %\begin{figure}[h]
 %	\centering
 %	\begin{subfigure}[b]{0.50\textwidth}
@@ -314,12 +314,12 @@ L'unico accorgimento da prendere è di scegliere il potenziale massimo $p_{\max}
 	\caption[Esempio reale di mappa di potenziale]{Esempio reale di mappa di potenziale con gate e ostacoli. Sono inoltre presenti numerose informazioni di debug.\label{imgrealpotentialmap}}
 \end{figure}
 La figura \ref{imgrealpotentialmap} mostra un reale esempio di mappa di potenziale.
-La tonalità di grigio indica l'intensità del potenziale secondo la convenzione di attribuire il bianco al potenziale massimo ed il nero a quello minimo.
-In fucsia è indicato il corridoio definito dai gate, in blu il veicolo ed in giallo il percorso pianificato.
+La tonalità di grigio indica l'intensità del potenziale secondo la convenzione di attribuire il bianco al potenziale massimo e il nero a quello minimo.
+In fucsia è indicato il corridoio definito dai gate, in blu il veicolo e in giallo il percorso pianificato.
 
 Per quanto riguarda le dimensioni della mappa, è stato scelto di rappresentare una regione di $80m \times 80m$ intorno al veicolo, posizionata in modo tale che la maggior parte di quest'area si trovi di fronte alla macchina.
 Ogni cella della mappa rappresenta invece un quadrato di $12.5cm \times 12.5cm$, risultando quindi in una mappa di $640 \times 640$ pixel.
-La mappa è stata dimensionata in base alle capacità percettive del sistema ed alle necessità di pianificazione per il moto ad elevate velocità.
+La mappa è stata dimensionata in base alle capacità percettive del sistema e alle necessità di pianificazione per il moto ad elevate velocità.
 La dimensione delle celle è stata scelta cercando un compromesso tra precisione e trattabilità computazionale del problema.
 
 %L'ultimo passaggio per la costruzione è la trasformazione tramite una {\em Look-up table}.
@@ -419,7 +419,7 @@ Quindi il requisito per garantire che l'intero percorso sia privo di collisioni 
 
 La figura \ref{imgcompletepotwpath} mostra due concreti esempi di applicazione della mappa di potenziale.
 Queste immagini, ottenute al simulatore, mostrano una mappa di potenziale con gate e ostacoli.
-Inoltre sono disegnati tutti i percorsi valutati dal pianificatore, colorati in base al valore di $\Psi_1$ con la convenzione che i percorsi verdi sono i migliori ed i rossi quelli peggiori.
+Inoltre sono disegnati tutti i percorsi valutati dal pianificatore, colorati in base al valore di $\Psi_1$ con la convenzione che i percorsi verdi sono i migliori e i rossi quelli peggiori.
 
 Complessivamente l'adozione della mappa di potenziale risulta anche computazionalmente efficiente.
 Riprendendo la sezione \ref{subsec:valutazineperc}, la valutazione delle funzioni $\sigma_G$ e $\sigma_d$ avviene a tempo costante.
@@ -428,7 +428,7 @@ Un'espressione analitica della funzione $\sigma_d$ richiede di confrontare la di
 L'utilizzo della mappa di potenziale, invece, permette di spostare l'elaborazione dipendente dal numero di ostacoli nella sola fase di creazione.
 Sebbene l'applicazione della DT sia onerosa, questa viene effettuata una volta soltanto e, sopratutto, ha un tempo d'esecuzione {\em costante}.
 Bisogna notare che, una volta creata, la mappa può essere utilizzata per valutare tutti i percorsi.
-L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente semplice ed ottimizzata ha una durata trascurabile rispetto alle altre fasi.
+L'unica operazione di lunghezza variabile è il rendering dei poligoni sulla {\em bitmap}, ma essendo un'operazione estremamente semplice e ottimizzata ha una durata trascurabile rispetto alle altre fasi.
 Dato che quindi l'intero processo ha caratteristiche molto predicibili, questo approccio risulta ideale per un implementazione real-time.
 
 Riassumendo, il componente appena esposto permette, dato un percorso e il profilo di curvatura che l'ha generato, di determinare il valore della funzione $\Psi_1$ per poter effettuare il processo di minimizzazione.
@@ -637,7 +637,7 @@ Questa scelta è favorita anche dal fatto che, per tali algoritmi, un modo poco 
 
 Complessivamente, date le considerazioni che sono state fatte, la scelta dell'algoritmo ricade sul minimizzatore di Nelder-Mead: un popolare algoritmo di minimizzazione multidimensionale che non richiede la conoscenza del gradiente \cite{NELDERMEAD}.
 
-Il funzionamento di questo algoritmo si basa sull'utilizzo del {\em simplesso}. Un simplesso $n$-dimensionale pu\`o essere visto come una generalizzazione, in uno spazio ad $n$ dimensioni, di quello che il triangolo \`e in due dimensioni ed il tetraedro in tre.
+Il funzionamento di questo algoritmo si basa sull'utilizzo del {\em simplesso}. Un simplesso $n$-dimensionale pu\`o essere visto come una generalizzazione, in uno spazio ad $n$ dimensioni, di quello che il triangolo \`e in due dimensioni e il tetraedro in tre.
 Pi\`u precisamente si tratta dell'inviluppo convesso di $n+1$ punti che non siano tutti complanari.
 Dato un valore iniziale per le variabili $\widehat{\mathbf{x}} = \left(\widehat{x}_1, \widehat{x}_2, \ldots , \widehat{x}_n\right)^\top$ l'algoritmo genera i seguenti $n+1$ vertici:
 \begin{math}
@@ -680,7 +680,7 @@ Riassumendo l'algoritmo di ottimizzazione prevede i seguenti passi:
 	\item Partendo dalla soluzione iniziale $\eta_i$ viene effettuato il processo di minimizzazione tramite l'algoritmo di Nelder-Mead.
 	Il minimizzatore viene eseguito fino a riscontrare una condizione d'arresto, ma non oltre un numero massimo di iterazioni.
 \end{enumerate}
-L'output finale di questa fase è quindi il percorso ottimo $p^*$ ed il profilo di curvatura $u_\kappa^*$ che l'ha generato.
+L'output finale di questa fase è quindi il percorso ottimo $p^*$ e il profilo di curvatura $u_\kappa^*$ che l'ha generato.
 
 La seguente sezione affronta il problema della generazione efficiente delle soluzioni iniziali.
 
@@ -695,11 +695,11 @@ Così facendo si ottiene una {\em cache} di percorsi, organizzati come una {\em 
 
 Per velocizzare l'accesso alla tabella, è opportuno definire delle funzioni che mappino un qualsiasi valore di curvatura iniziale $\kappa_0$ in un valore $\overline{\kappa}_0 \in \left\{\kappa_0^0, \dots, \kappa_0^{n-1}\right\}$ in tempo costante, evitando cioè di fare una ricerca sequenziale per determinare in quale intervallo cade $\kappa_0$.
 Inoltre, anche gli stessi possibili valori di curvatura iniziale devono essere scelti attentamente.
-Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto contenuti ed inoltre, osservando la relazione tra raggio di curvatura e curvatura in figura \ref{imgrk}, la variazione del raggio di curvatura $\rho$ è massima per piccoli valori di $\kappa$.
+Infatti le traiettorie comunemente utilizzate hanno valori di curvatura molto contenuti e inoltre, osservando la relazione tra raggio di curvatura e curvatura in figura \ref{imgrk}, la variazione del raggio di curvatura $\rho$ è massima per piccoli valori di $\kappa$.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imgrk}
-	\caption{Relazione tra la curvatura ed il raggio di curvatura.\label{imgrk}}
+	\caption{Relazione tra la curvatura e il raggio di curvatura.\label{imgrk}}
 \end{figure}
 Per queste ragioni è necessario concentrare la maggior parte dei campioni di curvatura iniziale nei pressi di $\kappa = 0$.
 
@@ -714,7 +714,7 @@ Sia $n$ il numero di campioni, si supponga che $n$ sia dispari e che:
 	\item i primi $(n-1)/2$ campioni dopo lo 0 siano positivi.
 	\item i rimanenti $(n-1)/2$ campioni siano negativi.
 \end{itemize}
-Per concentrare i campioni intorno a 0 è possibile utilizzare una funzione che abbia una zona quasi piatta ed un altra verticale.
+Per concentrare i campioni intorno a 0 è possibile utilizzare una funzione che abbia una zona quasi piatta e un altra verticale.
 Una scelta possibile è quella di utilizzare la funzione $\tan$, di cui si può sfruttare anche la disparità per rappresentare i campioni negativi.
 
 Si concentri l'attenzione sui campioni positivi.
@@ -793,14 +793,14 @@ La figura \ref{imggamma} mostra la funzione $\Gamma$ per $n=201$, $\alpha=0.0142
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imggamma}
-	\caption[La funzione $\Gamma$]{La funzione $\Gamma$. In rosso la parte $\Gamma_+$, in verde $\Gamma_-$ ed in blu la proiezione di campioni sull'asse.\label{imggamma}}
+	\caption[La funzione $\Gamma$]{La funzione $\Gamma$. In rosso la parte $\Gamma_+$, in verde $\Gamma_-$ e in blu la proiezione di campioni sull'asse.\label{imggamma}}
 \end{figure}
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=\textwidth]{imggammainverse}
 	\caption[La funzione $\Gamma^{-1}$]{La funzione $\Gamma^{-1}$.\label{imggammainverse}}
 \end{figure}
-In rosso è raffigurata la parte $\Gamma_+$, in verde $\Gamma_-$ ed in blu la proiezione di campioni sull'asse.
+In rosso è raffigurata la parte $\Gamma_+$, in verde $\Gamma_-$ e in blu la proiezione di campioni sull'asse.
 Si noti come i campioni siano molto più densi intorno a 0, rispetto alle regioni di bordo.
 In figura \ref{imggammainverse} è mostrata invece la funzione $\Gamma^{-1}$ a cui sono state aggiunte due regioni di ``saturazione'' per cui tutti i valori $\kappa > \;^V\kappa_{\max}$ vengono mappati in $(n-1)/2$, mentre tutti i $\kappa < -\;^V\kappa_{\max}$ corrispondono all'indice $n-1$.
 
@@ -851,7 +851,7 @@ Quella mostrata nelle figure precedenti contiene:
 \end{itemize}
 per un totale di 330904 percorsi.
 Il numero totale di traiettorie è importante per determinare l'occupazione in memoria della {\em cache} (quella presa in esempio occupa soltanto 144MB), ma per avere ancora garanzie real-time è necessario considerare il tempo impiegato a valutare tutti i percorsi precalcolati per una singola configurazione di curvatura iniziale e classe.
-Costruendo offline la cache è possibile limitare questo valore ed ottenere le prestazioni desiderate, nonché garanzie real-time.
+Costruendo offline la cache è possibile limitare questo valore e ottenere le prestazioni desiderate, nonché garanzie real-time.
 
 \FloatBarrier
 \section{Pianificazione di accelerazione}
@@ -990,7 +990,7 @@ Complessivamente, quindi, è possibile generare tutti gli $m^n$ profili di veloc
 Per mantenere sempre prestazioni ragionevoli è importante scegliere attentamente i valori di $m$, ma sopratutto $n$.
 Durante i test è stato scelto di fissare $t_{\max}$ a 9 secondi (un orizzonte ragionevolmente lungo, considerando che la ripianificazione avviene ogni 140ms) e $\Delta t_a$ a 3 secondi, valori che portano a $n = 3$.
 La scelta di $\Delta t_a$ così elevato è dovuta sia a ragioni di performance, sia a considerazioni funzionali.
-Infatti, prendendo come riferimento la guida di un pilota umano, le variazioni di accelerazioni sono sporadiche (a meno di imprevisti) ed ogni scelta tende ad esser mantenuta per un periodo di tempo di qualche secondo.
+Infatti, prendendo come riferimento la guida di un pilota umano, le variazioni di accelerazioni sono sporadiche (a meno di imprevisti) e ogni scelta tende ad esser mantenuta per un periodo di tempo di qualche secondo.
 Inoltre questo lasso di tempo elevato permette all'automobile di esaurire il transitorio di inseguimento dell'accelerazione.
 Come si è già visto, invece, il valore di $m$ è pari a 12.
 Complessivamente quindi questa combinazione origina 1728 traiettorie differenti, un numero ragionevole per il sistema di elaborazione di BRAiVE.
@@ -1190,7 +1190,7 @@ Risulta quindi che ci sono due tipi di vincoli sulla velocità:
 Bisogna ora affrontare il problema di {\em come} esprimere questi limiti di velocità.
 \'E evidente infatti che tutti questi limiti dipendano dal {\em percorso} del veicolo.
 Per esempio la vicinanza con gli ostacoli dinamici si può determinare solo sul percorso, così come l'attraversamento dei gate, inoltre anche la curvatura è espressa rispetto all'ascissa curvilinea e così il limite che ne deriva.
-Esiste quindi un'incompatibilità tra i limiti espressi rispetto allo spazio ed il profilo di velocità nel tempo.
+Esiste quindi un'incompatibilità tra i limiti espressi rispetto allo spazio e il profilo di velocità nel tempo.
 Le opzioni a questo punto sono due: trasformare tutti i limiti in tempo tramite $u_a$ oppure simulare la velocità del veicolo sullo spazio.
 
 Dato che la parametrizzazione naturale per i limiti è sullo spazio, risulta conveniente simulare anche la velocità del veicolo sullo spazio considerando che, anche per ottenere un profilo di velocità nel tempo, è necessario comunque una fase di simulazione/integrazione.
@@ -1243,7 +1243,7 @@ Anche questa viene rappresentata su una mappa, ma, a differenza di quanto accade
 Siccome il corridoio dei gate è l'unica area in cui al veicolo è consentito navigare, si pone tutta la zona al di fuori dei gate ad una velocità massima di 0 $m/s$; questo assicura che se, per qualsiasi motivo, la traiettoria pianificata dovesse uscire dal tracciato dei gate, la reazione del veicolo sarebbe quella di frenare.
 Un piccolo accorgimento deve essere preso per la partenza; infatti se il veicolo deve partire e si trova fuori traccia, è opportuno consentire una velocità bassa ma non nulla (ad esempio 4 $m/s$) al di fuori dei gate in modo che l'auto possa portarsi all'interno del corridoio.
 
-In questo modo si ottengono due mappe distinte: una per la velocità massima ed una per quella consigliata.
+In questo modo si ottengono due mappe distinte: una per la velocità massima e una per quella consigliata.
 Da queste mappe hanno origine i limiti $v_{\max 3}^{hard}$ e $v_{\max 2}^{soft}$.
 
 A questo punto per determinare i limiti di velocità finali si prende, campione per campione, il valore minimo tra tutti quelli calcolati:
@@ -1472,17 +1472,17 @@ Il {\em thread} di controllo viene eseguito periodicamente con periodo $T_{contr
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.8\textwidth]{imgrealtime}
-	\caption[Tempi di rilascio dei {\em job} nel sistema real-time]{Tempi di rilascio dei {\em job} nel sistema real-time. In rosso il {\em thread} di controllo ed in verde il pianificatore di moto.\label{imgrealtime}}
+	\caption[Tempi di rilascio dei {\em job} nel sistema real-time]{Tempi di rilascio dei {\em job} nel sistema real-time. In rosso il {\em thread} di controllo e in verde il pianificatore di moto.\label{imgrealtime}}
 \end{figure}
 la figura \ref{imgrealtime} mostra il rilascio relativo dei due {\em job}.
 
 Trattandosi di un sistema real-time, deve esserci garanzia che il pianificatore termini l'esecuzione entro il periodo previsto di $140ms$.
-Sebbene, normalmente, il tempo d'esecuzione sia decisamente inferiore ($\le 60ms$), è stato mantenuto un ragionevole margine di sicurezza per accomodare eventuali ritardi: si ricordi infatti che la fase che coinvolge gli ostacoli dinamici ha una complessità intrinsecamente legata al loro numero ed un tempo di esecuzione non predicibile.
+Sebbene, normalmente, il tempo d'esecuzione sia decisamente inferiore ($\le 60ms$), è stato mantenuto un ragionevole margine di sicurezza per accomodare eventuali ritardi: si ricordi infatti che la fase che coinvolge gli ostacoli dinamici ha una complessità intrinsecamente legata al loro numero e un tempo di esecuzione non predicibile.
 \'E quindi necessario ipotizzare che l'esecuzione del pianificatore possa richiedere anche tutto lo {\em slot} di $140ms$.
 Questo significa che i profili, $u_\kappa^*$ e $u_a^*$, pianificati al passo $j$ saranno sicuramente disponibili solo al rilascio $j+1$ del {\em job} di pianificazione.
 Dato che i {\em task} di pianificazione e attuazione sono armonici, ovvero il periodo maggiore è multiplo intero di quello minore, i rilasci dei relativi {\em job} sono concomitanti (come si vede anche dalla figura \ref{imgrealtime}).
 Ne risulta quindi che esiste un ritardo fisso, pari a $140ms$, tra il momento in cui la pianificazione inizia e l'istante in cui i valori vengono effettivamente applicati.
-Questo ritardo, se non compensato, può portare ad un degrado delle prestazioni del sistema ed in particolare ad oscillazioni dell'auto dato che la posizione iniziale è diversa da quella prevista in fase di pianificazione.
+Questo ritardo, se non compensato, può portare ad un degrado delle prestazioni del sistema e in particolare ad oscillazioni dell'auto dato che la posizione iniziale è diversa da quella prevista in fase di pianificazione.
 Per queste ragioni è necessario compensare, per quanto possibile, la presenza di questo ritardo.
 Ovviamente non è possibile predire l'effettiva percezione futura, ma in compenso si può stimare la posizione dell'auto e degli ostacoli dinamici.
 Questa capacità è dichiaratamente posseduta dal WPS per cui la pianificazione di moto avviene utilizzando una proiezione futura della posizione del veicolo e degli ostacoli dinamici.
@@ -1515,7 +1515,7 @@ Inoltre, ai fini del funzionamento, non è richiesto che un ostacolo dinamico ab
 
 \'E quindi possibile risolvere questo problema con il seguente accorgimento:%{\em work around}:
 se viene rilevato un ostacolo statico che, considerando anche la {\em clearance}, non può essere aggirato rimanendo nella corsia corrente, questo viene posto dinamico con velocità nulla.
-In questo modo la vettura tende a fermarsi ed ad attendere fino a quando la corsia non è sgombra per la navigazione.
+In questo modo la vettura tende a fermarsi e ad attendere fino a quando la corsia non è sgombra per la navigazione.
 
 La politica per decidere quando trasformare un ostacolo statico in dinamico deve quindi dipendere da:
 \begin{itemize}
@@ -1621,7 +1621,7 @@ Un ulteriore accorgimento che si può prendere in base alla seguente osservazion
 Per garantire che questo accada è possibile eseguire questa fase di pianificazione selezionando un insieme $A$ per $U_d^a$ che contenga solamente accelerazioni negative.
 
 Sfruttando inoltre il parallelismo messo a disposizione dalle moderne architetture d'elaborazione, è possibile svolgere queste due pianificazioni in parallelo.
-Alla pianificazione su mappa con ostacoli dinamici viene attribuita una priorità minore ed i suoi risultati vengono scelti solamente quando è necessario fare {\em avoidance} un ostacolo dinamico non evitabile frenando.
+Alla pianificazione su mappa con ostacoli dinamici viene attribuita una priorità minore e i suoi risultati vengono scelti solamente quando è necessario fare {\em avoidance} un ostacolo dinamico non evitabile frenando.
 
 %Questo approccio di utilizzare più mappe può essere generalizzato ed utilizzato anche in altri contesti.
 
@@ -1639,7 +1639,7 @@ In questo modo il sistema riesce complessivamente a soddisfare il requisito funz
 \FloatBarrier
 \subsection{Cambiamento dinamico della classe di percorso}
 
-L'introduzione delle classi di percorso comporta una limitazione della manovrabilità dell'auto, ampiamente giustificata da questioni legate alla dinamica ed alla sicurezza del veicolo.
+L'introduzione delle classi di percorso comporta una limitazione della manovrabilità dell'auto, ampiamente giustificata da questioni legate alla dinamica e alla sicurezza del veicolo.
 \'E però necessario considerare come si comporta il veicolo nel caso in cui approcci una curva che, con la corrente classe di percorsi, non è in grado di eseguire correttamente.
 
 Normalmente si fa affidamento sul fatto che la velocità consigliata all'interno del gate sia coerente con la difficoltà di navigazione, ma siccome la velocità consigliata non impone dei vincoli {\em hard}, non c'è garanzia che questa venga seguita perfettamente.
@@ -1649,7 +1649,7 @@ Fortunatamente il sistema, già com'è stato progettato, dispone di tale meccani
 Quello che accade è che si instaura un meccanismo di retroazione nel seguente modo. %il sistema pianifica la traiettoria ottima, entro i limiti di manovrabilità
 Il veicolo approccia una curva troppo stretta per essere eseguita alla velocità corrente; la pianificazione di percorso restituisce il percorso ottimo, ovvero quello che tenta per quanto possibile di rimanere nella corsia, ma inevitabilmente questo esce dal corridoio dei gate.
 Su questo percorso l'elevata curvatura, ma sopratutto il limite di velocità nullo fuori dai gate, portano il veicolo a frenare.
-A sua volta la frenata provoca gradualmente un rallentamento dell'auto ed un cambio di classe di percorso, fino a quando la curva diventa negoziabile o fino ad arrestare il veicolo nel caso non lo sia.
+A sua volta la frenata provoca gradualmente un rallentamento dell'auto e un cambio di classe di percorso, fino a quando la curva diventa negoziabile o fino ad arrestare il veicolo nel caso non lo sia.
 
 \begin{figure}[h]
 	\centering
